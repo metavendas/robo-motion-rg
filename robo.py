@@ -13,10 +13,13 @@ Uso:
   python robo.py                       # dia de hoje (Brasilia), todos os temas, publica
   python robo.py --dia 2026-12-20 --tema saude --sem-publicar --saida piloto/
 Segredos (variaveis de ambiente): ROBO_MOTION_KEY, e para publicar YT_CLIENT_SECRET e YT_TOKENS.
+Outras redes (redes.py): META_TOKEN, THREADS_TOKEN, LINKEDIN_TOKEN, LINKEDIN_EXPIRA. Conferir sem publicar: --checar-redes
 """
 import argparse, base64, json, os, re, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import redes
 
 AQUI = Path(__file__).resolve().parent
 RENDER = AQUI / "render"
@@ -258,7 +261,12 @@ def main():
     ap.add_argument("--saida", default="saida")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--max", type=int, default=1, help="motions por rodada (grade de 2 em 2 horas = 1)")
+    ap.add_argument("--checar-redes", action="store_true", help="so confere as credenciais das redes, sem publicar nada")
     a = ap.parse_args()
+    if a.checar_redes:
+        r = redes.checar(edge)
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+        sys.exit(0 if all(v.get("ok") or v.get("pulado") for v in r.values()) else 1)
     dia = a.dia or dia_brt()
     saida = Path(a.saida)
     esc = edge("escolher", dia=dia)
@@ -291,8 +299,11 @@ def main():
                                            "arquivos": [str(p) for p in saidas.values()]})
                 continue
             videos = publicar(it, saidas, dados, saida / it["tema"])
-            edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"], videos=videos)
-            relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos})
+            # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
+            outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
+            edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
+                 videos={"youtube": videos, "redes": outras})
+            relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos, "redes": outras})
         except Exception as e:
             log(it["tema"], "FALHOU:", e)
             relatorio["itens"].append({"tema": it["tema"], "status": "falhou", "erro": str(e)[:500]})

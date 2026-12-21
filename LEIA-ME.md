@@ -38,3 +38,25 @@ Padrões de envio → Monetização: Ativada. O robô herda esse padrão em todo
 ## Próximas fases (combinadas)
 Instagram @metavendas (Reels), Páginas do Facebook, site (vídeos), feed do app RG, Telegram RG, e-mail em blocos;
 IA e Tecnologia nos canais Escola AI e Especialistas AI.
+
+## Fase 2 (21/12/2026): as outras redes
+
+Depois do YouTube, cada motion vai também para (arquivo `redes.py`):
+
+| Rede | Como | Regra |
+|---|---|---|
+| Instagram @metavendas | Reel 9:16 pela Graph API | legenda com "link na bio" |
+| 6 Páginas do Facebook | Reel 9:16 em cada Página | texto de abertura diferente por Página, 1 min entre elas |
+| Threads @metavendas | vídeo + texto com link | token renovado pelo robô toda semana (guardado no Supabase) |
+| LinkedIn (perfil) | vídeo 16:9 + texto | token de 60 dias; o robô avisa no Telegram 7 dias antes |
+| Telegram RG (canal) | vídeo leve + link | com som só nos 2 primeiros do dia |
+| Site (Vídeos) | tabela `videos` com YouTube + MP4 leve | entra sozinho no e-mail diário (seção Vídeos) |
+| App Rede Global | grupo Rede Global Debate (Edge `robo-motion-app`) | push só nos 2 primeiros do dia |
+| TikTok, Kwai, Bilibili | pacote no seu Telegram privado | essas plataformas não permitem robô: você posta |
+
+- Uma rede que falha não derruba as outras nem o YouTube. 3 falhas seguidas pausam aquela rede
+  (tabela `robo_motion_destino` no Supabase) e você recebe aviso no Telegram. Para religar:
+  `update robo_motion_destino set pausado=false, falhas_seguidas=0 where destino='instagram';`
+- Os vídeos ficam no bucket público `robo-motion`; os grandes são apagados depois de 3 dias, os leves ficam (o site usa).
+- Instalar: extrair o zip da fase 2 nesta pasta e rodar `segredos-redes.ps1` (grava os segredos e confere as contas sem publicar).
+- Conferir de novo a qualquer momento: Actions > motion-diario > Run workflow > marcar "So conferir as credenciais das redes".

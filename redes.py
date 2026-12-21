@@ -1,0 +1,397 @@
+"""Distribuicao do motion do dia nas outras redes (fase 2 do robo, 21/12/2026).
+
+Depois do YouTube, cada motion vai para:
+  Instagram @metavendas (Reel) . 6 Paginas do Facebook (Reel, texto variado e espacado) . Threads
+  LinkedIn (perfil) . Telegram RG (som so nos 2 primeiros do dia) . Site (pagina Videos, que tambem
+  entra sozinha no e-mail diario) . App Rede Global (grupo Rede Global Debate, push so nos 2 primeiros)
+  . pacote TikTok/Kwai/Bilibili no Telegram privado do Edson (essas 3 nao permitem robo; ele posta).
+
+Regras: uma rede que falha NAO derruba as outras nem o YouTube; 3 falhas seguidas pausam aquela rede
+(tabela robo_motion_destino) e o Edson e avisado no Telegram. Os videos sobem para o bucket publico
+robo-motion do Supabase porque Instagram, Threads e Facebook buscam o arquivo por URL publica.
+
+Segredos (variaveis de ambiente, opcionais: rede sem segredo e pulada):
+  META_TOKEN       token do usuario do sistema PublicadorRG (Instagram + Paginas), nao vence
+  THREADS_TOKEN    token inicial do Threads (o robo renova e guarda o novo no Supabase)
+  LINKEDIN_TOKEN   token do LinkedIn (60 dias, sem renovacao) + LINKEDIN_EXPIRA (AAAA-MM-DD)
+"""
+import json, os, re, subprocess, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+GRAPH = "https://graph.facebook.com/" + os.environ.get("META_GRAPH_VERSAO", "v24.0")
+THREADS = "https://graph.threads.net/v1.0"
+EDGE_APP = "https://jaumxizczfkuitqrgbhp.supabase.co/functions/v1/robo-motion-app"
+HASHTAGS = {
+    "saude": ["#saude", "#bemestar", "#qualidadedevida", "#nutricao"],
+    "economia": ["#economia", "#dinheiro", "#financas", "#brasil"],
+    "trabalho": ["#trabalho", "#carreira", "#empreendedorismo", "#emprego"],
+    "geopolitica": ["#geopolitica", "#mundo", "#noticias", "#internacional"],
+}
+# aberturas diferentes por Pagina do Facebook (mesmo video em 6 Paginas nao pode ter o mesmo texto)
+ABERTURAS = ["A notícia do dia em 1 minuto:", "Você viu isso?", "Em 1 minuto, o que importa:",
+             "Para entender rápido:", "Resumo da Rede Global:", "Fique por dentro:"]
+
+
+class SemSegredo(Exception):
+    pass
+
+
+def _log(*a):
+    print(time.strftime("%H:%M:%S"), "[redes]", *a, flush=True)
+
+
+def _http(url, dados=None, metodo=None, cab=None, form=False, timeout=120):
+    cab = dict(cab or {})
+    corpo = None
+    if dados is not None:
+        if form:
+            corpo = urllib.parse.urlencode(dados).encode()
+            cab.setdefault("Content-Type", "application/x-www-form-urlencoded")
+        else:
+            corpo = json.dumps(dados).encode()
+            cab.setdefault("Content-Type", "application/json")
+    req = urllib.request.Request(url, data=corpo, headers=cab, method=metodo or ("POST" if corpo is not None else "GET"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            txt = r.read().decode() or "{}"
+            return json.loads(txt), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code} {url.split('?')[0]}: {e.read().decode(errors='replace')[:300]}")
+
+
+def _sem_token(url):
+    return re.sub(r"access_token=[^&]+", "access_token=***", url)
+
+
+# ------------------------------------------------------------------ arquivos
+def preparar_arquivos(edge, saidas, pasta: Path, dia, tema):
+    """Gera as versoes leves e sobe tudo ao bucket publico. Devolve {nome: url_publica}."""
+    # versao "redes" do 9:16 (1080x1920, ate ~4,5 Mbps = ~35 MB por minuto): cabe no limite de upload do Supabase
+    # e e o que Instagram/Threads/Facebook recomendam. Versoes leves (720p, ~5 MB): Telegram, app e site.
+    perfis = {"9x16": (saidas["9x16"], None, "23", "-maxrate", "4500k", "-bufsize", "9000k", "160k"),
+              "9x16_leve": (saidas["9x16"], "720:1280", "27", None, None, None, None, "112k"),
+              "16x9_leve": (saidas["16x9"], "1280:720", "27", None, None, None, None, "112k")}
+    arquivos = {}
+    for nome, (orig, esc, crf, f1, v1, f2, v2, ab) in perfis.items():
+        dest = pasta / f"rede_{nome}.mp4"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(orig)] + (["-vf", f"scale={esc}"] if esc else []) + \
+              ["-c:v", "libx264", "-preset", "medium", "-crf", crf] + ([f1, v1, f2, v2] if f1 else []) + \
+              ["-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", str(dest)]
+        subprocess.run(cmd, check=True)
+        arquivos[nome] = dest
+    arquivos["capa_16x9"] = pasta / "thumb_16x9.jpg"
+    urls = {}
+    for nome, arq in arquivos.items():
+        ext = "jpg" if nome.startswith("capa") else "mp4"
+        u = edge("upload_url", caminho=f"{dia}/{tema}/{nome}.{ext}")
+        req = urllib.request.Request(u["upload"], data=Path(arq).read_bytes(), method="PUT",
+                                     headers={"Content-Type": "image/jpeg" if ext == "jpg" else "video/mp4", "x-upsert": "true"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            r.read()
+        urls[nome] = u["publico"]
+    _log("arquivos no bucket:", ", ".join(f"{k} {Path(v).stat().st_size // 1024} KB" for k, v in arquivos.items()))
+    return urls
+
+
+# ------------------------------------------------------------------ textos
+def textos(item, link):
+    tema, cfg, rot = item["tema"], item["config"], item["roteiro"]
+    titulo = rot["titulo_youtube"].strip()
+    desc = rot["descricao"].strip()
+    tags = HASHTAGS.get(tema, []) + ["#redeglobal"]
+    pontos = [f"• {p['tela'].strip()}" for p in rot["pontos"]]
+    return {
+        "titulo": titulo, "descricao": desc, "tags": tags,
+        "reel": f"{titulo}\n\n{desc}\n\nMatéria completa no site da Rede Global (link na bio).\n\n" + " ".join(tags),
+        "facebook": lambda i: f"{ABERTURAS[i % len(ABERTURAS)]} {titulo}\n\n{desc}\n\nMatéria completa: {link}\n\n" + " ".join(tags[:3]),
+        "threads": (f"{titulo}\n\n{desc}"[:380] + f"\n\nMatéria completa: {link}")[:500],
+        "linkedin": f"{titulo}\n\n{desc}\n\n" + "\n".join(pontos) + f"\n\nMatéria completa no jornal Rede Global: {link}\n\n" + " ".join(tags),
+        "telegram": f"<b>{_esc(titulo)}</b>\n\n{_esc(desc)}\n\n▶️ <a href=\"{link}\">Matéria completa no site</a>\n\n" + " ".join(tags),
+        "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {link}",
+        "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 acima. Poste no TikTok, Kwai e Bilibili.\n\n"
+                   f"— TIKTOK —\n{titulo} {' '.join(tags)} #fyp #noticias\n\n"
+                   f"— KWAI —\n{titulo}\n{desc[:150]}\n{' '.join(tags)} #kwai\n\n"
+                   f"— BILIBILI —\nTítulo: {titulo[:80]}\nDescrição: {desc}\nMatéria: {link}\nTags: {', '.join(t[1:] for t in tags)}"),
+    }
+
+
+def _esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+# ------------------------------------------------------------------ redes
+def instagram(cfg, urls, txt):
+    tok, ig = os.environ["META_TOKEN"].strip(), cfg.get("ig_id", "17841404618162610")
+    c, _ = _http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "video_url": urls["9x16"], "caption": txt["reel"][:2200],
+                                         "share_to_feed": "true", "access_token": tok}, form=True)
+    cid = c["id"]
+    for _ in range(60):
+        st, _ = _http(f"{GRAPH}/{cid}?fields=status_code,status&access_token={tok}")
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"instagram processou com erro: {st.get('status')}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("instagram nao terminou de processar em 10 min")
+    p, _ = _http(f"{GRAPH}/{ig}/media_publish", {"creation_id": cid, "access_token": tok}, form=True)
+    link = ""
+    try:
+        link = _http(f"{GRAPH}/{p['id']}?fields=permalink&access_token={tok}")[0].get("permalink", "")
+    except Exception:
+        pass
+    return {"id": p["id"], "link": link}
+
+
+def facebook(cfg, urls, txt):
+    tok = os.environ["META_TOKEN"].strip()
+    paginas = _http(f"{GRAPH}/me/accounts?fields=id,name,access_token&limit=50&access_token={tok}")[0].get("data", [])
+    if not paginas:
+        raise RuntimeError("o token nao enxerga nenhuma Pagina")
+    feitos, erros = [], []
+    versao = GRAPH.rsplit("/", 1)[1]
+    for i, pg in enumerate(paginas):
+        try:
+            pt = pg["access_token"]
+            ini, _ = _http(f"{GRAPH}/{pg['id']}/video_reels", {"upload_phase": "start", "access_token": pt}, form=True)
+            vid = ini["video_id"]
+            up = ini.get("upload_url") or f"https://rupload.facebook.com/video-upload/{versao}/{vid}"
+            _http(up, {}, cab={"Authorization": f"OAuth {pt}", "file_url": urls["9x16"]}, metodo="POST")
+            fim, _ = _http(f"{GRAPH}/{pg['id']}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                                             "description": txt["facebook"](i)[:2200], "access_token": pt}, form=True)
+            if not fim.get("success", True):
+                raise RuntimeError(str(fim)[:200])
+            feitos.append({"pagina": pg["name"], "video_id": vid})
+            _log("facebook ok:", pg["name"])
+        except Exception as e:
+            erros.append(f"{pg.get('name')}: {str(e)[:160]}")
+            _log("facebook falhou:", pg.get("name"), str(e)[:160])
+        if i < len(paginas) - 1:
+            time.sleep(int(cfg.get("intervalo_s", 60)))
+    if not feitos:
+        raise RuntimeError("nenhuma Pagina publicou: " + " | ".join(erros)[:400])
+    return {"paginas": feitos, "falhas": erros}
+
+
+def _threads_token(edge):
+    tok = (edge("segredo_get", chave="robo_threads_token").get("valor") or os.environ.get("THREADS_TOKEN", "")).strip()
+    if not tok:
+        raise SemSegredo("THREADS_TOKEN")
+    em = edge("segredo_get", chave="robo_threads_token_em").get("valor") or ""
+    velho = not em or datetime.now(timezone.utc) - datetime.fromisoformat(em) > timedelta(days=6)
+    if velho:  # token de 60 dias: renova toda semana e guarda o novo no Supabase
+        try:
+            r, _ = _http(f"{THREADS.rsplit('/', 1)[0]}/refresh_access_token?grant_type=th_refresh_token&access_token={tok}")
+            if r.get("access_token"):
+                tok = r["access_token"]
+                edge("segredo_set", chave="robo_threads_token", valor=tok)
+                edge("segredo_set", chave="robo_threads_token_em", valor=datetime.now(timezone.utc).isoformat())
+                _log("threads: token renovado")
+        except Exception as e:
+            _log("threads: renovacao falhou (segue com o atual):", str(e)[:150])
+    return tok
+
+
+def threads(edge, urls, txt):
+    tok = _threads_token(edge)
+    c, _ = _http(f"{THREADS}/me/threads", {"media_type": "VIDEO", "video_url": urls["9x16"], "text": txt["threads"], "access_token": tok}, form=True)
+    cid = c["id"]
+    for _ in range(60):
+        st, _ = _http(f"{THREADS}/{cid}?fields=status,error_message&access_token={tok}")
+        if st.get("status") == "FINISHED":
+            break
+        if st.get("status") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"threads processou com erro: {st.get('error_message')}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("threads nao terminou de processar em 10 min")
+    p, _ = _http(f"{THREADS}/me/threads_publish", {"creation_id": cid, "access_token": tok}, form=True)
+    return {"id": p["id"]}
+
+
+def _li_versoes():
+    agora = datetime.now(timezone.utc)
+    vs = []
+    for k in range(1, 9):  # LinkedIn exige versao AAAAMM; tenta da mais nova para tras
+        m = (agora.year * 12 + agora.month - 1) - k
+        vs.append(f"{m // 12}{m % 12 + 1:02d}")
+    return [os.environ["LINKEDIN_VERSAO"]] + vs if os.environ.get("LINKEDIN_VERSAO") else vs
+
+
+def _li_escapar(s):  # caracteres reservados do campo commentary
+    return re.sub(r"([\\|{}@\[\]()<>#*_~])", r"\\\1", s)
+
+
+def linkedin(edge, saidas, txt, link):
+    tok = os.environ["LINKEDIN_TOKEN"].strip()
+    _avisar_validade_linkedin(edge)
+    sub = _http("https://api.linkedin.com/v2/userinfo", cab={"Authorization": f"Bearer {tok}"})[0]["sub"]
+    autor = f"urn:li:person:{sub}"
+    ultimo = ""
+    for ver in _li_versoes():
+        cab = {"Authorization": f"Bearer {tok}", "LinkedIn-Version": ver, "X-Restli-Protocol-Version": "2.0.0"}
+        mp4 = Path(saidas["16x9"])
+        try:
+            ini, _ = _http("https://api.linkedin.com/rest/videos?action=initializeUpload",
+                           {"initializeUploadRequest": {"owner": autor, "fileSizeBytes": mp4.stat().st_size,
+                                                        "uploadCaptions": False, "uploadThumbnail": False}}, cab=cab)
+        except RuntimeError as e:
+            ultimo = str(e)
+            if "VERSION" in ultimo.upper() or "426" in ultimo:
+                continue
+            raise
+        v = ini["value"]
+        dados = mp4.read_bytes()
+        etags = []
+        for parte in v["uploadInstructions"]:
+            req = urllib.request.Request(parte["uploadUrl"], data=dados[parte["firstByte"]:parte["lastByte"] + 1], method="PUT",
+                                         headers={"Content-Type": "application/octet-stream"})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                etags.append(r.headers.get("ETag"))
+        _http("https://api.linkedin.com/rest/videos?action=finalizeUpload",
+              {"finalizeUploadRequest": {"video": v["video"], "uploadToken": v.get("uploadToken", ""), "uploadedPartIds": etags}}, cab=cab)
+        for _ in range(40):  # espera o LinkedIn processar
+            st, _ = _http(f"https://api.linkedin.com/rest/videos/{urllib.parse.quote(v['video'])}", cab=cab)
+            if st.get("status") == "AVAILABLE":
+                break
+            if st.get("status") == "PROCESSING_FAILED":
+                raise RuntimeError("linkedin nao processou o video")
+            time.sleep(10)
+        req = urllib.request.Request("https://api.linkedin.com/rest/posts", method="POST", headers={**cab, "Content-Type": "application/json"},
+                                     data=json.dumps({"author": autor, "commentary": _li_escapar(txt["linkedin"])[:2900], "visibility": "PUBLIC",
+                                                      "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+                                                      "content": {"media": {"title": txt["titulo"][:200], "id": v["video"]}},
+                                                      "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}).encode())
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return {"post": r.headers.get("x-restli-id", ""), "versao": ver}
+    raise RuntimeError("nenhuma versao da API do LinkedIn aceitou: " + ultimo[:200])
+
+
+def _avisar_validade_linkedin(edge):
+    exp = os.environ.get("LINKEDIN_EXPIRA", "")
+    if not exp:
+        return
+    faltam = (datetime.fromisoformat(exp).date() - datetime.now(timezone.utc).date()).days
+    hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
+    if faltam <= 7 and hora < 10:  # 1 aviso por dia, na primeira rodada
+        edge("avisar", titulo=f"Token do LinkedIn vence em {max(faltam, 0)} dia(s)",
+             texto="Gere um novo no LinkedIn (Token Generator do app RG Motion Diario), salve em Documents\\robo-youtube\\linkedin_token.txt e rode segredos-redes.ps1.",
+             urgente=faltam <= 2)
+
+
+def telegram_canal(edge, urls, txt, com_som):
+    return edge("telegram", para="canal", video_url=urls["9x16_leve"], texto=txt["telegram"], silencioso=not com_som)
+
+
+def pacote_edson(edge, urls, txt):
+    return edge("telegram", para="edson", video_url=urls["9x16_leve"], texto="📦 Pacote TikTok / Kwai / Bilibili: vídeo pronto", silencioso=False, texto_extra=txt["pacote"])
+
+
+def site(edge, item, urls, txt, yt_id, duracao):
+    return edge("site", tema=item["tema"], titulo=txt["titulo"], descricao=txt["descricao"] + "\n\n" + item["artigo"]["link"],
+                youtube_id=yt_id, video_url=urls["16x9_leve"], capa_url=urls["capa_16x9"], duracao=duracao,
+                tags=[t.lstrip("#") for t in txt["tags"]])
+
+
+def app(cfg, urls, txt, push):
+    req = urllib.request.Request(EDGE_APP, method="POST", headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()},
+                                 data=json.dumps({"video_url": urls["9x16_leve"], "texto": txt["app"], "push": push,
+                                                  "conversa_id": cfg.get("conversa_id"), "nome": "motion-rede-global.mp4"}).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            j = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"app HTTP {e.code}: {e.read().decode(errors='replace')[:200]}")
+    if not j.get("ok"):
+        raise RuntimeError(f"app: {j.get('erro')}")
+    return j
+
+
+# ------------------------------------------------------------------ orquestra
+def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
+    """Publica nas redes ligadas. Nunca levanta excecao: devolve {rede: resultado ou erro}."""
+    res = {}
+    try:
+        d = edge("destinos", dia=dia)
+    except Exception as e:
+        return {"erro_geral": f"destinos: {e}"}
+    dest = {x["destino"]: x for x in d["destinos"]}
+    antes = d["publicados_hoje"]  # motions ja publicados hoje ANTES deste
+    com_som = antes < 2
+    try:
+        urls = preparar_arquivos(edge, saidas, pasta, dia, item["tema"])
+    except Exception as e:
+        return {"erro_geral": f"arquivos: {str(e)[:300]}"}
+    res["arquivos"] = urls
+    link = item["artigo"]["link"]
+    txt = textos(item, link)
+    yt_principal = next((v["video_id"] for v in yt_videos if v["formato"] == "16x9" and v["canal"] == "@redeglobaldecomunicacao"), None)
+
+    passos = [
+        ("site", lambda c: site(edge, item, urls, txt, yt_principal, dados["duracao"]), None),
+        ("telegram", lambda c: telegram_canal(edge, urls, txt, com_som), None),
+        ("app", lambda c: app(c, urls, txt, com_som), "ROBO_MOTION_KEY"),
+        ("instagram", lambda c: instagram(c, urls, txt), "META_TOKEN"),
+        ("threads", lambda c: threads(edge, urls, txt), None),
+        ("linkedin", lambda c: linkedin(edge, saidas, txt, link), "LINKEDIN_TOKEN"),
+        ("facebook", lambda c: facebook(c, urls, txt), "META_TOKEN"),
+        ("tiktok", lambda c: pacote_edson(edge, urls, txt), None),
+    ]
+    for nome, fn, segredo in passos:
+        info = dest.get(nome)
+        if not info or not info["ativo"] or info["pausado"]:
+            res[nome] = {"pulado": "desligado ou pausado"}
+            continue
+        if segredo and not os.environ.get(segredo, "").strip():
+            res[nome] = {"pulado": f"sem segredo {segredo}"}
+            continue
+        try:
+            r = fn(info.get("config") or {})
+            res[nome] = {"ok": True, **(r if isinstance(r, dict) else {})}
+            edge("destino_resultado", destino=nome, ok=True)
+            _log(nome, "ok")
+        except SemSegredo as e:
+            res[nome] = {"pulado": f"sem segredo {e}"}
+        except Exception as e:
+            msg = _sem_token(str(e))[:500]
+            res[nome] = {"ok": False, "erro": msg}
+            _log(nome, "FALHOU:", msg)
+            try:
+                edge("destino_resultado", destino=nome, ok=False, erro=msg)
+            except Exception:
+                pass
+    try:
+        edge("limpar", dias=3)
+    except Exception as e:
+        _log("limpeza falhou:", e)
+    return res
+
+
+def checar(edge):
+    """Confere as credenciais de cada rede SEM publicar nada (so leitura). Avisa o Edson no Telegram privado."""
+    r = {}
+    def passo(nome, fn, segredo=None):
+        if segredo and not os.environ.get(segredo, "").strip():
+            r[nome] = {"pulado": f"sem segredo {segredo}"}
+            return
+        try:
+            r[nome] = {"ok": True, **fn()}
+        except SemSegredo as e:
+            r[nome] = {"pulado": f"sem segredo {e}"}
+        except Exception as e:
+            r[nome] = {"ok": False, "erro": _sem_token(str(e))[:300]}
+    meta = lambda: os.environ["META_TOKEN"].strip()
+    passo("instagram", lambda: {"conta": _http(f"{GRAPH}/17841404618162610?fields=username&access_token={meta()}")[0].get("username")}, "META_TOKEN")
+    passo("facebook", lambda: {"paginas": [p["name"] for p in _http(f"{GRAPH}/me/accounts?fields=name&limit=50&access_token={meta()}")[0].get("data", [])]}, "META_TOKEN")
+    passo("threads", lambda: {"conta": _http(f"{THREADS}/me?fields=username&access_token={_threads_token(edge)}")[0].get("username")})
+    passo("linkedin", lambda: {"nome": _http("https://api.linkedin.com/v2/userinfo", cab={"Authorization": f"Bearer {os.environ['LINKEDIN_TOKEN'].strip()}"})[0].get("name"),
+                               "vence": os.environ.get("LINKEDIN_EXPIRA", "?")}, "LINKEDIN_TOKEN")
+    passo("destinos", lambda: {"redes": {d["destino"]: ("ligada" if d["ativo"] and not d["pausado"] else "desligada") for d in edge("destinos")["destinos"]}})
+    linhas = [f"{'✅' if v.get('ok') else ('⏭️' if v.get('pulado') else '❌')} {k}: " +
+              json.dumps({x: y for x, y in v.items() if x != 'ok'}, ensure_ascii=False)[:180] for k, v in r.items()]
+    try:
+        edge("avisar", titulo="Conferência das redes do robô", texto="\n".join(linhas))
+    except Exception:
+        pass
+    return r

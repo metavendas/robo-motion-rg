@@ -1,6 +1,7 @@
 # Robo de motions diarios da Rede Global: de 2 em 2 horas, das 8h as 22h de Brasilia.
 # Cada rodada publica no maximo 1 motion (o primeiro tema com noticia do dia ainda sem video).
 # Segredos do repositorio: ROBO_MOTION_KEY, YT_CLIENT_SECRET, YT_TOKENS (o Edson grava pelo instalar.ps1).
+# Outras redes (fase 2, segredos-redes.ps1): META_TOKEN, THREADS_TOKEN, LINKEDIN_TOKEN, LINKEDIN_EXPIRA.
 name: motion-diario
 on:
   schedule:
@@ -15,9 +16,13 @@ on:
         description: "So um tema (saude, economia, trabalho, geopolitica). Vazio = todos"
         required: false
       publicar:
-        description: "Publicar no YouTube?"
+        description: "Publicar no YouTube e nas redes?"
         type: boolean
         default: true
+      checar_redes:
+        description: "So conferir as credenciais das redes (nao faz video, nao publica)"
+        type: boolean
+        default: false
 concurrency:
   group: motion-diario
   cancel-in-progress: false
@@ -43,8 +48,13 @@ jobs:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
           CHROME_PATH: /usr/bin/google-chrome
         run: |
+          if [ "${{ inputs.checar_redes }}" = "true" ]; then python robo.py --checar-redes; exit $?; fi
           ARGS="--saida saida --workers 4"
           [ -n "${{ inputs.dia }}" ] && ARGS="$ARGS --dia ${{ inputs.dia }}"
           [ -n "${{ inputs.tema }}" ] && ARGS="$ARGS --tema ${{ inputs.tema }}"
