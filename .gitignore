@@ -1,0 +1,6 @@
+saida/
+node_modules/
+__pycache__/
+*.json.bak
+client_secret*.json
+tokens/

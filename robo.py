@@ -1,0 +1,309 @@
+"""Robo de motions diarios do YouTube da Rede Global (fase 1, 21/12/2026).
+
+Grade de 2 em 2 horas (8h a 22h de Brasilia): cada rodada faz NO MAXIMO 1 motion, do primeiro tema
+(Saude, Economia, Investimentos e Trabalho; Geopolitica a partir das 14h) que ja tem artigo do jornal
+Rede Global publicado NAQUELE DIA e ainda nao virou video. Para esse artigo: escreve o roteiro
+com checagem de fatos, grava a voz, monta o motion em 16:9 e 9:16, confere e publica:
+  canal do tema  -> video 16:9 + Short 9:16
+  canal principal (@redeglobaldecomunicacao) -> video 16:9 + Short 9:16
+Regras do Edson: nunca repetir noticia nem video; sem noticia do dia nao publica; se a conferencia
+falhar, o tema pausa sozinho e o sininho do admin acende. Monetizacao: padrao de upload do Studio.
+
+Uso:
+  python robo.py                       # dia de hoje (Brasilia), todos os temas, publica
+  python robo.py --dia 2026-12-20 --tema saude --sem-publicar --saida piloto/
+Segredos (variaveis de ambiente): ROBO_MOTION_KEY, e para publicar YT_CLIENT_SECRET e YT_TOKENS.
+"""
+import argparse, base64, json, os, re, shutil, subprocess, sys, time, urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+RENDER = AQUI / "render"
+EDGE = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion"
+PRINCIPAL = "@redeglobaldecomunicacao"
+SITE = "redeglobaldecomunicacao.com.br"
+FALA_CTA = "Matéria completa no site da Rede Global, com o link na descrição. Inscreva-se no canal."
+AVISOS = {
+    "saude": "Conteúdo informativo. Não substitui a orientação de um médico ou nutricionista.",
+    "economia": "Conteúdo informativo. Não é recomendação de investimento.",
+    "trabalho": "Conteúdo informativo. Não é recomendação de investimento.",
+    "geopolitica": "",
+}
+BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96}
+CATEGORIA_YT = "25"  # Noticias e politica
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def edge(acao, **corpo):
+    req = urllib.request.Request(EDGE, data=json.dumps({"acao": acao, **corpo}).encode(),
+                                 headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    for tent in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=400) as r:
+                j = json.load(r)
+            if j.get("ok") is False and acao != "roteiro":
+                raise RuntimeError(j.get("erro"))
+            return j
+        except Exception as e:
+            if tent == 2:
+                raise
+            log("edge", acao, "falhou, tentando de novo:", e)
+            time.sleep(10 * (tent + 1))
+
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        raise RuntimeError(f"{cmd[0]} falhou: {r.stderr[-800:]}")
+    return r.stdout + r.stderr
+
+
+def dur_audio(p):
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).strip())
+
+
+def limpa(s):
+    s = str(s or "").replace("\u2011", "-").replace("\u00a0", " ")
+    s = re.sub(r"\s*[\u2013\u2014]\s*", ", ", s)
+    s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def dia_brt():
+    return (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+
+
+# ------------------------------------------------------------------ montagem
+def montar(item, dia, pasta: Path, nw=3):
+    tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
+    # capa do artigo (Pixabay, credito na descricao)
+    urllib.request.urlretrieve(art["thumbnail_url"], pasta / "capa.jpg")
+
+    falas = [{"id": "gancho", "tipo": "gancho", "fala": limpa(rot["gancho"]["fala"]), "tela": limpa(rot["gancho"]["tela"])}]
+    n = len(rot["pontos"])
+    for k, p in enumerate(rot["pontos"]):
+        falas.append({"id": f"p{k+1}", "tipo": "ponto", "k": k, "n": n, "fala": limpa(p["fala"]),
+                      "tela": limpa(p["tela"]), "destaque": limpa(p["destaque"])[:1].upper() + limpa(p["destaque"])[1:]})
+    falas.append({"id": "fecho", "tipo": "fecho", "fala": limpa(rot["fecho"]["fala"]), "tela": limpa(rot["fecho"]["tela"])})
+    falas.append({"id": "cta", "tipo": "cta", "fala": FALA_CTA, "tela": ""})
+
+    log(tema, "voz", cfg["voz"])
+    vz = edge("voz", voz=cfg["voz"], itens=[{"id": f["id"], "texto": f["fala"]} for f in falas])
+    (pasta / "voz").mkdir(exist_ok=True)
+    for it in vz["itens"]:
+        (pasta / "voz" / f"{it['id']}.mp3").write_bytes(base64.b64decode(it["audio"]))
+
+    # tempos na grade de batidas (cortes no compasso da trilha)
+    beat = 60 / BPM.get(tema, 96)
+    t, cenas = 0.0, []
+    for f in falas:
+        vd = dur_audio(pasta / "voz" / f"{f['id']}.mp3")
+        alvo = vd + 0.3 + (0.35 if f["tipo"] != "cta" else 2.4)
+        d = max(2, round(alvo / beat + 0.49)) * beat
+        cenas.append({**f, "ini": round(t, 3), "dur": round(d, 3), "vini": round(t + 0.3, 3), "vdur": round(vd, 3)})
+        t += d
+    duracao = round(t, 3)
+    dados = {"dia": dia, "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"],
+             "aviso": AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
+             "semente": int(dia.replace("-", "")) + cfg["ordem"]}
+    (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # audio: voz posicionada + trilha + mix -14 LUFS
+    cortes = ",".join(str(c["ini"]) for c in cenas[1:])
+    run([sys.executable, str(RENDER / "trilha.py"), str(pasta / "trilha.wav"), str(BPM.get(tema, 96)),
+         str(dados["semente"]), str(duracao), cortes, str(cenas[-1]["ini"])])
+    ent, fil = [], []
+    for i, c in enumerate(cenas):
+        ent += ["-i", str(pasta / "voz" / f"{c['id']}.mp3")]
+        ms = int(c["vini"] * 1000)
+        fil.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,atempo=1.0,adelay={ms}|{ms}[v{i}]")
+    k = len(cenas)
+    fil.append("".join(f"[v{i}]" for i in range(k)) + f"amix=inputs={k}:normalize=0,apad,atrim=0:{duracao}[voz]")
+    fil.append(f"[{k}:a]aresample=44100,volume=0.55[mus]")
+    fil.append("[voz]asplit=2[voz1][vozsc]")
+    fil.append("[mus][vozsc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck]")
+    fil.append(f"[voz1][duck]amix=inputs=2:normalize=0,atrim=0:{duracao}[mix]")
+    run(["ffmpeg", "-y", *ent, "-i", str(pasta / "trilha.wav"), "-filter_complex", ";".join(fil),
+         "-map", "[mix]", str(pasta / "mix_bruto.wav")])
+    medida = run(["ffmpeg", "-i", str(pasta / "mix_bruto.wav"), "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"])
+    m = json.loads(medida[medida.rindex("{"):medida.rindex("}") + 1])
+    run(["ffmpeg", "-y", "-i", str(pasta / "mix_bruto.wav"), "-af",
+         f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+         "-ar", "48000", str(pasta / "mix.wav")])
+
+    saidas = {}
+    for fmt in ("16x9", "9x16"):
+        erros = json.loads(run(["node", str(RENDER / "checar.mjs"), str(pasta), fmt]).strip().splitlines()[-1])
+        if erros:
+            raise RuntimeError(f"layout {fmt}: " + "; ".join(erros[:6]))
+        q = pasta / f"q_{fmt}"
+        log(tema, "render", fmt, f"{duracao:.1f}s")
+        run(["node", str(RENDER / "shot.mjs"), str(pasta), fmt, str(q), str(nw)])
+        mp4 = pasta / f"{tema}_{dia}_{fmt}.mp4"
+        run(["ffmpeg", "-y", "-framerate", "30", "-i", str(q / "f_%05d.jpg"), "-i", str(pasta / "mix.wav"),
+             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+             "-af", "alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(mp4)])
+        shutil.rmtree(q)
+        saidas[fmt] = mp4
+    # capa (quadro do gancho com titulo inteiro)
+    run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", str(round(cenas[0]["dur"] - .4, 2))])
+    capa = next(pasta.glob("s_16x9_*.jpg"))
+    capa.rename(pasta / "thumb_16x9.jpg")
+    conferir(saidas, duracao, pasta)
+    return saidas, dados
+
+
+def conferir(saidas, duracao, pasta):
+    """Prova por efeito: duracao, resolucao, audio, volume e quadros nao pretos."""
+    for fmt, mp4 in saidas.items():
+        j = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)]))
+        v = [s for s in j["streams"] if s["codec_type"] == "video"][0]
+        a = [s for s in j["streams"] if s["codec_type"] == "audio"]
+        d = float(j["format"]["duration"])
+        esperado = (1920, 1080) if fmt == "16x9" else (1080, 1920)
+        if (v["width"], v["height"]) != esperado:
+            raise RuntimeError(f"{fmt}: resolucao {v['width']}x{v['height']}")
+        if not a:
+            raise RuntimeError(f"{fmt}: sem audio")
+        if abs(d - duracao) > 0.5 or not (30 <= d <= 175):
+            raise RuntimeError(f"{fmt}: duracao {d:.1f}s (esperado {duracao:.1f}s)")
+        lo = run(["ffmpeg", "-i", str(mp4), "-af", "loudnorm=print_format=json", "-f", "null", "-"])
+        li = float(json.loads(lo[lo.rindex("{"):lo.rindex("}") + 1])["input_i"])
+        if not (-16.5 <= li <= -12):
+            raise RuntimeError(f"{fmt}: volume {li} LUFS")
+        for frac in (.05, .3, .55, .8, .97):
+            s = run(["ffmpeg", "-ss", f"{d*frac:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=64:-1,signalstats,metadata=print", "-f", "null", "-"])
+            yavg = float(re.search(r"YAVG=([\d.]+)", s).group(1))
+            if yavg < 12:
+                raise RuntimeError(f"{fmt}: quadro escuro em {frac:.0%}")
+    log("conferencia ok")
+
+
+# ------------------------------------------------------------------ YouTube
+def youtube(handle):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    sec = json.loads(os.environ["YT_CLIENT_SECRET"])
+    sec = sec.get("installed") or sec.get("web")
+    tok = json.loads(os.environ["YT_TOKENS"])[handle.lower()]
+    cred = Credentials(None, refresh_token=tok["refresh_token"], token_uri="https://oauth2.googleapis.com/token",
+                       client_id=sec["client_id"], client_secret=sec["client_secret"])
+    yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
+    meu = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    if meu != tok["canal_id"]:
+        raise RuntimeError(f"token de {handle} aponta para outro canal")
+    return yt
+
+
+def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None):
+    from googleapiclient.http import MediaFileUpload
+    status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
+    if publicar_em:
+        status = {**status, "privacyStatus": "private", "publishAt": publicar_em}
+    corpo = {"snippet": {"title": titulo[:100], "description": descricao[:4900], "tags": tags[:15],
+                         "categoryId": CATEGORIA_YT, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
+             "status": status}
+    req = yt.videos().insert(part="snippet,status", body=corpo, media_body=MediaFileUpload(str(mp4), chunksize=8 << 20, resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vid = resp["id"]
+    if thumb:
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
+        except Exception as e:  # canal sem verificacao por telefone nao aceita capa propria
+            log("capa nao aplicada:", str(e)[:120])
+    return vid
+
+
+def publicar(item, saidas, dados, pasta):
+    tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
+    tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg["nome"]]
+    credito = f"Imagem: {art.get('capa_credito')}." if art.get("capa_credito") else ""
+    base = (f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{art['link']}\n\n"
+            f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
+            f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
+    titulo = limpa(rot["titulo_youtube"])
+    agora = datetime.now(timezone.utc)
+    feitos = []
+    for handle in [cfg["canal_handle"], PRINCIPAL]:
+        yt = youtube(handle)
+        principal = handle == PRINCIPAL
+        t16 = agora + timedelta(minutes=(12 if principal else 2))
+        t9 = agora + timedelta(minutes=(52 if principal else 42))
+        def iso(t): return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        # o principal recebe titulo e abertura diferentes (regra de conteudo repetido do YouTube)
+        tit = f"{cfg['nome']} | {titulo}" if principal and len(titulo) + len(cfg["nome"]) < 92 else titulo
+        desc = (f"Rede Global {cfg['nome']}: a notícia do dia em 1 minuto.\n\n" + base) if principal else base
+        v1 = subir(yt, saidas["16x9"], tit, desc, tags, iso(t16), pasta / "thumb_16x9.jpg")
+        feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16)})
+        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), desc + " #shorts", tags, iso(t9))
+        feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9)})
+        log(tema, handle, "enviado", v1, v2)
+    return feitos
+
+
+# ------------------------------------------------------------------ principal
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dia")
+    ap.add_argument("--tema")
+    ap.add_argument("--sem-publicar", action="store_true")
+    ap.add_argument("--saida", default="saida")
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--max", type=int, default=1, help="motions por rodada (grade de 2 em 2 horas = 1)")
+    a = ap.parse_args()
+    dia = a.dia or dia_brt()
+    saida = Path(a.saida)
+    esc = edge("escolher", dia=dia)
+    relatorio = {"dia": dia, "itens": []}
+    hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
+    feitos = 0
+    for it in esc["itens"]:
+        if a.tema and it["tema"] != a.tema:
+            continue
+        if feitos >= a.max:
+            break
+        if it["tema"] == "geopolitica" and not a.dia and hora < 14:
+            relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": "geopolitica sai a partir das 14h"})
+            continue
+        if it.get("pulado"):
+            log(it["tema"], "pulado:", it["pulado"])
+            relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": it["pulado"]})
+            continue
+        art = it["artigo"]
+        log(it["tema"], "artigo:", art["titulo"])
+        try:
+            r = edge("roteiro", artigo_id=art["id"])
+            if not r.get("ok"):
+                raise RuntimeError("conferencia de fatos reprovou: " + "; ".join(r.get("problemas") or [r.get("erro", "?")]))
+            it["roteiro"] = r["roteiro"]
+            feitos += 1
+            saidas, dados = montar(it, dia, saida / it["tema"], a.workers)
+            if a.sem_publicar:
+                relatorio["itens"].append({"tema": it["tema"], "status": "montado", "artigo": art["titulo"],
+                                           "arquivos": [str(p) for p in saidas.values()]})
+                continue
+            videos = publicar(it, saidas, dados, saida / it["tema"])
+            edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"], videos=videos)
+            relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos})
+        except Exception as e:
+            log(it["tema"], "FALHOU:", e)
+            relatorio["itens"].append({"tema": it["tema"], "status": "falhou", "erro": str(e)[:500]})
+            if not a.sem_publicar:
+                edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="falhou", erro=str(e)[:1500])
+    saida.mkdir(parents=True, exist_ok=True)
+    (saida / "relatorio.json").write_text(json.dumps(relatorio, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+    if any(i["status"] == "falhou" for i in relatorio["itens"]):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
