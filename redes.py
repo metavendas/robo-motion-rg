@@ -326,7 +326,7 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
     res["arquivos"] = urls
     link = item["artigo"]["link"]
     txt = textos(item, link)
-    yt_principal = next((v["video_id"] for v in yt_videos if v["formato"] == "16x9" and v["canal"] == "@redeglobaldecomunicacao"), None)
+    yt_principal = next((v["video_id"] for v in yt_videos if v["formato"] == "16x9" and v["canal"] == "@redeglobaldecomunicacao"), None) or next((v["video_id"] for v in yt_videos if v["formato"] == "16x9"), None)
 
     passos = [
         ("site", lambda c: site(edge, item, urls, txt, yt_principal, dados["duracao"]), None),

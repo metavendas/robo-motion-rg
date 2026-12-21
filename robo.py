@@ -25,6 +25,7 @@ AQUI = Path(__file__).resolve().parent
 RENDER = AQUI / "render"
 EDGE = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion"
 PRINCIPAL = "@redeglobaldecomunicacao"
+PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao voltar (False religa)
 SITE = "redeglobaldecomunicacao.com.br"
 FALA_CTA = "Matéria completa no site da Rede Global, com o link na descrição. Inscreva-se no canal."
 AVISOS = {
@@ -235,7 +236,7 @@ def publicar(item, saidas, dados, pasta):
     titulo = limpa(rot["titulo_youtube"])
     agora = datetime.now(timezone.utc)
     feitos = []
-    for handle in [cfg["canal_handle"], PRINCIPAL]:
+    for handle in ([cfg["canal_handle"]] if PRINCIPAL_PAUSADO else [cfg["canal_handle"], PRINCIPAL]):
         yt = youtube(handle)
         principal = handle == PRINCIPAL
         t16 = agora + timedelta(minutes=(12 if principal else 2))
