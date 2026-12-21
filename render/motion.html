@@ -198,7 +198,7 @@ cenas.forEach(c => {
 let ultimoGrupo = null;
 function legenda(t){
   const c = cenas.find(c => t >= c.ini && t < c.ini + c.dur);
-  if (!c || c.tipo === 'cta' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
+  if (D.sem_legenda || !c || c.tipo === 'cta' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
   const gp = c.grupos.find(gp => t <= gp[gp.length-1].e + .05) || c.grupos[c.grupos.length-1];
   if (gp !== ultimoGrupo) { cap.innerHTML = gp.map(p => `<span>${esc(p.w)}</span>`).join(''); ultimoGrupo = gp; }
   const sp = cap.children;

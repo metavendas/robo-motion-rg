@@ -12,7 +12,7 @@ const [,, work, fmt, out, nw = '3', stills] = process.argv;
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const dados = JSON.parse(fs.readFileSync(path.join(work, 'dados.json'), 'utf8'));
 dados.fmt = fmt;
-dados.capa = 'file://' + path.resolve(work, 'capa.jpg');
+dados.capa = 'file://' + path.resolve(work, 'capa.jpg'); if (stills) dados.sem_legenda = true;
 const [W, H] = fmt === '9x16' ? [1080, 1920] : [1920, 1080];
 const FPS = 30;
 const total = Math.round(dados.duracao * FPS);

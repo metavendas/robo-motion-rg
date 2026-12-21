@@ -164,7 +164,7 @@ def montar(item, dia, pasta: Path, nw=3):
         shutil.rmtree(q)
         saidas[fmt] = mp4
     # capa (quadro do gancho com titulo inteiro)
-    run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", str(round(cenas[0]["dur"] - .4, 2))])
+    run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", str(round(max(0.25, cenas[0]["dur"] - 1.1), 2))])
     capa = next(pasta.glob("s_16x9_*.jpg"))
     capa.rename(pasta / "thumb_16x9.jpg")
     conferir(saidas, duracao, pasta)
