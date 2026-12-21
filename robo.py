@@ -25,9 +25,12 @@ AQUI = Path(__file__).resolve().parent
 RENDER = AQUI / "render"
 EDGE = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion"
 PRINCIPAL = "@redeglobaldecomunicacao"
-PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao voltar (False religa)
 SITE = "redeglobaldecomunicacao.com.br"
-FALA_CTA = "Matéria completa no site da Rede Global, com o link na descrição. Inscreva-se no canal."
+PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao voltar (False religa)
+# Fecho de todo motion (pedido do Edson 21/12): assinatura. Moedas em ASSINATURA_MOEDAS (padrao "reais";
+# "reais ou dólar" so depois de confirmar o PayPal). A URL vai escrita por extenso para a voz ler certo.
+def fala_cta():
+    return f"Assine nosso conteúdo em {redes.moedas()}: acesse rede global de comunicação ponto com ponto bê erre e clique em Assine Já."
 AVISOS = {
     "saude": "Conteúdo informativo. Não substitui a orientação de um médico ou nutricionista.",
     "economia": "Conteúdo informativo. Não é recomendação de investimento.",
@@ -82,46 +85,11 @@ def dia_brt():
 
 
 # ------------------------------------------------------------------ montagem
-def montar(item, dia, pasta: Path, nw=3):
-    tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
-    pasta.mkdir(parents=True, exist_ok=True)
-    (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
-    # capa do artigo (Pixabay, credito na descricao)
-    urllib.request.urlretrieve(art["thumbnail_url"], pasta / "capa.jpg")
-
-    falas = [{"id": "gancho", "tipo": "gancho", "fala": limpa(rot["gancho"]["fala"]), "tela": limpa(rot["gancho"]["tela"])}]
-    n = len(rot["pontos"])
-    for k, p in enumerate(rot["pontos"]):
-        falas.append({"id": f"p{k+1}", "tipo": "ponto", "k": k, "n": n, "fala": limpa(p["fala"]),
-                      "tela": limpa(p["tela"]), "destaque": limpa(p["destaque"])[:1].upper() + limpa(p["destaque"])[1:]})
-    falas.append({"id": "fecho", "tipo": "fecho", "fala": limpa(rot["fecho"]["fala"]), "tela": limpa(rot["fecho"]["tela"])})
-    falas.append({"id": "cta", "tipo": "cta", "fala": FALA_CTA, "tela": ""})
-
-    log(tema, "voz", cfg["voz"])
-    vz = edge("voz", voz=cfg["voz"], itens=[{"id": f["id"], "texto": f["fala"]} for f in falas])
-    (pasta / "voz").mkdir(exist_ok=True)
-    for it in vz["itens"]:
-        (pasta / "voz" / f"{it['id']}.mp3").write_bytes(base64.b64decode(it["audio"]))
-
-    # tempos na grade de batidas (cortes no compasso da trilha)
-    beat = 60 / BPM.get(tema, 96)
-    t, cenas = 0.0, []
-    for f in falas:
-        vd = dur_audio(pasta / "voz" / f"{f['id']}.mp3")
-        alvo = vd + 0.3 + (0.35 if f["tipo"] != "cta" else 2.4)
-        d = max(2, round(alvo / beat + 0.49)) * beat
-        cenas.append({**f, "ini": round(t, 3), "dur": round(d, 3), "vini": round(t + 0.3, 3), "vdur": round(vd, 3)})
-        t += d
-    duracao = round(t, 3)
-    dados = {"dia": dia, "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"],
-             "aviso": AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
-             "semente": int(dia.replace("-", "")) + cfg["ordem"]}
-    (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    # audio: voz posicionada + trilha + mix -14 LUFS
+def mixar(pasta: Path, cenas, duracao, bpm, semente):
+    """Audio: voz de cada cena no seu tempo + trilha por codigo (abaixa sob a voz) + mix -14 LUFS -> mix.wav"""
     cortes = ",".join(str(c["ini"]) for c in cenas[1:])
-    run([sys.executable, str(RENDER / "trilha.py"), str(pasta / "trilha.wav"), str(BPM.get(tema, 96)),
-         str(dados["semente"]), str(duracao), cortes, str(cenas[-1]["ini"])])
+    run([sys.executable, str(RENDER / "trilha.py"), str(pasta / "trilha.wav"), str(bpm),
+         str(semente), str(duracao), cortes, str(cenas[-1]["ini"])])
     ent, fil = [], []
     for i, c in enumerate(cenas):
         ent += ["-i", str(pasta / "voz" / f"{c['id']}.mp3")]
@@ -140,6 +108,46 @@ def montar(item, dia, pasta: Path, nw=3):
     run(["ffmpeg", "-y", "-i", str(pasta / "mix_bruto.wav"), "-af",
          f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
          "-ar", "48000", str(pasta / "mix.wav")])
+
+
+def montar(item, dia, pasta: Path, nw=3):
+    tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
+    # capa do artigo (Pixabay, credito na descricao)
+    urllib.request.urlretrieve(art["thumbnail_url"], pasta / "capa.jpg")
+
+    falas = [{"id": "gancho", "tipo": "gancho", "fala": limpa(rot["gancho"]["fala"]), "tela": limpa(rot["gancho"]["tela"])}]
+    n = len(rot["pontos"])
+    for k, p in enumerate(rot["pontos"]):
+        falas.append({"id": f"p{k+1}", "tipo": "ponto", "k": k, "n": n, "fala": limpa(p["fala"]),
+                      "tela": limpa(p["tela"]), "destaque": limpa(p["destaque"])[:1].upper() + limpa(p["destaque"])[1:]})
+    falas.append({"id": "fecho", "tipo": "fecho", "fala": limpa(rot["fecho"]["fala"]), "tela": limpa(rot["fecho"]["tela"])})
+    falas.append({"id": "cta", "tipo": "cta", "fala": fala_cta(), "tela": ""})
+
+    log(tema, "voz", cfg["voz"])
+    vz = edge("voz", voz=cfg["voz"], itens=[{"id": f["id"], "texto": f["fala"]} for f in falas])
+    (pasta / "voz").mkdir(exist_ok=True)
+    for it in vz["itens"]:
+        (pasta / "voz" / f"{it['id']}.mp3").write_bytes(base64.b64decode(it["audio"]))
+
+    # tempos na grade de batidas (cortes no compasso da trilha)
+    beat = 60 / BPM.get(tema, 96)
+    t, cenas = 0.0, []
+    for f in falas:
+        vd = dur_audio(pasta / "voz" / f"{f['id']}.mp3")
+        alvo = vd + 0.3 + (0.35 if f["tipo"] != "cta" else 1.1)
+        d = max(2, round(alvo / beat + 0.49)) * beat
+        cenas.append({**f, "ini": round(t, 3), "dur": round(d, 3), "vini": round(t + 0.3, 3), "vdur": round(vd, 3)})
+        t += d
+    duracao = round(t, 3)
+    dados = {"dia": dia, "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"],
+             "aviso": AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
+             "semente": int(dia.replace("-", "")) + cfg["ordem"],
+             "assinar": {"moedas": redes.moedas(), "acervo": redes.acervo(), "url": SITE}, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
+    (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    mixar(pasta, cenas, duracao, BPM.get(tema, 96), dados["semente"])
 
     saidas = {}
     for fmt in ("16x9", "9x16"):
@@ -230,9 +238,12 @@ def publicar(item, saidas, dados, pasta):
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
     tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg["nome"]]
     credito = f"Imagem: {art.get('capa_credito')}." if art.get("capa_credito") else ""
-    base = (f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{art['link']}\n\n"
-            f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
-            f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
+    def base(handle, fmt):  # link com rastreio por canal e formato (utm_content = dia_canal_formato)
+        ex = f"{handle.lstrip('@')}_{fmt}"
+        return (f"⭐ {redes.assinar_txt('youtube', tema, dados['dia'], ex)}\n\n"
+                f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
+                f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
+                f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
     titulo = limpa(rot["titulo_youtube"])
     agora = datetime.now(timezone.utc)
     feitos = []
@@ -244,10 +255,10 @@ def publicar(item, saidas, dados, pasta):
         def iso(t): return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
         # o principal recebe titulo e abertura diferentes (regra de conteudo repetido do YouTube)
         tit = f"{cfg['nome']} | {titulo}" if principal and len(titulo) + len(cfg["nome"]) < 92 else titulo
-        desc = (f"Rede Global {cfg['nome']}: a notícia do dia em 1 minuto.\n\n" + base) if principal else base
-        v1 = subir(yt, saidas["16x9"], tit, desc, tags, iso(t16), pasta / "thumb_16x9.jpg")
+        abre = f"Rede Global {cfg['nome']}: a notícia do dia em 1 minuto.\n\n" if principal else ""
+        v1 = subir(yt, saidas["16x9"], tit, abre + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg")
         feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16)})
-        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), desc + " #shorts", tags, iso(t9))
+        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + base(handle, "short") + " #shorts", tags, iso(t9))
         feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9)})
         log(tema, handle, "enviado", v1, v2)
     return feitos
@@ -303,7 +314,8 @@ def main():
             # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
             outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
             edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
-                 videos={"youtube": videos, "redes": outras})
+                 videos={"youtube": videos, "redes": outras, "cta_ini": dados["cenas"][-1]["ini"], "duracao": dados["duracao"],
+                         "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID")})
             relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos, "redes": outras})
         except Exception as e:
             log(it["tema"], "FALHOU:", e)

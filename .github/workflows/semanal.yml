@@ -1,0 +1,69 @@
+# Compilacao semanal: todo domingo 9h de Brasilia junta os motions da semana (domingo a sabado) por tema,
+# com abertura e fecho novos, e publica no canal de cada tema ("A semana em Saude", "A semana em Economia"...).
+# Os videos vem dos artefatos das rodadas diarias (16:9 em HD, guardados 10 dias). Tema com menos de 3 motions na semana nao sai.
+name: compilacao-semanal
+on:
+  schedule:
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+    inputs:
+      ate:
+        description: "Ultimo dia da semana (AAAA-MM-DD). Vazio = ontem"
+        required: false
+      so:
+        description: "So um tema (saude, economia, trabalho, geopolitica). Vazio = todos"
+        required: false
+      publicar:
+        description: "Publicar no YouTube?"
+        type: boolean
+        default: true
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: compilacao-semanal
+  cancel-in-progress: false
+jobs:
+  semanal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy google-api-python-client google-auth
+          npm install --no-save playwright@1
+      - name: Compilar e publicar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          ASSINATURA_MOEDAS: ${{ vars.ASSINATURA_MOEDAS }}
+          ASSINATURA_ACERVO: ${{ vars.ASSINATURA_ACERVO }}
+          SEMANAL_MIN_TEMA: ${{ vars.SEMANAL_MIN_TEMA }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          ARGS="--saida semanal"
+          [ -n "${{ inputs.ate }}" ] && ARGS="$ARGS --ate ${{ inputs.ate }}"
+          [ -n "${{ inputs.so }}" ] && ARGS="$ARGS --so ${{ inputs.so }}"
+          [ "${{ inputs.publicar }}" = "false" ] && ARGS="$ARGS --sem-publicar"
+          python semanal.py $ARGS
+      - name: Guardar compilacoes e relatorio (7 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semanal-${{ github.run_id }}
+          path: |
+            semanal/relatorio.json
+            semanal/*/semana_*.mp4
+            semanal/*/descricao.txt
+            semanal/*/thumb.jpg
+          retention-days: 7

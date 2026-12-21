@@ -24,7 +24,7 @@ for (const [i, c] of dados.cenas.entries()) {
     window.render(t, Math.round(t * 30));
     const sc = document.getElementById('sc' + i);
     const out = [];
-    const boxes = [...sc.querySelectorAll('.titulo,.tela,.destaque,.cta-url,.card,.pill,.num')].map(e => {
+    const boxes = [...sc.querySelectorAll('.titulo,.tela,.destaque,.cta-url,.card,.pill,.num,.meta,.assine')].map(e => {
       let r = e.getBoundingClientRect();
       if (!e.classList.contains('card') && !e.classList.contains('pill')) { const rg = document.createRange(); rg.selectNodeContents(e); r = rg.getBoundingClientRect(); }
       return { c: e.className.split(' ').pop(), x: r.left, y: r.top, r: r.right, b: r.bottom, sw: e.scrollWidth, cw: e.clientWidth };
@@ -39,7 +39,7 @@ for (const [i, c] of dados.cenas.entries()) {
         if (V && k.r > 1010) out.push(`${k.c} na faixa dos botoes do Shorts`);
       }
     }
-    const txt = boxes.filter(k => ['titulo','tela','destaque','card','num'].includes(k.c));
+    const txt = boxes.filter(k => ['titulo','tela','destaque','card','num','meta','btn','cta-url'].includes(k.c));
     for (let a = 0; a < txt.length; a++) for (let z = a + 1; z < txt.length; z++) {
       const A = txt[a], B = txt[z];
       const ix = Math.min(A.r, B.r) - Math.max(A.x, B.x), iy = Math.min(A.b, B.b) - Math.max(A.y, B.y);

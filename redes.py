@@ -33,6 +33,36 @@ ABERTURAS = ["A notícia do dia em 1 minuto:", "Você viu isso?", "Em 1 minuto, 
              "Para entender rápido:", "Resumo da Rede Global:", "Fique por dentro:"]
 
 
+# Assinatura (fecho de todo motion). "reais" ate o PayPal em dolar ser confirmado; depois: ASSINATURA_MOEDAS="reais ou dólar"
+SITE_ASSINAR = "https://www.redeglobaldecomunicacao.com.br/"
+MEIOS = {"youtube": "video", "instagram": "social", "facebook": "social", "threads": "social", "linkedin": "social",
+         "telegram": "mensageiro", "app": "app", "site": "site", "tiktok": "social", "kwai": "social", "bilibili": "social"}
+
+
+def moedas():
+    return (os.environ.get("ASSINATURA_MOEDAS") or "reais").strip()
+
+
+def acervo():
+    """Linha do acervo no fecho (pedido do Edson 21/12). Numero conferido no banco: tabela videos tinha 415 ativos em 21/12/2026.
+    Trocar sem mexer no codigo: gh variable set ASSINATURA_ACERVO --body "Mais de N vídeos no acervo" (vazio = padrao)."""
+    return (os.environ.get("ASSINATURA_ACERVO") or "Mais de 400 vídeos no acervo").strip()
+
+
+def utm(url, rede, tema, dia, extra=""):
+    """Link com rastreio por rede: utm_source=rede, utm_medium=tipo, utm_campaign=motion_<tema>, utm_content=<dia>[_<extra>].
+    No site, cada clique (e cada assinatura) mostra de qual rede, tema e dia veio."""
+    pr = urllib.parse.urlsplit(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(pr.query) if not k.startswith("utm_")]
+    cont = re.sub(r"[^a-z0-9_-]+", "-", f"{dia}_{extra}".lower()).strip("-_") if extra else dia
+    q += [("utm_source", rede), ("utm_medium", MEIOS.get(rede, "social")), ("utm_campaign", f"motion_{tema}"), ("utm_content", cont)]
+    return urllib.parse.urlunsplit((pr.scheme, pr.netloc, pr.path, urllib.parse.urlencode(q), pr.fragment))
+
+
+def assinar_txt(rede, tema, dia, extra=""):
+    return f"Assine nosso conteúdo em {moedas()} ({acervo().lower()}): acesse {utm(SITE_ASSINAR, rede, tema, dia, extra)} e clique em Assine Já."
+
+
 class SemSegredo(Exception):
     pass
 
@@ -95,24 +125,33 @@ def preparar_arquivos(edge, saidas, pasta: Path, dia, tema):
 
 
 # ------------------------------------------------------------------ textos
-def textos(item, link):
+def textos(item, link, dia):
     tema, cfg, rot = item["tema"], item["config"], item["roteiro"]
+    L = lambda rede, extra="": utm(link, rede, tema, dia, extra)      # materia com rastreio por rede
+    A = lambda rede, extra="": assinar_txt(rede, tema, dia, extra)   # chamada de assinatura com rastreio
     titulo = rot["titulo_youtube"].strip()
     desc = rot["descricao"].strip()
     tags = HASHTAGS.get(tema, []) + ["#redeglobal"]
     pontos = [f"• {p['tela'].strip()}" for p in rot["pontos"]]
     return {
         "titulo": titulo, "descricao": desc, "tags": tags,
-        "reel": f"{titulo}\n\n{desc}\n\nMatéria completa no site da Rede Global (link na bio).\n\n" + " ".join(tags),
-        "facebook": lambda i: f"{ABERTURAS[i % len(ABERTURAS)]} {titulo}\n\n{desc}\n\nMatéria completa: {link}\n\n" + " ".join(tags[:3]),
-        "threads": (f"{titulo}\n\n{desc}"[:380] + f"\n\nMatéria completa: {link}")[:500],
-        "linkedin": f"{titulo}\n\n{desc}\n\n" + "\n".join(pontos) + f"\n\nMatéria completa no jornal Rede Global: {link}\n\n" + " ".join(tags),
-        "telegram": f"<b>{_esc(titulo)}</b>\n\n{_esc(desc)}\n\n▶️ <a href=\"{link}\">Matéria completa no site</a>\n\n" + " ".join(tags),
-        "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {link}",
-        "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 acima. Poste no TikTok, Kwai e Bilibili.\n\n"
+        # Instagram nao tem link clicavel na legenda: o texto aponta o site e o Assine Ja (link da bio)
+        "reel": f"{titulo}\n\n{desc}\n\nMatéria completa no site da Rede Global (link na bio).\n"
+                f"Assine nosso conteúdo em {moedas()} ({acervo().lower()}): redeglobaldecomunicacao.com.br, botão Assine Já.\n\n" + " ".join(tags),
+        "facebook": lambda i: (f"{ABERTURAS[i % len(ABERTURAS)]} {titulo}\n\n{desc}\n\nMatéria completa: {L('facebook', f'pagina{i + 1}')}\n\n"
+                               f"{A('facebook', f'pagina{i + 1}')}\n\n" + " ".join(tags[:3])),
+        "threads": (f"{titulo}\n\n{desc}"[:300] + f"\n\nMatéria completa: {L('threads')}")[:500],
+        "linkedin": (f"{titulo}\n\n{desc}\n\n" + "\n".join(pontos) + f"\n\nMatéria completa no jornal Rede Global: {L('linkedin')}\n\n"
+                     f"{A('linkedin')}\n\n" + " ".join(tags)),
+        "telegram": (f"<b>{_esc(titulo)}</b>\n\n{_esc(desc)}\n\n▶️ <a href=\"{L('telegram')}\">Matéria completa no site</a>\n"
+                     f"⭐ <a href=\"{utm(SITE_ASSINAR, 'telegram', tema, dia)}\">Assine nosso conteúdo em {moedas()}</a> (botão Assine Já)\n\n" + " ".join(tags)),
+        "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {L('app')}",
+        "site_desc": f"{desc}\n\n{L('site')}",
+        "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 acima. Poste no TikTok, Kwai e Bilibili.\n"
+                   f"Link da bio do TikTok (com rastreio): {utm(SITE_ASSINAR, 'tiktok', 'bio', 'perfil')}\n\n"
                    f"— TIKTOK —\n{titulo} {' '.join(tags)} #fyp #noticias\n\n"
                    f"— KWAI —\n{titulo}\n{desc[:150]}\n{' '.join(tags)} #kwai\n\n"
-                   f"— BILIBILI —\nTítulo: {titulo[:80]}\nDescrição: {desc}\nMatéria: {link}\nTags: {', '.join(t[1:] for t in tags)}"),
+                   f"— BILIBILI —\nTítulo: {titulo[:80]}\nDescrição: {desc}\nMatéria: {L('bilibili')}\n{A('bilibili')}\nTags: {', '.join(t[1:] for t in tags)}"),
     }
 
 
@@ -289,7 +328,7 @@ def pacote_edson(edge, urls, txt):
 
 
 def site(edge, item, urls, txt, yt_id, duracao):
-    return edge("site", tema=item["tema"], titulo=txt["titulo"], descricao=txt["descricao"] + "\n\n" + item["artigo"]["link"],
+    return edge("site", tema=item["tema"], titulo=txt["titulo"], descricao=txt["site_desc"],
                 youtube_id=yt_id, video_url=urls["16x9_leve"], capa_url=urls["capa_16x9"], duracao=duracao,
                 tags=[t.lstrip("#") for t in txt["tags"]])
 
@@ -325,7 +364,7 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
         return {"erro_geral": f"arquivos: {str(e)[:300]}"}
     res["arquivos"] = urls
     link = item["artigo"]["link"]
-    txt = textos(item, link)
+    txt = textos(item, link, dia)
     yt_principal = next((v["video_id"] for v in yt_videos if v["formato"] == "16x9" and v["canal"] == "@redeglobaldecomunicacao"), None) or next((v["video_id"] for v in yt_videos if v["formato"] == "16x9"), None)
 
     passos = [

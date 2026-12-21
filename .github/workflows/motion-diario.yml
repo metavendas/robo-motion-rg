@@ -52,6 +52,8 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          ASSINATURA_MOEDAS: ${{ vars.ASSINATURA_MOEDAS }}
+          ASSINATURA_ACERVO: ${{ vars.ASSINATURA_ACERVO }}
           CHROME_PATH: /usr/bin/google-chrome
         run: |
           if [ "${{ inputs.checar_redes }}" = "true" ]; then python robo.py --checar-redes; exit $?; fi
@@ -69,4 +71,5 @@ jobs:
             saida/relatorio.json
             saida/*/*.mp4
             saida/*/roteiro.json
-          retention-days: 7
+            saida/*/dados.json
+          retention-days: 10  # a compilacao de domingo busca aqui os 16:9 em HD da semana

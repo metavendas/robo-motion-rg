@@ -40,14 +40,19 @@
   #chap .c{flex:1}
   #chap .bar{height:5px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden}
   #chap .fill{height:100%;width:0;background:var(--acc)}
-  #brand{font-weight:800;letter-spacing:.3em;z-index:30}
-  #brand b{color:var(--red)}
+  #brand{z-index:30;display:flex;align-items:center;gap:.55em;font-weight:900;letter-spacing:.14em;line-height:1;
+    padding:.42em .8em .42em .5em;border-radius:.5em;background:rgba(5,7,12,.62);box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+  #brand svg{width:1.9em;height:1.9em;flex:none}
+  #brand .rg b{color:var(--red)}
+  #brand .nt{font-weight:800;letter-spacing:.2em;background:var(--red);color:#fff;padding:.32em .5em;border-radius:.28em;font-size:.78em}
   #cap{z-index:31;text-align:center;font-weight:800;line-height:1.15;text-shadow:0 4px 18px rgba(0,0,0,.85)}
   #cap span{display:inline-block;margin:0 .14em}
   #cap span.on{color:var(--acc)}
   #aviso{z-index:30;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:.02em}
   #wipe{position:absolute;inset:-10%;background:var(--acc);z-index:40;transform:translateX(-120%) skewX(-14deg)}
   .cta-url{font-weight:800;letter-spacing:.01em}
+  .assine{display:inline-flex;align-items:center;gap:.5em;padding:.55em 1.25em;border-radius:16px;background:var(--red);color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 50px rgba(227,32,43,.45)}
+  .cursor{position:absolute;width:1em;height:1em}
   .cta-sub{display:inline-flex;align-items:center;gap:.55em;padding:.5em 1.1em;border-radius:14px;background:var(--red);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
   .play{width:0;height:0;border-left:.75em solid #fff;border-top:.45em solid transparent;border-bottom:.45em solid transparent}
 </style>
@@ -61,7 +66,7 @@
   <div id="vig"></div>
   <canvas id="grain"></canvas>
   <div id="chap" class="L"></div>
-  <div id="brand" class="L">REDE <b>GLOBAL</b></div>
+  <div id="brand" class="L"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#E3202B" stroke-width="3.4"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="#E3202B" stroke-width="2.6"/><path d="M3.5 14h33M3.5 26h33" stroke="#E3202B" stroke-width="2.6"/></svg><span class="rg">REDE <b>GLOBAL</b></span><span class="nt">NOTÍCIAS</span></div>
   <div id="aviso" class="L"></div>
   <div id="cap" class="L"></div>
   <div id="wipe"></div>
@@ -101,9 +106,9 @@ chap.innerHTML = capCenas.map(() => '<div class="c"><div class="bar"><div class=
 if (V) Object.assign(chap.style, {left:'70px', right:'70px', top:'150px'});
 else Object.assign(chap.style, {left:'120px', right:'120px', top:'54px'});
 const brand = $('#brand');
-Object.assign(brand.style, V ? {left:'70px', top:'188px', fontSize:'26px'} : {left:'120px', bottom:'50px', fontSize:'22px'});
+Object.assign(brand.style, V ? {left:'70px', top:'184px', fontSize:'30px'} : {left:'120px', top:'92px', fontSize:'27px'});
 const aviso = $('#aviso'); aviso.textContent = D.aviso || '';
-Object.assign(aviso.style, V ? {left:'70px', right:'70px', top:'232px', fontSize:'22px'} : {right:'120px', bottom:'52px', fontSize:'20px', textAlign:'right', maxWidth:'900px'});
+Object.assign(aviso.style, V ? {left:'70px', right:'70px', top:'266px', fontSize:'22px'} : {right:'120px', bottom:'52px', fontSize:'20px', textAlign:'right', maxWidth:'900px'});
 const cap = $('#cap');
 Object.assign(cap.style, V ? {left:'70px', right:'70px', top:'1300px', fontSize:'52px'} : {left:'160px', right:'160px', top:'918px', fontSize:'46px'});
 
@@ -142,7 +147,26 @@ cenas.forEach((c, i) => {
       <div class="L meta" style="left:0;right:0;text-align:center;top:${V?700:300}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
       <div class="L tela" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?780:370}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
       <div class="L rule" style="left:${V?390:810}px;top:${V?1240:640}px;width:300px"></div>`;
-  } else { // cta
+  } else if (c.tipo === 'semana') { // abertura da compilacao semanal: "A semana em Saude" + capitulos
+    const itens = (c.itens || []).slice(0, V ? 6 : 7);
+    el.innerHTML = `
+      <div class="L" style="left:${V?90:120}px;top:${V?330:230}px;font-size:${V?28:26}px"><span class="pill">${esc(c.periodo || '')}</span></div>
+      <div class="L meta" style="left:${V?90:120}px;top:${V?420:322}px;font-size:${V?34:30}px;color:var(--acc)">${esc(c.sobre || 'A SEMANA EM')}</div>
+      <div class="L titulo" style="left:${V?90:120}px;${V?'right:90px':'width:880px'};top:${V?470:366}px;font-size:${V?120:140}px">${words(c.tela,'w')}</div>
+      <div class="L lista" style="left:${V?90:1080}px;right:${V?90:120}px;top:${V?760:232}px;font-size:${V?34:30}px">
+        ${itens.map((x,i) => `<div class="it" style="display:flex;gap:.7em;align-items:baseline;padding:.42em 0;border-bottom:1px solid rgba(255,255,255,.12)"><span class="num" style="font-size:.8em;color:var(--acc)">${String(i+1).padStart(2,'0')}</span><span style="font-weight:700;line-height:1.15">${esc(x)}</span></div>`).join('')}
+      </div>`;
+  } else if (c.tipo === 'cta') { // fecho: assinatura (o selo continua no canto)
+    const ass = D.assinar || {moedas:'reais', url:'redeglobaldecomunicacao.com.br'};
+    el.innerHTML = `
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?500:200}px;font-size:${V?30:26}px;color:var(--acc)">GOSTOU? APOIE O JORNALISMO</div>
+      <div class="L titulo" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?570:262}px;font-size:${V?96:112}px">${words('Assine nosso conteúdo','w')}</div>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?800:400}px;font-size:${V?34:32}px;color:#fff;letter-spacing:.12em;line-height:1.45">EM ${esc(ass.moedas.toUpperCase())}${ass.acervo ? (V ? '<br>' : ' · ') + esc(ass.acervo.toUpperCase()) : ''}</div>
+      <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?935:880):480}px;font-size:${V?54:68}px">${words('acesse ' + ass.url,'w')}</div>
+      <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1125:1070):610}px;font-size:${V?50:52}px"><span class="assine btn">clique em Assine Já</span></div>
+      <svg class="L cursor" viewBox="0 0 24 24" style="left:${V?640:1110}px;top:${V?(ass.acervo?1195:1140):680}px;font-size:${V?80:72}px"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#05070c" stroke-width="1.5"/></svg>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1305:1250):790}px;font-size:${V?28:26}px">INSCREVA-SE · ${esc(D.handle)}</div>`;
+  } else { // cta antigo (reserva)
     el.innerHTML = `
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?640:250}px;font-size:${V?30:26}px">MATÉRIA COMPLETA NO SITE</div>
       <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?710:310}px;font-size:${V?54:70}px">${words('redeglobaldecomunicacao.com.br','w')}</div>
@@ -174,7 +198,7 @@ cenas.forEach(c => {
 let ultimoGrupo = null;
 function legenda(t){
   const c = cenas.find(c => t >= c.ini && t < c.ini + c.dur);
-  if (!c || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
+  if (!c || c.tipo === 'cta' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
   const gp = c.grupos.find(gp => t <= gp[gp.length-1].e + .05) || c.grupos[c.grupos.length-1];
   if (gp !== ultimoGrupo) { cap.innerHTML = gp.map(p => `<span>${esc(p.w)}</span>`).join(''); ultimoGrupo = gp; }
   const sp = cap.children;
@@ -183,7 +207,8 @@ function legenda(t){
 }
 
 function anima(c, t){
-  const L = t - c.ini, d = c.dur, el = c.el;
+  const d = c.dur, el = c.el;
+  const L = (t - c.ini) + (c === cenas[0] ? .7 : 0); // gancho ja legivel no 1o quadro, junto do selo
   const fin = clamp(L / .35), fout = c.tipo === 'cta' ? 1 : clamp((d - L) / .3);
   el.style.opacity = Math.min(fin, fout);
   el.style.transform = `translateY(${(1-eo(fin))*30}px)`;
@@ -201,6 +226,12 @@ function anima(c, t){
     dv.parentElement.style.opacity = clamp((L-.05)/.25);
     dv.parentElement.style.textShadow = `0 0 ${40 + 20*Math.sin(L*2)}px ${hexA(D.tema.cor,.45)}`;
   }
+  el.querySelectorAll('.it').forEach((it, i) => { const p = eo((L - .5 - i*.18) / .5); it.style.opacity = p; it.style.transform = `translateX(${(1-p)*40}px)`; });
+  const btn = el.querySelector('.btn'), cur = el.querySelector('.cursor');
+  if (btn && cur) { const ch = clamp((L - 1.2) / .7), clk = clamp((L - 1.9) / .25);
+    cur.style.opacity = clamp((L - 1.0) / .3);
+    cur.style.transform = `translate(${(1-eo(ch))*160}px,${(1-eo(ch))*120}px) scale(${1 - .18*Math.sin(Math.PI*clk)})`;
+    btn.style.transform = `scale(${1 - .06*Math.sin(Math.PI*clk) + (L > 2.2 ? .03*Math.sin((L-2.2)*5) : 0)})`; }
   const sub = el.querySelector('.sub'); if (sub) sub.style.transform = `scale(${1 + .05*Math.sin(L*6)})`;
 }
 
@@ -230,7 +261,7 @@ function capitulos(t){
   chap.style.opacity = clamp(t / .6) * (t > cenas[cenas.length-1].ini ? clamp(1 - (t - cenas[cenas.length-1].ini)/.4) : 1);
   const fills = chap.querySelectorAll('.fill');
   capCenas.forEach((c,i) => fills[i].style.width = (clamp((t - c.ini)/c.dur)*100) + '%');
-  brand.style.opacity = clamp((t - .4)/.5);
+  brand.style.opacity = 1; // selo "Rede Global Noticias" visivel desde o 1o quadro
   aviso.style.opacity = D.aviso ? (t < cenas[0].dur ? clamp((t-.8)/.5) : clamp(1 - (t - cenas[0].dur)/.4)) : 0;
 }
 

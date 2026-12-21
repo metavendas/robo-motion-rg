@@ -60,3 +60,12 @@ Depois do YouTube, cada motion vai também para (arquivo `redes.py`):
 - Os vídeos ficam no bucket público `robo-motion`; os grandes são apagados depois de 3 dias, os leves ficam (o site usa).
 - Instalar: extrair o zip da fase 2 nesta pasta e rodar `segredos-redes.ps1` (grava os segredos e confere as contas sem publicar).
 - Conferir de novo a qualquer momento: Actions > motion-diario > Run workflow > marcar "So conferir as credenciais das redes".
+
+## Melhorias de 21/12/2026: selo, assinatura, rastreio e compilação semanal
+
+- **Abertura**: selo "REDE GLOBAL NOTÍCIAS" (globo desenhado por código) fixo no canto desde o 1º quadro, com a manchete do gancho já legível. Sem vinheta parada: os 3 primeiros segundos decidem a distribuição.
+- **Fecho** (5 a 8 s, voz + tela): "Assine nosso conteúdo em reais: acesse redeglobaldecomunicacao.com.br e clique em Assine Já". A moeda vem da variável do repositório `ASSINATURA_MOEDAS` (vazia = "reais"). Para ligar o dólar depois do teste do PayPal: `gh variable set ASSINATURA_MOEDAS --body "reais ou dólar"`.
+- **Acervo no fecho** (pedido 21/12): linha "Mais de 400 vídeos no acervo" na tela e nas legendas, pela variável `ASSINATURA_ACERVO` (vazia = padrão). Número conferido no banco em 21/12: 415 vídeos ativos na tabela videos. Trocar: `gh variable set ASSINATURA_ACERVO --body "Mais de N vídeos no acervo"`.
+- **Rastreio (UTM)**: todo link para o site leva `utm_source` = rede (youtube, facebook, threads, linkedin, telegram, app, site, bilibili), `utm_medium` = tipo, `utm_campaign` = `motion_<tema>` (ou `motion_semanal_<tema>`), `utm_content` = dia + canal/Página/formato. A assinatura também aparece na 1ª linha da descrição do YouTube. Instagram não aceita link clicável na legenda (vai "link na bio").
+- **Compilação semanal** (`semanal.py`, workflow `compilacao-semanal`, domingo 9h BRT): junta os motions publicados de domingo a sábado por tema, abertura nova com a lista das notícias, cada motion sem o próprio fecho, um fecho único, capítulos na descrição. Fonte: artefatos das rodadas diárias (16:9 HD + dados.json, guardados 10 dias). Tema com menos de 3 motions na semana não sai (`SEMANAL_MIN_TEMA`). Principal só recebe a compilação geral quando `PRINCIPAL_PAUSADO = False`.
+- Teste sem publicar: Actions > compilacao-semanal > Run workflow com "Publicar" desmarcado.
