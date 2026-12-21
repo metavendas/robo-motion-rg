@@ -232,11 +232,11 @@ cenas.forEach((c, i) => {
     el.innerHTML = V ? `
       <div class="L card" style="left:90px;top:330px;width:900px;height:600px"><img src="${D.capa}"></div>
       <div class="L" style="left:90px;top:980px;font-size:28px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
-      <div class="L titulo" style="left:90px;right:90px;top:1060px;font-size:${c.tela.length > 34 ? 78 : 92}px">${words(c.tela,'w')}</div>`
+      <div class="L titulo fit" data-lim="1270" style="left:90px;right:90px;top:1060px;font-size:${c.tela.length > 34 ? 78 : 92}px">${words(c.tela,'w')}</div>`
     : `
       <div class="L card" style="left:1010px;top:190px;width:800px;height:534px"><img src="${D.capa}"></div>
       <div class="L" style="left:120px;top:250px;font-size:24px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
-      <div class="L titulo" style="left:120px;width:840px;top:330px;font-size:${c.tela.length > 34 ? 84 : 98}px">${words(c.tela,'w')}</div>`;
+      <div class="L titulo fit" data-lim="880" style="left:120px;width:840px;top:330px;font-size:${c.tela.length > 34 ? 84 : 98}px">${words(c.tela,'w')}</div>`;
   } else if (c.tipo === 'ponto') {
     const esq = c.k % 2 === 0;
     const fs = c.destaque.length > 7 ? (V ? 170 : 190) : (V ? 230 : 260);
@@ -255,7 +255,7 @@ cenas.forEach((c, i) => {
   } else if (c.tipo === 'fecho') {
     el.innerHTML = `
       <div class="L meta" style="left:0;right:0;text-align:center;top:${V?700:300}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
-      <div class="L tela" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?780:370}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
+      <div class="L tela fit" data-lim="${V?1220:620}" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?780:370}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
       <div class="L rule" style="left:${V?390:810}px;top:${V?1240:640}px;width:300px"></div>`;
   } else if (c.tipo === 'semana') { // abertura da compilacao semanal: "A semana em Saude" + capitulos
     const itens = (c.itens || []).slice(0, V ? 6 : 7);

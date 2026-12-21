@@ -377,10 +377,11 @@ def main():
     relatorio = {"dia": dia, "itens": []}
     hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
     feitos = 0
+    tentativas = 0
     for it in esc["itens"]:
         if a.tema and it["tema"] != a.tema:
             continue
-        if feitos >= a.max:
+        if feitos >= a.max or tentativas >= a.max + 1:
             break
         if it["tema"] == "geopolitica" and not a.dia and hora < 14:
             relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": "geopolitica sai a partir das 14h"})
@@ -391,13 +392,16 @@ def main():
             continue
         art = it["artigo"]
         log(it["tema"], "artigo:", art["titulo"])
+        tentativas += 1
         try:
             r = edge("roteiro", artigo_id=art["id"])
             if not r.get("ok"):
                 raise RuntimeError("conferencia de fatos reprovou: " + "; ".join(r.get("problemas") or [r.get("erro", "?")]))
             it["roteiro"] = r["roteiro"]
-            feitos += 1
             saidas, dados = montar(it, dia, saida / it["tema"], a.workers)
+            # 21/12: so conta a rodada depois do video pronto. Se a conferencia ou o layout reprovarem um tema,
+            # a mesma rodada tenta o proximo tema (no maximo 2 tentativas), em vez de terminar sem publicar nada.
+            feitos += 1
             if a.sem_publicar:
                 relatorio["itens"].append({"tema": it["tema"], "status": "montado", "artigo": art["titulo"],
                                            "arquivos": [str(p) for p in saidas.values()]})
