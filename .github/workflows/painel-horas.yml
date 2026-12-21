@@ -1,0 +1,43 @@
+# Painel semanal de horas dos 7 canais (mudanca 4 da estrategia, 21/12/2026): toda segunda 9h de Brasilia.
+# Le o YouTube Analytics (escopo yt-analytics.readonly), grava em robo_youtube_horas e manda o painel ao Edson.
+# Nao publica nada e nao mexe na grade dos motions.
+name: painel-horas
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      enviar:
+        description: "Gravar no banco e mandar ao Edson?"
+        type: boolean
+        default: true
+concurrency:
+  group: painel-horas
+  cancel-in-progress: false
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth
+      - name: Painel
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+        run: |
+          ARGS=""
+          [ "${{ inputs.enviar }}" = "false" ] && ARGS="--sem-enviar"
+          python painel.py $ARGS
+      - name: Guardar o painel (30 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: painel-${{ github.run_id }}
+          path: painel/painel.json
+          retention-days: 30

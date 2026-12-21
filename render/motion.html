@@ -54,6 +54,17 @@
   .assine{display:inline-flex;align-items:center;gap:.5em;padding:.55em 1.25em;border-radius:16px;background:var(--red);color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 50px rgba(227,32,43,.45)}
   .cursor{position:absolute;width:1em;height:1em}
   .cta-sub{display:inline-flex;align-items:center;gap:.55em;padding:.5em 1.1em;border-radius:14px;background:var(--red);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+  .full{position:absolute;overflow:hidden}
+  .full img{width:100%;height:100%;object-fit:cover;display:block}
+  .big{font-weight:900;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:3px var(--acc);opacity:.85}
+  .painel{background:var(--acc);color:#05070c}
+  .painel .meta{color:#05070c}
+  .linha{height:4px;background:rgba(255,255,255,.18);border-radius:2px}
+  .dot{position:absolute;width:22px;height:22px;border-radius:50%;margin:-9px 0 0 -11px;background:#1b2130;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .dot.on{background:var(--acc);box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 28px var(--acc)}
+  .lista2 .it{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .aovivo{display:inline-flex;align-items:center;gap:.6em;padding:.45em 1em;border-radius:999px;background:var(--red);color:#fff;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+  .aovivo i{width:.7em;height:.7em;border-radius:50%;background:#fff;display:inline-block}
   .play{width:0;height:0;border-left:.75em solid #fff;border-top:.45em solid transparent;border-bottom:.45em solid transparent}
 </style>
 </head>
@@ -101,7 +112,7 @@ const PART = Array.from({length: 70}, () => ({x:R0(), y:R0(), z:.3+R0()*.7, r:1+
 // ---------- capítulos ----------
 const cenas = D.cenas;
 const chap = $('#chap');
-const capCenas = cenas.filter(c => c.tipo !== 'cta');
+const capCenas = cenas.filter(c => c.tipo !== 'cta' && c.tipo !== 'estreia');
 chap.innerHTML = capCenas.map(() => '<div class="c"><div class="bar"><div class="fill"></div></div></div>').join('');
 if (V) Object.assign(chap.style, {left:'70px', right:'70px', top:'150px'});
 else Object.assign(chap.style, {left:'120px', right:'120px', top:'54px'});
@@ -116,9 +127,108 @@ Object.assign(cap.style, V ? {left:'70px', right:'70px', top:'1300px', fontSize:
 const cam = $('#cam');
 function words(t, cls=''){ return String(t).split(/\s+/).filter(Boolean).map(w => `<span class="mask"><span class="${cls}">${esc(w)}</span></span>`).join(' '); }
 const dataTxt = D.dia.split('-').reverse().join('.');
+// ---------- moldes (mudanca 6, 21/12/2026): 4 composicoes que se alternam por dia e por canal ----------
+// 0 Painel (original) · 1 Manchete (foto cheia, texto centralizado, corte com flash)
+// 2 Ficha (faixa na cor do tema, numero vazado, corte vertical) · 3 Linha do tempo (foto lateral, trilho de pontos, corte em iris)
+const M = ((D.molde | 0) % 4 + 4) % 4;
+const pontos = cenas.filter(c => c.tipo === 'ponto');
+function trilho(k, x0, x1, y){ // trilho de pontos (molde 3)
+  const n = pontos.length || 1;
+  return `<div class="L linha" style="left:${x0}px;width:${x1-x0}px;top:${y}px"></div>` + pontos.map((p, j) =>
+    `<div class="dot${j <= k ? ' on' : ''}" style="left:${x0 + (x1-x0) * (n === 1 ? .5 : j/(n-1))}px;top:${y+2}px"></div>`).join('');
+}
+const MOLDE = {
+  1: {
+    gancho: c => V ? `
+      <div class="full" style="left:0;top:0;width:${W}px;height:${H}px"><img src="${D.capa}" style="filter:brightness(.62) saturate(1.1)"></div>
+      <div class="L" style="left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(180deg,rgba(5,7,12,.2) 20%,rgba(5,7,12,.92) 62%)"></div>
+      <div class="L" style="left:90px;top:700px;font-size:28px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
+      <div class="L titulo fit" data-lim="1270" style="left:90px;right:90px;top:790px;font-size:98px">${words(c.tela,'w')}</div>`
+    : `
+      <div class="full" style="left:0;top:0;width:${W}px;height:${H}px"><img src="${D.capa}" style="filter:brightness(.6) saturate(1.1)"></div>
+      <div class="L" style="left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(0deg,rgba(5,7,12,.94) 18%,rgba(5,7,12,.25) 75%)"></div>
+      <div class="L" style="left:120px;top:470px;font-size:24px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
+      <div class="L titulo fit" data-lim="880" style="left:120px;width:1500px;top:540px;font-size:96px">${words(c.tela,'w')}</div>`,
+    ponto: c => `
+      <div class="full" style="left:0;top:0;width:${W}px;height:${H}px;opacity:.28"><img src="${D.capa}" class="crop"></div>
+      <div class="L num" style="left:0;right:0;text-align:center;top:${V?440:220}px;font-size:${V?30:26}px">${String(c.k+1).padStart(2,'0')} / ${String(c.n).padStart(2,'0')}</div>
+      <div class="L destaque centro" style="left:0;right:0;text-align:center;top:${V?520:290}px;font-size:${V?200:230}px"><span class="dv"></span></div>
+      <div class="L rule" style="left:${V?420:840}px;top:0px;width:240px;transform-origin:50% 50%"></div>
+      <div class="L tela" style="left:${V?90:220}px;right:${V?90:220}px;text-align:center;top:0px;font-size:${V?68:66}px">${words(c.tela,'w')}</div>`,
+    fecho: c => `
+      <div class="L meta" style="left:${V?90:120}px;top:${V?640:260}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L rule" style="left:${V?90:120}px;top:${V?700:310}px;width:180px"></div>
+      <div class="L tela fit" data-lim="${V?1270:880}" style="left:${V?90:120}px;right:${V?90:420}px;top:${V?750:360}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>`,
+  },
+  2: {
+    gancho: c => V ? `
+      <div class="L painel" style="left:0;top:300px;width:${W}px;height:250px"></div>
+      <div class="L meta" style="left:90px;top:350px;font-size:30px;color:#05070c">${esc(D.tema.nome.toUpperCase())} · ${dataTxt}</div>
+      <div class="L meta" style="left:90px;top:420px;font-size:44px;color:#05070c;letter-spacing:.08em">HOJE EM ${pontos.length} PONTOS</div>
+      <div class="L titulo fit" data-lim="1000" style="left:90px;right:90px;top:620px;font-size:92px">${words(c.tela,'w')}</div>
+      <div class="L card" style="left:90px;top:1040px;width:420px;height:230px"><img src="${D.capa}"></div>`
+    : `
+      <div class="L painel" style="left:0;top:0;width:760px;height:${H}px"></div>
+      <div class="L meta" style="left:120px;top:250px;font-size:26px;color:#05070c">${esc(D.tema.nome.toUpperCase())} · ${dataTxt}</div>
+      <div class="L lista2" style="left:120px;width:560px;top:320px;font-size:30px;color:#05070c">
+        ${pontos.map((p,j) => `<div class="it" style="padding:.35em 0;border-bottom:2px solid rgba(5,7,12,.2);font-weight:800;line-height:1.15"><span style="opacity:.6">${String(j+1).padStart(2,'0')}</span> ${esc(p.tela)}</div>`).join('')}
+      </div>
+      <div class="L titulo fit" data-lim="600" style="left:860px;width:940px;top:240px;font-size:84px">${words(c.tela,'w')}</div>
+      <div class="L card" style="left:860px;top:640px;width:440px;height:240px"><img src="${D.capa}"></div>`,
+    ponto: c => V ? `
+      <div class="L big" style="left:80px;top:330px;font-size:300px">${String(c.k+1).padStart(2,'0')}</div>
+      <div class="L num" style="left:560px;top:420px;font-size:30px">DE ${String(c.n).padStart(2,'0')}</div>
+      <div class="L destaque" style="left:84px;top:680px;font-size:200px"><span class="dv"></span></div>
+      <div class="L rule" style="left:90px;top:0px;width:260px"></div>
+      <div class="L tela" style="left:90px;right:90px;top:0px;font-size:68px">${words(c.tela,'w')}</div>`
+    : `
+      <div class="L painel" style="left:0;top:0;width:600px;height:${H}px;opacity:.92"></div>
+      <div class="L big" style="left:90px;top:300px;font-size:380px;-webkit-text-stroke:4px #05070c">${String(c.k+1).padStart(2,'0')}</div>
+      <div class="L num" style="left:120px;top:250px;font-size:26px;color:#05070c">DE ${String(c.n).padStart(2,'0')}</div>
+      <div class="L destaque" style="left:700px;top:260px;font-size:230px"><span class="dv"></span></div>
+      <div class="L rule" style="left:708px;top:0px;width:240px"></div>
+      <div class="L tela" style="left:708px;width:1080px;top:0px;font-size:66px">${words(c.tela,'w')}</div>`,
+    fecho: c => `
+      <div class="L painel" style="left:${V?90:260}px;right:${V?90:260}px;top:${V?620:230}px;height:${V?640:600}px;border-radius:26px;opacity:.14"></div>
+      <div class="L meta" style="left:${V?130:320}px;top:${V?670:280}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L tela fit" data-lim="${V?1220:800}" style="left:${V?130:320}px;right:${V?130:320}px;top:${V?740:340}px;font-size:${V?90:96}px">${words(c.tela,'w')}</div>`,
+  },
+  3: {
+    gancho: c => V ? `
+      <div class="L" style="left:0;right:0;text-align:center;top:330px;font-size:28px"><span class="pill">${esc(D.tema.nome)}</span></div>
+      <div class="L meta" style="left:0;right:0;text-align:center;top:410px;font-size:28px">${dataTxt}</div>
+      <div class="L titulo fit centro" data-lim="1000" style="left:90px;right:90px;text-align:center;top:480px;font-size:96px">${words(c.tela,'w')}</div>
+      ${trilho(-1, 140, 940, 1150)}`
+    : `
+      <div class="L" style="left:0;right:0;text-align:center;top:230px;font-size:24px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
+      <div class="L titulo fit centro" data-lim="720" style="left:210px;right:210px;text-align:center;top:310px;font-size:100px">${words(c.tela,'w')}</div>
+      ${trilho(-1, 360, 1560, 800)}`,
+    ponto: c => V ? `
+      <div class="L card" style="left:90px;top:300px;width:900px;height:380px"><img src="${D.capa}" class="crop"></div>
+      ${trilho(c.k, 140, 940, 730)}
+      <div class="L num" style="left:90px;top:766px;font-size:28px">${String(c.k+1).padStart(2,'0')} / ${String(c.n).padStart(2,'0')}</div>
+      <div class="L destaque" style="left:84px;top:850px;font-size:180px"><span class="dv"></span></div>
+      <div class="L rule" style="left:90px;top:0px;width:260px"></div>
+      <div class="L tela" style="left:90px;right:90px;top:0px;font-size:62px">${words(c.tela,'w')}</div>`
+    : `
+      <div class="full" style="left:1180px;top:0;width:740px;height:${H}px"><img src="${D.capa}" class="crop"></div>
+      <div class="L" style="left:1100px;top:0;width:200px;height:${H}px;background:linear-gradient(90deg,var(--ink),rgba(5,7,12,0))"></div>
+      <div class="L num" style="left:120px;top:230px;font-size:26px">${String(c.k+1).padStart(2,'0')} / ${String(c.n).padStart(2,'0')}</div>
+      <div class="L destaque" style="left:112px;top:290px;font-size:220px"><span class="dv"></span></div>
+      <div class="L rule" style="left:120px;top:0px;width:240px"></div>
+      <div class="L tela" style="left:120px;width:900px;top:0px;font-size:64px">${words(c.tela,'w')}</div>
+      ${trilho(c.k, 120, 1000, 860)}`,
+    fecho: c => `
+      <div class="L meta" style="left:0;right:0;text-align:center;top:${V?660:250}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L tela fit centro" data-lim="${V?1080:700}" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?740:320}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
+      ${V ? trilho(pontos.length, 140, 940, 1180) : trilho(pontos.length, 360, 1560, 800)}`,
+  },
+};
 cenas.forEach((c, i) => {
   const el = document.createElement('div'); el.className = 'scene'; el.id = 'sc' + i; c.el = el;
-  if (c.tipo === 'gancho') {
+  if (M && MOLDE[M][c.tipo]) {
+    el.innerHTML = MOLDE[M][c.tipo](c);
+  } else if (c.tipo === 'gancho') {
     el.innerHTML = V ? `
       <div class="L card" style="left:90px;top:330px;width:900px;height:600px"><img src="${D.capa}"></div>
       <div class="L" style="left:90px;top:980px;font-size:28px"><span class="pill">${esc(D.tema.nome)}</span> <span class="meta" style="margin-left:18px">${dataTxt}</span></div>
@@ -156,16 +266,48 @@ cenas.forEach((c, i) => {
       <div class="L lista" style="left:${V?90:1080}px;right:${V?90:120}px;top:${V?760:232}px;font-size:${V?34:30}px">
         ${itens.map((x,i) => `<div class="it" style="display:flex;gap:.7em;align-items:baseline;padding:.42em 0;border-bottom:1px solid rgba(255,255,255,.12)"><span class="num" style="font-size:.8em;color:var(--acc)">${String(i+1).padStart(2,'0')}</span><span style="font-weight:700;line-height:1.15">${esc(x)}</span></div>`).join('')}
       </div>`;
+  } else if (c.tipo === 'ponte') { // compilacao de domingo: narracao de ligacao antes de cada noticia
+    const itens = (c.itens || []).slice(0, V ? 3 : 4);
+    el.innerHTML = V ? `
+      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">${esc(c.sobre || 'A SEGUIR')}</div>
+      <div class="L card" style="left:90px;top:400px;width:900px;height:300px"><img src="${D.capa}"></div>
+      <div class="L titulo fit" data-lim="930" style="left:90px;right:90px;top:740px;font-size:72px">${words(c.tela,'w')}</div>
+      <div class="L lista lista2" style="left:90px;right:90px;top:960px;font-size:30px">${itens.map(x => `<div class="it" style="padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15">${esc(x)}</div>`).join('')}</div>`
+    : `
+      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">${esc(c.sobre || 'A SEGUIR')}</div>
+      <div class="L titulo fit" data-lim="560" style="left:120px;width:880px;top:290px;font-size:80px">${words(c.tela,'w')}</div>
+      <div class="L lista lista2" style="left:120px;width:880px;top:600px;font-size:30px">${itens.map(x => `<div class="it" style="padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15">${esc(x)}</div>`).join('')}</div>
+      <div class="L card" style="left:1100px;top:240px;width:700px;height:470px"><img src="${D.capa}"></div>`;
+  } else if (c.tipo === 'sintese') { // compilacao de domingo: o que ligou as noticias da semana
+    const itens = (c.itens || []).slice(0, V ? 5 : 6);
+    el.innerHTML = V ? `
+      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">O QUE LIGOU A SEMANA</div>
+      <div class="L tela fit" data-lim="760" style="left:90px;right:90px;top:400px;font-size:84px">${words(c.tela,'w')}</div>
+      <div class="L lista lista2" style="left:90px;right:90px;top:800px;font-size:30px">${itens.map((x,i) => `<div class="it" style="display:flex;gap:.6em;padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15"><span class="num" style="color:var(--acc)">${String(i+1).padStart(2,'0')}</span>${esc(x)}</div>`).join('')}</div>`
+    : `
+      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">O QUE LIGOU A SEMANA</div>
+      <div class="L tela fit" data-lim="760" style="left:120px;width:820px;top:300px;font-size:88px">${words(c.tela,'w')}</div>
+      <div class="L lista lista2" style="left:1040px;right:120px;top:240px;font-size:28px">${itens.map((x,i) => `<div class="it" style="display:flex;gap:.6em;padding:.38em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15"><span class="num" style="color:var(--acc)">${String(i+1).padStart(2,'0')}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
   } else if (c.tipo === 'cta') { // fecho: assinatura (o selo continua no canto)
     const ass = D.assinar || {moedas:'reais', url:'redeglobaldecomunicacao.com.br'};
     el.innerHTML = `
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?500:200}px;font-size:${V?30:26}px;color:var(--acc)">GOSTOU? APOIE O JORNALISMO</div>
       <div class="L titulo" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?570:262}px;font-size:${V?96:112}px">${words('Assine nosso conteúdo','w')}</div>
-      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?800:400}px;font-size:${V?34:32}px;color:#fff;letter-spacing:.12em;line-height:1.45">EM ${esc(ass.moedas.toUpperCase())}${ass.acervo ? (V ? '<br>' : ' · ') + esc(ass.acervo.toUpperCase()) : ''}</div>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?800:400}px;font-size:${V?34:32}px;color:#fff;letter-spacing:.12em;line-height:1.45">${ass.preco ? 'POR <span style="color:var(--acc);font-weight:900">' + esc(ass.preco.toUpperCase()) + '</span>' : 'EM ' + esc(ass.moedas.toUpperCase())}${ass.acervo ? (V ? '<br>' : ' · ') + esc(ass.acervo.toUpperCase()) : ''}</div>
       <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?935:880):480}px;font-size:${V?54:68}px">${words('acesse ' + ass.url,'w')}</div>
       <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1125:1070):610}px;font-size:${V?50:52}px"><span class="assine btn">clique em Assine Já</span></div>
       <svg class="L cursor" viewBox="0 0 24 24" style="left:${V?640:1110}px;top:${V?(ass.acervo?1195:1140):680}px;font-size:${V?80:72}px"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#05070c" stroke-width="1.5"/></svg>
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1305:1250):790}px;font-size:${V?28:26}px">INSCREVA-SE · ${esc(D.handle)}</div>`;
+  } else if (c.tipo === 'estreia') { // anuncio da estreia ao vivo (21/12/2026, some sozinho depois de 01/01 13h)
+    const e = D.estreia || {nome:'Rede Global Responde', quando_tela:'01.01.2027 · 13H00', grade:'De segunda a sexta, às 13h', url_tela:'redeglobaldecomunicacao.com.br/lives'};
+    const X = V ? 70 : 120;
+    el.innerHTML = `
+      <div class="L" style="left:${X}px;right:${X}px;text-align:center;top:${V?440:150}px;font-size:${V?34:30}px"><span class="aovivo"><i></i>Ao vivo</span></div>
+      <div class="L titulo" style="left:${X}px;right:${X}px;text-align:center;top:${V?560:250}px;font-size:${V?110:120}px">${words(e.nome,'w')}</div>
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?850:410}px;font-size:${V?52:50}px;color:var(--acc);font-weight:900;letter-spacing:.08em">${esc(e.quando_tela)}</div>
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?940:490}px;font-size:${V?32:30}px;color:#fff;letter-spacing:.14em">${esc(e.grade)}</div>
+      <div class="L cta-url" style="left:${X}px;right:${X}px;text-align:center;top:${V?1060:580}px;font-size:${V?44:60}px">${words(e.url_tela,'w')}</div>
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?1170:700}px;font-size:${V?28:26}px">PERGUNTE E A REDE GLOBAL RESPONDE</div>`;
   } else { // cta antigo (reserva)
     el.innerHTML = `
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?640:250}px;font-size:${V?30:26}px">MATÉRIA COMPLETA NO SITE</div>
@@ -198,7 +340,7 @@ cenas.forEach(c => {
 let ultimoGrupo = null;
 function legenda(t){
   const c = cenas.find(c => t >= c.ini && t < c.ini + c.dur);
-  if (D.sem_legenda || !c || c.tipo === 'cta' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
+  if (D.sem_legenda || !c || c.tipo === 'cta' || c.tipo === 'estreia' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
   const gp = c.grupos.find(gp => t <= gp[gp.length-1].e + .05) || c.grupos[c.grupos.length-1];
   if (gp !== ultimoGrupo) { cap.innerHTML = gp.map(p => `<span>${esc(p.w)}</span>`).join(''); ultimoGrupo = gp; }
   const sp = cap.children;
@@ -209,12 +351,16 @@ function legenda(t){
 function anima(c, t){
   const d = c.dur, el = c.el;
   const L = (t - c.ini) + (c === cenas[0] ? .7 : 0); // gancho ja legivel no 1o quadro, junto do selo
-  const fin = clamp(L / .35), fout = c.tipo === 'cta' ? 1 : clamp((d - L) / .3);
+  const fin = clamp(L / .35), fout = c === cenas[cenas.length - 1] ? 1 : clamp((d - L) / .3);
   el.style.opacity = Math.min(fin, fout);
   el.style.transform = `translateY(${(1-eo(fin))*30}px)`;
   el.querySelectorAll('.w').forEach((w, i) => { const p = eo((L - .15 - i*.07) / .5); w.style.transform = `translateY(${(1-p)*110}%)`; });
   el.querySelectorAll('.card').forEach(cd => { const p = eo(L / .9); cd.style.transform = `translateY(${(1-p)*60}px) scale(${.94 + .06*p})`; cd.style.opacity = p;
     const im = cd.querySelector('img'); if (im) im.style.transform = `scale(${(+im.dataset.z || 1.04) + .08*L/d})`; });
+  el.querySelectorAll('.full').forEach(fu => { const p = eo(L / 1.2); fu.style.opacity = (+fu.dataset.op || (fu.dataset.op = getComputedStyle(fu).opacity)) * p;
+    const im = fu.querySelector('img'); if (im) im.style.transform = `scale(${(+im.dataset.z || 1.06) + .07*L/d})`; });
+  el.querySelectorAll('.big').forEach(b => { const p = eo((L - .05) / .7); b.style.transform = `translateX(${(1-p)*-80}px)`; b.style.opacity = .85 * p; });
+  el.querySelectorAll('.dot.on').forEach((dt, j, all) => { if (j === all.length - 1) dt.style.transform = `scale(${1 + .25*Math.sin(Math.PI*clamp(L/.6))})`; });
   el.querySelectorAll('.rule').forEach(r => r.style.transform = `scaleX(${eo((L - .35) / .6)})`);
   const dv = el.querySelector('.dv');
   if (dv) {
@@ -226,7 +372,8 @@ function anima(c, t){
     dv.parentElement.style.opacity = clamp((L-.05)/.25);
     dv.parentElement.style.textShadow = `0 0 ${40 + 20*Math.sin(L*2)}px ${hexA(D.tema.cor,.45)}`;
   }
-  el.querySelectorAll('.it').forEach((it, i) => { const p = eo((L - .5 - i*.18) / .5); it.style.opacity = p; it.style.transform = `translateX(${(1-p)*40}px)`; });
+  const passo = c.tipo === 'ponte' ? Math.max(.18, (d - 2.5) / ((el.querySelectorAll('.it').length || 1) + .5)) : .18; // ponte: itens entram ao longo da fala
+  el.querySelectorAll('.it').forEach((it, i) => { const p = eo((L - .5 - i*passo) / .5); it.style.opacity = p; it.style.transform = `translateX(${(1-p)*40}px)`; });
   const btn = el.querySelector('.btn'), cur = el.querySelector('.cursor');
   if (btn && cur) { const ch = clamp((L - 1.2) / .7), clk = clamp((L - 1.9) / .25);
     cur.style.opacity = clamp((L - 1.0) / .3);
@@ -266,23 +413,33 @@ function capitulos(t){
 }
 
 function transicao(t){
-  // varredura na cor do tema a cada troca de cena (0,4 s centrada no corte)
+  // corte a cada troca de cena (0,4 s centrada no corte), um estilo por molde
   const w = $('#wipe'); let shown = false;
   for (let i = 1; i < cenas.length; i++) {
     const L = t - (cenas[i].ini - .2);
-    if (L >= 0 && L <= .4) { const p = L/.4; w.style.transform = `translateX(${-120 + 240*eio(p)}%) skewX(-14deg)`; w.style.opacity = .92; shown = true; }
+    if (L >= 0 && L <= .4) { const p = L/.4; shown = true;
+      if (M === 1) { w.style.transform = 'none'; w.style.clipPath = 'none'; w.style.background = '#fff'; w.style.opacity = .55 * Math.sin(Math.PI * p); }
+      else if (M === 2) { w.style.clipPath = 'none'; w.style.background = ''; w.style.transform = `translateY(${-120 + 240*eio(p)}%)`; w.style.opacity = .95; }
+      else if (M === 3) { w.style.transform = 'none'; w.style.background = ''; const r = 75 * Math.sin(Math.PI * p);
+        w.style.clipPath = `circle(${r}% at 50% 50%)`; w.style.opacity = .92; }
+      else { w.style.clipPath = 'none'; w.style.background = ''; w.style.transform = `translateX(${-120 + 240*eio(p)}%) skewX(-14deg)`; w.style.opacity = .92; }
+    }
   }
   if (!shown) w.style.opacity = 0;
 }
 
 // encaixe: o destaque (texto final) nunca passa da largura da coluna; a regua e o texto abaixo acompanham
-function encaixar(){ cenas.forEach(c => {
+function encaixar(){
+  // titulos/textos de altura livre (moldes 1-3): diminui a letra ate caber acima do limite (data-lim)
+  document.querySelectorAll('.fit').forEach(el => { let fs = parseFloat(el.style.fontSize); const lim = +el.dataset.lim;
+    while (parseFloat(el.style.top) + el.scrollHeight > lim && fs > 44) { fs -= 3; el.style.fontSize = fs + 'px'; } });
+  cenas.forEach(c => {
   if (c.tipo !== 'ponto') return;
   const box = c.el.querySelector('.destaque'), dv = box.querySelector('.dv');
-  const maxW = V ? 900 : (c.k % 2 === 0 ? 840 : 780);
+  const maxW = M === 1 ? (V ? 900 : 1500) : M === 2 ? (V ? 900 : 1080) : M === 3 ? (V ? 900 : 900) : (V ? 900 : (c.k % 2 === 0 ? 840 : 780));
   dv.textContent = c.destaque;
   let fs = parseFloat(box.style.fontSize);
-  while (box.scrollWidth > maxW && fs > 90) { fs -= 6; box.style.fontSize = fs + 'px'; }
+  while ((M ? dv.offsetWidth : box.scrollWidth) > maxW && fs > 90) { fs -= 6; box.style.fontSize = fs + 'px'; }
   const top = parseFloat(box.style.top), alto = fs * 0.98;
   c.el.querySelector('.rule').style.top = (top + alto + (V ? 30 : 26)) + 'px';
   const tl = c.el.querySelector('.tela');

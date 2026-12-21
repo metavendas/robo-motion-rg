@@ -30,7 +30,8 @@ PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao
 # Fecho de todo motion (pedido do Edson 21/12): assinatura. Moedas em ASSINATURA_MOEDAS (padrao "reais";
 # "reais ou dólar" so depois de confirmar o PayPal). A URL vai escrita por extenso para a voz ler certo.
 def fala_cta():
-    return f"Assine nosso conteúdo em {redes.moedas()}: acesse rede global de comunicação ponto com ponto bê erre e clique em Assine Já."
+    # 21/12/2026 (Edson aprovou): o fecho leva a oferta com o preco (ASSINATURA_PRECO_FALA); o site segue escrito por extenso
+    return f"Assine nosso conteúdo por {redes.preco_fala()}: acesse rede global de comunicação ponto com ponto bê erre e clique em Assine Já."
 AVISOS = {
     "saude": "Conteúdo informativo. Não substitui a orientação de um médico ou nutricionista.",
     "economia": "Conteúdo informativo. Não é recomendação de investimento.",
@@ -38,7 +39,38 @@ AVISOS = {
     "geopolitica": "",
 }
 BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96}
+# Mudanca 6 (21/12/2026): 4 moldes que se alternam, para os motions nao terem cara de fabrica.
+# 0 Painel · 1 Manchete · 2 Ficha · 3 Linha do tempo. Cada molde muda composicao, corte, ritmo (folga apos a fala
+# e andamento da trilha) e, por consequencia, a capa. Variavel MOLDES do GitHub restringe (ex.: "0,2").
+MOLDE_NOME = ["Painel", "Manchete", "Ficha", "Linha do tempo"]
+MOLDE_FOLGA = [0.35, 0.22, 0.5, 0.3]
+MOLDE_BPM = [0, 6, -6, 3]
+
+
+def molde_do_dia(dia, ordem):
+    """Gira 1 molde por dia em cada canal; no mesmo dia, canais diferentes ficam com moldes diferentes."""
+    ok = [int(x) for x in re.findall(r"[0-3]", os.environ.get("MOLDES") or "0,1,2,3")] or [0]
+    n = datetime.strptime(dia, "%Y-%m-%d").toordinal() + int(ordem or 0)
+    return ok[n % len(ok)]
 CATEGORIA_YT = "25"  # Noticias e politica
+# Mudanca 3 (estrategia dos 7 canais, aprovada 21/12/2026): cada motion vai SO para o canal do proprio tema
+# (e para o principal quando ele for despausado). Esta lista e a trava: mesmo que alguem troque o canal_handle
+# no banco, o robo recusa publicar um tema num canal que nao e dele. Geopolitica nunca entra na Escola AI nem na Saude.
+CANAIS_DO_TEMA = {
+    "saude": {"@sauderedeglobal"},
+    "economia": {"@redeglobaleconomia"},
+    "trabalho": {"@redeglobaltrabalho"},
+    "geopolitica": {"@jornalredeglobaldecomunicacao"},
+}
+NUNCA_GEO = {"@escolaredeglobalai", "@sauderedeglobal"}
+
+
+def canais_permitidos(tema, handle_banco):
+    """Canais em que este tema pode sair nesta rodada. Erro se o banco apontar para canal de outro tema."""
+    h = (handle_banco or "").lower()
+    if h not in CANAIS_DO_TEMA.get(tema, set()) or (tema == "geopolitica" and h in NUNCA_GEO):
+        raise RuntimeError(f"trava de canal: tema {tema} nao pode sair em {handle_banco} (estrategia dos 7 canais)")
+    return [h] if PRINCIPAL_PAUSADO else [h, PRINCIPAL]
 
 
 def log(*a):
@@ -124,6 +156,9 @@ def montar(item, dia, pasta: Path, nw=3):
                       "tela": limpa(p["tela"]), "destaque": limpa(p["destaque"])[:1].upper() + limpa(p["destaque"])[1:]})
     falas.append({"id": "fecho", "tipo": "fecho", "fala": limpa(rot["fecho"]["fala"]), "tela": limpa(rot["fecho"]["tela"])})
     falas.append({"id": "cta", "tipo": "cta", "fala": fala_cta(), "tela": ""})
+    est = redes.estreia()  # 21/12/2026 (Edson): anuncio da estreia do Rede Global Responde no fim; some sozinho apos 01/01 13h
+    if est:
+        falas.append({"id": "estreia", "tipo": "estreia", "fala": est["fala"], "tela": ""})
 
     log(tema, "voz", cfg["voz"])
     vz = edge("voz", voz=cfg["voz"], itens=[{"id": f["id"], "texto": f["fala"]} for f in falas])
@@ -131,23 +166,27 @@ def montar(item, dia, pasta: Path, nw=3):
     for it in vz["itens"]:
         (pasta / "voz" / f"{it['id']}.mp3").write_bytes(base64.b64decode(it["audio"]))
 
-    # tempos na grade de batidas (cortes no compasso da trilha)
-    beat = 60 / BPM.get(tema, 96)
+    # tempos na grade de batidas (cortes no compasso da trilha); folga e andamento mudam com o molde
+    molde = molde_do_dia(dia, cfg.get("ordem"))
+    bpm = BPM.get(tema, 96) + MOLDE_BPM[molde]
+    beat = 60 / bpm
     t, cenas = 0.0, []
     for f in falas:
         vd = dur_audio(pasta / "voz" / f"{f['id']}.mp3")
-        alvo = vd + 0.3 + (0.35 if f["tipo"] != "cta" else 1.1)
+        alvo = vd + 0.3 + (MOLDE_FOLGA[molde] if f["tipo"] not in ("cta", "estreia") else 1.1)
         d = max(2, round(alvo / beat + 0.49)) * beat
         cenas.append({**f, "ini": round(t, 3), "dur": round(d, 3), "vini": round(t + 0.3, 3), "vdur": round(vd, 3)})
         t += d
     duracao = round(t, 3)
     dados = {"dia": dia, "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"],
              "aviso": AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
-             "semente": int(dia.replace("-", "")) + cfg["ordem"],
-             "assinar": {"moedas": redes.moedas(), "acervo": redes.acervo(), "url": SITE}, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
+             "semente": int(dia.replace("-", "")) + cfg["ordem"], "molde": molde, "molde_nome": MOLDE_NOME[molde],
+             "assinar": {"moedas": redes.moedas(), "preco": redes.preco(), "acervo": redes.acervo(), "url": SITE},
+             "estreia": est, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
     (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    mixar(pasta, cenas, duracao, BPM.get(tema, 96), dados["semente"])
+    log(tema, "molde", MOLDE_NOME[molde])
+    mixar(pasta, cenas, duracao, bpm, dados["semente"])
 
     saidas = {}
     for fmt in ("16x9", "9x16"):
@@ -163,10 +202,21 @@ def montar(item, dia, pasta: Path, nw=3):
              "-af", "alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(mp4)])
         shutil.rmtree(q)
         saidas[fmt] = mp4
-    # capa (quadro do gancho com titulo inteiro)
-    run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", str(round(max(0.25, cenas[0]["dur"] - 1.1), 2))])
+    # capa (quadro do gancho com titulo inteiro). 21/12/2026: o gancho comeca 0,7 s adiantado (legivel no 1o quadro) e some
+    # nos ultimos 0,3 s da cena; o quadro antigo (fim - 0,4 s) caia no apagado e a capa saia vazia. Agora: fim - 1,1 s.
+    t_capa = str(round(max(0.25, cenas[0]["dur"] - 1.1), 2))
+    run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", t_capa])
     capa = next(pasta.glob("s_16x9_*.jpg"))
     capa.rename(pasta / "thumb_16x9.jpg")
+    # arte de FOTO 4:5 para o perfil do Facebook (21/12/2026: no perfil a foto faz 37% das views e a monetizacao paga foto).
+    # Mesmo quadro do gancho, no 9:16, recortado em 1080x1350 a partir do selo (sem legenda nem botoes do Shorts).
+    try:
+        run(["node", str(RENDER / "shot.mjs"), str(pasta), "9x16", str(pasta), "1", t_capa])
+        s9 = next(pasta.glob("s_9x16_*.jpg"))
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(s9), "-vf", "crop=1080:1350:0:160", "-q:v", "2", str(pasta / "foto_4x5.jpg")])
+        s9.unlink()
+    except Exception as e:  # a foto e um extra: nunca derruba o motion
+        log("foto 4:5 nao saiu:", str(e)[:150])
     conferir(saidas, duracao, pasta)
     return saidas, dados
 
@@ -234,21 +284,61 @@ def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None):
     return vid
 
 
+def _segundos(iso_dur):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_dur or "")
+    if not m:
+        return 0
+    d, h, mi, se = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + se
+
+
+LONGO_MIN_S = 240   # acima de 4 min: nunca confunde com um motion (que tem no maximo ~3 min)
+LONGO_JANELA = 30   # dias: o "longo da semana" e o mais recente publicado nos ultimos 30 dias
+
+
+def longo_da_semana(yt):
+    """Video longo PUBLICO mais recente do canal (ex.: compilacao de domingo, tutorial, live).
+    So leitura (escopo youtube.readonly que o robo ja tem). Sem longo recente = None (o motion sai sem a linha)."""
+    try:
+        up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids = [i["contentDetails"]["videoId"] for i in
+               yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute().get("items", [])]
+        if not ids:
+            return None
+        limite = datetime.now(timezone.utc) - timedelta(days=LONGO_JANELA)
+        vs = yt.videos().list(part="snippet,contentDetails,status", id=",".join(ids)).execute().get("items", [])
+        bons = []
+        for v in vs:
+            pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+            if (v["status"].get("privacyStatus") == "public" and v["snippet"].get("liveBroadcastContent", "none") == "none"
+                    and _segundos(v["contentDetails"].get("duration")) >= LONGO_MIN_S and pub >= limite):
+                bons.append((pub, v))
+        if not bons:
+            return None
+        pub, v = max(bons, key=lambda x: x[0])
+        return {"id": v["id"], "titulo": limpa(v["snippet"]["title"])[:90], "segundos": _segundos(v["contentDetails"]["duration"])}
+    except Exception as e:  # nunca derruba a publicacao
+        log("longo da semana nao encontrado:", str(e)[:150])
+        return None
+
+
 def publicar(item, saidas, dados, pasta):
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
     tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg["nome"]]
     credito = f"Imagem: {art.get('capa_credito')}." if art.get("capa_credito") else ""
     def base(handle, fmt):  # link com rastreio por canal e formato (utm_content = dia_canal_formato)
         ex = f"{handle.lstrip('@')}_{fmt}"
-        return (f"⭐ {redes.assinar_txt('youtube', tema, dados['dia'], ex)}\n\n"
+        est = redes.estreia_txt('youtube', tema, dados['dia'], ex)
+        return (f"⭐ {redes.assinar_txt('youtube', tema, dados['dia'], ex)}\n" + (f"{est}\n" if est else "") + "\n"
                 f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
                 f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
     titulo = limpa(rot["titulo_youtube"])
     agora = datetime.now(timezone.utc)
     feitos = []
-    for handle in ([cfg["canal_handle"]] if PRINCIPAL_PAUSADO else [cfg["canal_handle"], PRINCIPAL]):
+    for handle in canais_permitidos(tema, cfg["canal_handle"]):
         yt = youtube(handle)
+        longo = longo_da_semana(yt)  # mudanca 1: o motion aponta para o video longo da semana do mesmo canal
         principal = handle == PRINCIPAL
         t16 = agora + timedelta(minutes=(12 if principal else 2))
         t9 = agora + timedelta(minutes=(52 if principal else 42))
@@ -256,10 +346,12 @@ def publicar(item, saidas, dados, pasta):
         # o principal recebe titulo e abertura diferentes (regra de conteudo repetido do YouTube)
         tit = f"{cfg['nome']} | {titulo}" if principal and len(titulo) + len(cfg["nome"]) < 92 else titulo
         abre = f"Rede Global {cfg['nome']}: a notícia do dia em 1 minuto.\n\n" if principal else ""
-        v1 = subir(yt, saidas["16x9"], tit, abre + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg")
+        ver = (f"▶ Vídeo completo da semana: {longo['titulo']}\nhttps://youtu.be/{longo['id']}\n\n") if longo else ""
+        v1 = subir(yt, saidas["16x9"], tit, abre + ver + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg")
         feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16)})
-        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + base(handle, "short") + " #shorts", tags, iso(t9))
-        feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9)})
+        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + ver + base(handle, "short") + " #shorts", tags, iso(t9))
+        feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9),
+                       **({"relacionado": longo} if longo else {})})
         log(tema, handle, "enviado", v1, v2)
     return feitos
 
@@ -314,7 +406,7 @@ def main():
             # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
             outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
             edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
-                 videos={"youtube": videos, "redes": outras, "cta_ini": dados["cenas"][-1]["ini"], "duracao": dados["duracao"],
+                 videos={"youtube": videos, "redes": outras, "cta_ini": next(c["ini"] for c in dados["cenas"] if c["tipo"] == "cta"), "duracao": dados["duracao"],
                          "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID")})
             relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos, "redes": outras})
         except Exception as e:

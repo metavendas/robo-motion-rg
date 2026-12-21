@@ -4,7 +4,8 @@ Depois do YouTube, cada motion vai para:
   Instagram @metavendas (Reel) . 6 Paginas do Facebook (Reel, texto variado e espacado) . Threads
   LinkedIn (perfil) . Telegram RG (som so nos 2 primeiros do dia) . Site (pagina Videos, que tambem
   entra sozinha no e-mail diario) . App Rede Global (grupo Rede Global Debate, push so nos 2 primeiros)
-  . pacote TikTok/Kwai/Bilibili no Telegram privado do Edson (essas 3 nao permitem robo; ele posta).
+  . pacote no Telegram privado do Edson: perfil pessoal do Facebook (video + foto 4:5 + texto + 1o comentario com link),
+    TikTok, Kwai e Bilibili (nenhum deles permite robo; ele posta). Paginas do Facebook: so 2 (PAGINAS_FB).
 
 Regras: uma rede que falha NAO derruba as outras nem o YouTube; 3 falhas seguidas pausam aquela rede
 (tabela robo_motion_destino) e o Edson e avisado no Telegram. Os videos sobem para o bucket publico
@@ -19,6 +20,8 @@ import json, os, re, subprocess, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+BRT = timezone(timedelta(hours=-3))
+
 GRAPH = "https://graph.facebook.com/" + os.environ.get("META_GRAPH_VERSAO", "v24.0")
 THREADS = "https://graph.threads.net/v1.0"
 EDGE_APP = "https://jaumxizczfkuitqrgbhp.supabase.co/functions/v1/robo-motion-app"
@@ -28,6 +31,13 @@ HASHTAGS = {
     "trabalho": ["#trabalho", "#carreira", "#empreendedorismo", "#emprego"],
     "geopolitica": ["#geopolitica", "#mundo", "#noticias", "#internacional"],
 }
+PAGINAS_FB = ["Conhecimento é Poder", "Canal Metavendas Brazil"]
+
+
+def _norm(n):
+    return re.sub(r"\s+", " ", str(n or "")).strip().lower()
+
+
 # aberturas diferentes por Pagina do Facebook (mesmo video em 6 Paginas nao pode ter o mesmo texto)
 ABERTURAS = ["A notícia do dia em 1 minuto:", "Você viu isso?", "Em 1 minuto, o que importa:",
              "Para entender rápido:", "Resumo da Rede Global:", "Fique por dentro:"]
@@ -43,10 +53,58 @@ def moedas():
     return (os.environ.get("ASSINATURA_MOEDAS") or "reais").strip()
 
 
+def preco():
+    """Oferta no fecho (aprovada pelo Edson 21/12/2026): preco da assinatura mensal do site (lido em /planos: R$ 24,99/mes).
+    Trocar sem mexer no codigo: gh variable set ASSINATURA_PRECO --body "R$ 19,99 por mês" (e ASSINATURA_PRECO_FALA)."""
+    return (os.environ.get("ASSINATURA_PRECO") or "R$ 24,99 por mês").strip()
+
+
+def preco_fala():
+    return (os.environ.get("ASSINATURA_PRECO_FALA") or "24 reais e 99 centavos por mês").strip()
+
+
+def oferta():
+    return f"Assine nosso conteúdo por {preco()}"
+
+
 def acervo():
     """Linha do acervo no fecho (pedido do Edson 21/12). Numero conferido no banco: tabela videos tinha 415 ativos em 21/12/2026.
     Trocar sem mexer no codigo: gh variable set ASSINATURA_ACERVO --body "Mais de N vídeos no acervo" (vazio = padrao)."""
     return (os.environ.get("ASSINATURA_ACERVO") or "Mais de 400 vídeos no acervo").strip()
+
+
+# ------------------------------------------------------------------ estreia do programa ao vivo
+# Pedido do Edson 21/12/2026: todo motion termina anunciando a estreia do "Rede Global Responde" (ao vivo,
+# 01.01.2027 13h00, de segunda a sexta) com o link da agenda /lives. O anuncio sai SOZINHO ate o inicio da estreia
+# e para sozinho depois (nao precisa mexer no codigo). Desligar antes: gh variable set ESTREIA_DESLIGADA --body sim
+ESTREIA = {"nome": "Rede Global Responde", "quando": datetime(2027, 1, 1, 13, 0, tzinfo=BRT),
+           "grade": "De segunda a sexta, às 13h", "url": "https://www.redeglobaldecomunicacao.com.br/lives",
+           "url_tela": "redeglobaldecomunicacao.com.br/lives"}
+
+
+def estreia(agora=None):
+    """Dados do anuncio ou None quando ja passou (ou desligado). Na vespera e no dia, a fala muda para amanha/hoje."""
+    if (os.environ.get("ESTREIA_DESLIGADA") or "").strip().lower() in ("sim", "1", "true"):
+        return None
+    agora = (agora or datetime.now(timezone.utc)).astimezone(BRT)
+    q = ESTREIA["quando"]
+    if agora >= q:
+        return None
+    faltam = (q.date() - agora.date()).days
+    quando_fala = {0: "hoje", 1: "amanhã, dia primeiro de janeiro"}.get(faltam, "dia primeiro de janeiro")
+    quando_tela = {0: "ESTREIA HOJE · 13H00", 1: "ESTREIA AMANHÃ · 01.01.2027"}.get(faltam, "ESTREIA 01.01.2027 · 13H00")
+    return {**{k: v for k, v in ESTREIA.items() if k != "quando"}, "quando_tela": quando_tela,
+            "fala": f"Não perca: {ESTREIA['nome']}, ao vivo, de segunda a sexta, às 13 horas. "
+                    f"Estreia {quando_fala}. Agenda no site, em barra lives."}
+
+
+def estreia_txt(rede, tema, dia, extra=""):
+    """Linha do anuncio nos textos das redes ('' depois da estreia)."""
+    e = estreia()
+    if not e:
+        return ""
+    return (f"🔴 Estreia ao vivo: {e['nome']}, 01.01.2027 às 13h00. {e['grade']}. "
+            f"Agenda: {utm(e['url'], rede, tema, dia, (extra + '_lives').strip('_') if extra else 'lives')}")
 
 
 def utm(url, rede, tema, dia, extra=""):
@@ -60,7 +118,7 @@ def utm(url, rede, tema, dia, extra=""):
 
 
 def assinar_txt(rede, tema, dia, extra=""):
-    return f"Assine nosso conteúdo em {moedas()} ({acervo().lower()}): acesse {utm(SITE_ASSINAR, rede, tema, dia, extra)} e clique em Assine Já."
+    return f"{oferta()} ({acervo().lower()}): acesse {utm(SITE_ASSINAR, rede, tema, dia, extra)} e clique em Assine Já."
 
 
 class SemSegredo(Exception):
@@ -111,6 +169,8 @@ def preparar_arquivos(edge, saidas, pasta: Path, dia, tema):
         subprocess.run(cmd, check=True)
         arquivos[nome] = dest
     arquivos["capa_16x9"] = pasta / "thumb_16x9.jpg"
+    if (pasta / "foto_4x5.jpg").exists():
+        arquivos["capa_foto"] = pasta / "foto_4x5.jpg"
     urls = {}
     for nome, arq in arquivos.items():
         ext = "jpg" if nome.startswith("capa") else "mp4"
@@ -129,25 +189,39 @@ def textos(item, link, dia):
     tema, cfg, rot = item["tema"], item["config"], item["roteiro"]
     L = lambda rede, extra="": utm(link, rede, tema, dia, extra)      # materia com rastreio por rede
     A = lambda rede, extra="": assinar_txt(rede, tema, dia, extra)   # chamada de assinatura com rastreio
+    E = lambda rede, extra="": (lambda x: f"\n\n{x}" if x else "")(estreia_txt(rede, tema, dia, extra))  # estreia ao vivo (some sozinho)
+    est = estreia()
+    E_tg = (f"\n🔴 <a href=\"{utm(est['url'], 'telegram', tema, dia, 'lives')}\">Estreia ao vivo: {est['nome']}, 01.01.2027 às 13h00</a> "
+            f"({est['grade'].lower()})") if est else ""
     titulo = rot["titulo_youtube"].strip()
     desc = rot["descricao"].strip()
     tags = HASHTAGS.get(tema, []) + ["#redeglobal"]
     pontos = [f"• {p['tela'].strip()}" for p in rot["pontos"]]
+    # Reel do Instagram (21/12/2026): 2 a 3 palavras que o publico busca no comeco + 3 a 5 hashtags
+    busca = " · ".join(w.strip().capitalize() for w in (rot.get("tags") or [])[:3] if w.strip())
+    perfil = (f"{titulo}\n\n{desc}\n\n{oferta()}. Link no primeiro comentário.\n\n" + " ".join(tags[:4]))
     return {
         "titulo": titulo, "descricao": desc, "tags": tags,
         # Instagram nao tem link clicavel na legenda: o texto aponta o site e o Assine Ja (link da bio)
-        "reel": f"{titulo}\n\n{desc}\n\nMatéria completa no site da Rede Global (link na bio).\n"
-                f"Assine nosso conteúdo em {moedas()} ({acervo().lower()}): redeglobaldecomunicacao.com.br, botão Assine Já.\n\n" + " ".join(tags),
+        "reel": f"{titulo}\n{busca}\n\n{desc}\n\nMatéria completa no site da Rede Global (link na bio).\n"
+                f"{oferta()} ({acervo().lower()}): redeglobaldecomunicacao.com.br, botão Assine Já."
+                + (f"\n🔴 Estreia ao vivo: {est['nome']}, 01.01.2027 às 13h00. {est['grade']}. Agenda em redeglobaldecomunicacao.com.br/lives." if est else "")
+                + "\n\n" + " ".join(tags),
         "facebook": lambda i: (f"{ABERTURAS[i % len(ABERTURAS)]} {titulo}\n\n{desc}\n\nMatéria completa: {L('facebook', f'pagina{i + 1}')}\n\n"
-                               f"{A('facebook', f'pagina{i + 1}')}\n\n" + " ".join(tags[:3])),
+                               f"{A('facebook', f'pagina{i + 1}')}{E('facebook', f'pagina{i + 1}')}\n\n" + " ".join(tags[:3])),
         "threads": (f"{titulo}\n\n{desc}"[:300] + f"\n\nMatéria completa: {L('threads')}")[:500],
         "linkedin": (f"{titulo}\n\n{desc}\n\n" + "\n".join(pontos) + f"\n\nMatéria completa no jornal Rede Global: {L('linkedin')}\n\n"
-                     f"{A('linkedin')}\n\n" + " ".join(tags)),
+                     f"{A('linkedin')}{E('linkedin')}\n\n" + " ".join(tags)),
         "telegram": (f"<b>{_esc(titulo)}</b>\n\n{_esc(desc)}\n\n▶️ <a href=\"{L('telegram')}\">Matéria completa no site</a>\n"
-                     f"⭐ <a href=\"{utm(SITE_ASSINAR, 'telegram', tema, dia)}\">Assine nosso conteúdo em {moedas()}</a> (botão Assine Já)\n\n" + " ".join(tags)),
-        "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {L('app')}",
+                     f"⭐ <a href=\"{utm(SITE_ASSINAR, 'telegram', tema, dia)}\">{oferta()}</a> (botão Assine Já){E_tg}\n\n" + " ".join(tags)),
+        "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {L('app')}{E('app')}",
         "site_desc": f"{desc}\n\n{L('site')}",
-        "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 acima. Poste no TikTok, Kwai e Bilibili.\n"
+        "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 e foto acima.\n\n"
+                   f"— FACEBOOK, SEU PERFIL (o único que paga) —\nPoste o vídeo como Reel e, em outro horário, a foto.\n"
+                   f"Texto (sem link, o Facebook entrega menos post com link):\n{perfil}\n\n"
+                   f"1º comentário (cole logo depois de postar):\nMatéria completa: {utm(link, 'facebook', tema, dia, 'fb_perfil')}\n"
+                   f"{oferta()}: {utm(SITE_ASSINAR, 'facebook', tema, dia, 'fb_perfil_assine')}{E('facebook', 'fb_perfil')}\n\n"
+                   f"— TIKTOK, KWAI E BILIBILI —\n"
                    f"Link da bio do TikTok (com rastreio): {utm(SITE_ASSINAR, 'tiktok', 'bio', 'perfil')}\n\n"
                    f"— TIKTOK —\n{titulo} {' '.join(tags)} #fyp #noticias\n\n"
                    f"— KWAI —\n{titulo}\n{desc[:150]}\n{' '.join(tags)} #kwai\n\n"
@@ -185,9 +259,13 @@ def instagram(cfg, urls, txt):
 
 def facebook(cfg, urls, txt):
     tok = os.environ["META_TOKEN"].strip()
-    paginas = _http(f"{GRAPH}/me/accounts?fields=id,name,access_token&limit=50&access_token={tok}")[0].get("data", [])
+    todas = _http(f"{GRAPH}/me/accounts?fields=id,name,access_token&limit=50&access_token={tok}")[0].get("data", [])
+    # 21/12/2026 (Edson aprovou): so 2 Paginas recebem o motion. Nome EXATO (ha "Conhecimento é Poder 4" e "Canal Metavendas
+    # Brazil 3/5/6", que ficam de fora). Trocar sem mexer no codigo: config {"paginas": [...]} do destino facebook no banco.
+    alvo = [_norm(n) for n in (cfg.get("paginas") or PAGINAS_FB)]
+    paginas = [pg for pg in todas if _norm(pg.get("name")) in alvo or pg.get("id") in (cfg.get("paginas") or [])]
     if not paginas:
-        raise RuntimeError("o token nao enxerga nenhuma Pagina")
+        raise RuntimeError("o token nao enxerga as Paginas escolhidas: " + ", ".join(pg.get("name", "?") for pg in todas))
     feitos, erros = [], []
     versao = GRAPH.rsplit("/", 1)[1]
     for i, pg in enumerate(paginas):
@@ -323,8 +401,22 @@ def telegram_canal(edge, urls, txt, com_som):
     return edge("telegram", para="canal", video_url=urls["9x16_leve"], texto=txt["telegram"], silencioso=not com_som)
 
 
-def pacote_edson(edge, urls, txt):
-    return edge("telegram", para="edson", video_url=urls["9x16_leve"], texto="📦 Pacote TikTok / Kwai / Bilibili: vídeo pronto", silencioso=False, texto_extra=txt["pacote"])
+def ligar_relacionado(yt_videos):
+    """Mudanca 1: a API do YouTube NAO tem campo para o "video relacionado" do Short (so o Studio tem).
+    O robo escolhe o longo certo e manda ao Edson o link direto do Short no Studio: 1 toque para ligar."""
+    linhas = []
+    for v in yt_videos:
+        r = v.get("relacionado")
+        if v.get("formato") == "9x16" and r:
+            linhas.append(f"🔗 LIGAR O SHORT AO VÍDEO LONGO ({v['canal']})\n1) Abra: https://studio.youtube.com/video/{v['video_id']}/edit\n"
+                          f"2) Em \"Vídeo relacionado\", escolha: {r['titulo']} (youtu.be/{r['id']})\n3) Salvar.")
+    return "\n\n".join(linhas)
+
+
+def pacote_edson(edge, urls, txt, relacionado=""):
+    extra = (relacionado + "\n\n" if relacionado else "") + txt["pacote"]
+    return edge("telegram", para="edson", video_url=urls["9x16_leve"], foto_url=urls.get("capa_foto"),
+                texto="📦 Pacote do dia: seu perfil do Facebook, TikTok, Kwai e Bilibili", silencioso=False, texto_extra=extra)
 
 
 def site(edge, item, urls, txt, yt_id, duracao):
@@ -375,8 +467,14 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
         ("threads", lambda c: threads(edge, urls, txt), None),
         ("linkedin", lambda c: linkedin(edge, saidas, txt, link), "LINKEDIN_TOKEN"),
         ("facebook", lambda c: facebook(c, urls, txt), "META_TOKEN"),
-        ("tiktok", lambda c: pacote_edson(edge, urls, txt), None),
+        ("tiktok", lambda c: pacote_edson(edge, urls, txt, rel), None),
     ]
+    rel = ligar_relacionado(yt_videos)
+    if rel and not (dest.get("tiktok") or {}).get("ativo"):  # sem o pacote no Telegram, o aviso vai pelo sininho
+        try:
+            edge("avisar", titulo="Ligar o Short ao vídeo longo", texto=rel)
+        except Exception as e:
+            _log("aviso do relacionado falhou:", e)
     for nome, fn, segredo in passos:
         info = dest.get(nome)
         if not info or not info["ativo"] or info["pausado"]:

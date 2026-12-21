@@ -27,7 +27,9 @@ from robo import RENDER, dur_audio, edge, limpa, log, run
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "metavendas/robo-motion-rg")
 MIN_TEMA = int(os.environ.get("SEMANAL_MIN_TEMA") or 3)
-MAX_MIN = float(os.environ.get("SEMANAL_MAX_MIN") or 12)
+MAX_MIN = float(os.environ.get("SEMANAL_MAX_MIN") or 15)   # teto (mudanca 2: 10 a 15 min)
+ALVO_MIN = float(os.environ.get("SEMANAL_ALVO_MIN") or 10)  # as pontes crescem para chegar perto disto
+CPS = 14.5  # caracteres falados por segundo na voz Chirp (medido nos motions)
 MESES = ["", "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
@@ -136,7 +138,8 @@ def vinheta(cena, cfg, pasta: Path, capa: Path, semente, sem_voz=False, minimo=0
     d = max(2, round(max(vd + 1.2, minimo) / beat + 0.49)) * beat
     cenas = [{**cena, "ini": 0.0, "dur": round(d, 3), "vini": 0.3, "vdur": round(vd, 3)}]
     dados = {"dia": cfg["dia"], "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"], "aviso": "",
-             "cenas": cenas, "duracao": round(d, 3), "semente": semente, "assinar": {"moedas": redes.moedas(), "acervo": redes.acervo(), "url": robo.SITE}}
+             "cenas": cenas, "duracao": round(d, 3), "semente": semente, "assinar": {"moedas": redes.moedas(), "preco": redes.preco(), "acervo": redes.acervo(), "url": robo.SITE},
+             "estreia": redes.estreia()}
     (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
     robo.mixar(pasta, cenas, round(d, 3), bpm, semente)
     erros = json.loads(run(["node", str(RENDER / "checar.mjs"), str(pasta), "16x9"]).strip().splitlines()[-1])
@@ -157,33 +160,86 @@ def mmss(t):
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60:02d}:{t % 60:02d}"
 
 
+def pontes_ia(escolhidos, cfg, per, sem_voz):
+    """Narracao nova que liga as noticias (mudanca 2): abertura, 1 ponte antes de cada noticia (da 2a em diante) e sintese.
+    O tamanho das pontes e calculado para o video chegar perto de ALVO_MIN (sem passar de MAX_MIN)."""
+    n = len(escolhidos)
+    soma = sum(x["corte"] for x in escolhidos)
+    fixo = 16 + 38 + 13  # abertura + sintese + fecho (medias)
+    sobra = max(0.0, ALVO_MIN * 60 - soma - fixo)
+    por_ponte = sobra / max(1, n - 1)
+    alvo = [0] + [int(max(150, min(650, por_ponte * CPS)))] * (n - 1)
+    if sem_voz:  # teste local: texto de mentira do tamanho pedido
+        return {"abertura": {"fala": f"A semana em {cfg['nome']}: o que mudou e por que importa."},
+                "pontes": [{"fala": ("Contexto da próxima notícia e o elo com a anterior. " * 20)[:a]} for a in alvo[1:]],
+                "sintese": {"tela": "O fio que ligou a semana", "fala": ("O que as notícias têm em comum e o que observar. " * 12)[:420]}}
+    r = edge("ponte", tema=cfg["tema"], nome=f"A semana {'na Rede Global' if cfg['tema'] == 'geral' else 'em ' + cfg['nome']}",
+             periodo=per, itens=[{"dia": x["dia"], "tema": x["tema"], "titulo": t} for x, t in zip(escolhidos, [x["titulo"] for x in escolhidos])],
+             alvo_chars=alvo)
+    if not r.get("ok"):
+        raise RuntimeError("narracao de ligacao reprovada: " + "; ".join(r.get("problemas") or [str(r.get("erro"))]))
+    return r
+
+
+def quadro(mp4, destino, t=2.0):
+    run(["ffmpeg", "-y", "-ss", str(t), "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(destino)])
+    return destino
+
+
 def compilar(itens, cfg, ini, fim, pasta: Path, sem_voz=False):
     pasta.mkdir(parents=True, exist_ok=True)
     geral = cfg["tema"] == "geral"
-    # corta pelo teto de duracao (os mais recentes ficam)
+    # corta pelo teto de duracao (os mais recentes ficam); reserva ~25 s por ponte + abertura/sintese/fecho
     soma, escolhidos = 0.0, []
     for it in sorted(itens, key=lambda x: x["dia"], reverse=True):
-        corte = float(it["dados"]["cenas"][-1]["ini"]) if it["dados"]["cenas"][-1]["tipo"] == "cta" else float(it["dados"]["duracao"])
-        if soma + corte > MAX_MIN * 60 - 20 and escolhidos:
+        cta = [c for c in it["dados"]["cenas"] if c["tipo"] in ("cta", "estreia")]  # corta fecho e anuncio de cada motion
+        corte = float(cta[0]["ini"]) if cta else float(it["dados"]["duracao"])
+        if soma + corte + 25 * len(escolhidos) > MAX_MIN * 60 - 70 and escolhidos:
             break
         escolhidos.append({**it, "corte": corte})
         soma += corte
     escolhidos.sort(key=lambda x: (x["tema"], x["dia"]) if geral else x["dia"])
-    titulos = [limpa(x["dados"].get("titulo") or x["roteiro"].get("titulo_youtube") or x["dados"]["cenas"][0]["tela"]) for x in escolhidos]
+    for x in escolhidos:
+        x["titulo"] = limpa(x["dados"].get("titulo") or x["roteiro"].get("titulo_youtube") or x["dados"]["cenas"][0]["tela"])
+    titulos = [x["titulo"] for x in escolhidos]
     per = periodo(ini, fim)
-    capa = pasta / "fundo.jpg"
-    run(["ffmpeg", "-y", "-ss", "2", "-i", str(escolhidos[0]["mp4"]), "-frames:v", "1", "-q:v", "3", str(capa)])
+    capa = quadro(escolhidos[0]["mp4"], pasta / "fundo.jpg")
     semente = int(str(fim).replace("-", "")) + (0 if geral else 7)
     nome = "na Rede Global" if geral else f"em {cfg['nome']}"
+    lig = pontes_ia(escolhidos, cfg, per, sem_voz)
+    n = len(escolhidos)
     ab = {"id": "abertura", "tipo": "semana", "tela": "Rede Global" if geral else cfg["nome"], "sobre": "A SEMANA NA" if geral else "A SEMANA EM",
           "periodo": per, "itens": titulos,
-          "fala": f"A semana {nome}. {len(escolhidos)} notícias de {per}, uma depois da outra. Fique até o fim."}
+          "fala": f"A semana {nome}. {limpa(lig['abertura']['fala'])} São {n} notícias de {per}. Fique até o fim."}
     v_ab, d_ab = vinheta(ab, cfg, pasta / "abertura", capa, semente, sem_voz, minimo=10.5)
+    # pontes: antes de cada noticia da 2a em diante, com a capa e os pontos da noticia que vem
+    pontes = [None]
+    for i in range(1, n):
+        x = escolhidos[i]
+        topicos = [limpa(c.get("tela")) for c in x["dados"]["cenas"] if c.get("tipo") == "ponto"]
+        cena = {"id": "ponte", "tipo": "ponte", "tela": x["titulo"], "itens": topicos,
+                "sobre": f"A SEGUIR · {i + 1:02d} / {n:02d}" + (f" · {x['dados']['tema']['nome'].upper()}" if geral else ""),
+                "fala": limpa(lig["pontes"][i - 1]["fala"])}
+        fr = quadro(x["mp4"], pasta / f"ponte{i + 1}.jpg")
+        pontes.append(vinheta(cena, cfg, pasta / f"ponte{i + 1}", fr, semente + 10 + i, sem_voz))
+    si = {"id": "sintese", "tipo": "sintese", "tela": limpa(lig["sintese"]["tela"]), "itens": titulos, "fala": limpa(lig["sintese"]["fala"])}
+    v_si, d_si = vinheta(si, cfg, pasta / "sintese", capa, semente + 2, sem_voz)
     fe = {"id": "cta", "tipo": "cta", "tela": "", "fala": robo.fala_cta()}
     v_fe, d_fe = vinheta(fe, cfg, pasta / "fecho", capa, semente + 1, sem_voz)
+    est = redes.estreia()  # 21/12/2026 (Edson): anuncio da estreia do Rede Global Responde depois do fecho, ate 01/01 13h
+    if est:
+        v_es, d_es = vinheta({"id": "estreia", "tipo": "estreia", "tela": "", "fala": est["fala"]}, cfg, pasta / "estreia", capa, semente + 3, sem_voz)
 
     # junta: abertura + cada motion ate o inicio do fecho dele + fecho unico (fade curto em cada emenda)
-    partes = [(v_ab, d_ab)] + [(x["mp4"], x["corte"]) for x in escolhidos] + [(v_fe, d_fe)]
+    partes = [(v_ab, d_ab)]
+    for i, x in enumerate(escolhidos):
+        if pontes[i]:
+            partes.append(pontes[i])
+        partes.append((x["mp4"], x["corte"]))
+    partes += [(v_si, d_si), (v_fe, d_fe)]
+    if est:
+        partes.append((v_es, d_es))
+        d_fe += d_es  # entra na conta da duracao final (fica dentro do ultimo capitulo)
     ent, fil = [], []
     for i, (arq, d) in enumerate(partes):
         ent += ["-t", f"{d:.3f}", "-i", str(arq)]
@@ -198,11 +254,12 @@ def compilar(itens, cfg, ini, fim, pasta: Path, sem_voz=False):
 
     # capitulos (1o em 00:00; cada um >= 10 s; o fecho fica dentro do ultimo)
     caps, t = [("00:00", "Abertura: as notícias da semana")], d_ab
-    for x, tit in zip(escolhidos, titulos):
+    for i, (x, tit) in enumerate(zip(escolhidos, titulos)):
         rot = tit if not geral else f"{x['dados']['tema']['nome']}: {tit}"
-        caps.append((mmss(t), rot[:90]))
-        t += x["corte"]
-    total = t + d_fe
+        caps.append((mmss(t), rot[:90]))  # o capitulo comeca na ponte que apresenta a noticia
+        t += (pontes[i][1] if pontes[i] else 0) + x["corte"]
+    caps.append((mmss(t), "O que ligou a semana"))
+    total = t + d_si + d_fe
     # conferencia por efeito: duracao e audio do arquivo final
     j = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)]))
     dur = float(j["format"]["duration"])

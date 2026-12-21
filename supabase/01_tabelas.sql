@@ -41,3 +41,21 @@ insert into public.robo_motion_tema (tema,nome,ativo,categorias,tag_obrigatoria,
  ('trabalho','Investimentos e Trabalho',true,array['mercado-de-trabalho','empreendedorismo','financas-pessoais','criptomoedas'],null,'@redeglobaltrabalho','pt-BR-Chirp3-HD-Puck','#3B82F6',3),
  ('geopolitica','Geopolítica',false,array['geopolitica'],'geo-do-dia','@jornalredeglobaldecomunicacao','pt-BR-Chirp3-HD-Fenrir','#E3202B',4)
 on conflict (tema) do nothing;
+
+-- Painel semanal de horas dos canais (mudanca 4, 21/12/2026). Escrito so pela Edge robo-motion (service role).
+create table if not exists public.robo_youtube_horas (
+  dia date not null,
+  handle text not null,
+  canal_id text,
+  h365_longo numeric not null default 0,   -- horas de video longo + live nos ultimos 365 dias (estimativa do Analytics)
+  h365_total numeric not null default 0,   -- todas as horas, Shorts incluidos
+  h28_longo numeric not null default 0,
+  views28 bigint not null default 0,
+  shorts_views90 bigint not null default 0,
+  inscritos bigint not null default 0,
+  detalhe jsonb,
+  criado_em timestamptz not null default now(),
+  primary key (dia, handle)
+);
+alter table public.robo_youtube_horas enable row level security;
+revoke all on public.robo_youtube_horas from anon, authenticated;

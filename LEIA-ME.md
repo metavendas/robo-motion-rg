@@ -69,3 +69,24 @@ Depois do YouTube, cada motion vai também para (arquivo `redes.py`):
 - **Rastreio (UTM)**: todo link para o site leva `utm_source` = rede (youtube, facebook, threads, linkedin, telegram, app, site, bilibili), `utm_medium` = tipo, `utm_campaign` = `motion_<tema>` (ou `motion_semanal_<tema>`), `utm_content` = dia + canal/Página/formato. A assinatura também aparece na 1ª linha da descrição do YouTube. Instagram não aceita link clicável na legenda (vai "link na bio").
 - **Compilação semanal** (`semanal.py`, workflow `compilacao-semanal`, domingo 9h BRT): junta os motions publicados de domingo a sábado por tema, abertura nova com a lista das notícias, cada motion sem o próprio fecho, um fecho único, capítulos na descrição. Fonte: artefatos das rodadas diárias (16:9 HD + dados.json, guardados 10 dias). Tema com menos de 3 motions na semana não sai (`SEMANAL_MIN_TEMA`). Principal só recebe a compilação geral quando `PRINCIPAL_PAUSADO = False`.
 - Teste sem publicar: Actions > compilacao-semanal > Run workflow com "Publicar" desmarcado.
+
+## Estratégia dos 7 canais (aprovada em 21/12/2026)
+1. **Short aponta para o longo**: o robô acha o vídeo longo público mais recente do canal (mais de 4 min, últimos 30 dias)
+   e põe o link no topo da descrição. A API do YouTube não tem o campo "Vídeo relacionado" do Short: o robô manda ao Edson,
+   no pacote do Telegram, o link do Short no Studio e qual longo escolher (1 toque).
+2. **Compilação de domingo de 10 a 15 min**: abertura, as notícias com uma **narração nova de ligação** antes de cada uma
+   (Edge `robo-motion`, ação `ponte`, mesma checagem de fatos dos roteiros), "O que ligou a semana" e o fecho. Com 7 motions
+   na semana dá ~10 min; com 3, ~5 min. Capítulos na descrição.
+3. **Cada motion só no canal do tema** (`CANAIS_DO_TEMA` em robo.py). Geopolítica nunca na Escola AI nem na Saúde.
+4. **Painel de horas** toda segunda 9h (`painel.py`, workflow `painel-horas`): horas de longo/live em 365 e 28 dias,
+   Shorts em 90 dias e inscritos, gravados em `robo_youtube_horas` e enviados ao Edson. Precisa do escopo
+   yt-analytics.readonly: `pc\reautorizar_analytics.ps1` (uma vez).
+5. **Cortes do acervo** (`pc\cortes\cortes.py`, roda no PC): transcrever → propor → fila (aprovar no navegador) → cortar.
+6. **4 moldes alternados** (Painel, Manchete, Ficha, Linha do tempo): composição, corte, ritmo e capa mudam por dia e por canal.
+   Variável `MOLDES` do GitHub restringe (ex.: `0,2`).
+
+## Anúncio da estreia ao vivo (21/12/2026)
+Todo motion termina, depois da oferta de assinatura, com a cena "AO VIVO · Rede Global Responde · estreia 01.01.2027 13h00 ·
+de segunda a sexta, às 13h · redeglobaldecomunicacao.com.br/lives". A mesma linha (com UTM) entra nas descrições das redes e na
+compilação de domingo. Some SOZINHO a partir de 01/01/2027 13h (Brasília); em 31/12 diz "amanhã" e em 01/01 "hoje".
+Desligar antes: `gh variable set ESTREIA_DESLIGADA --body sim`. Para outro programa: trocar ESTREIA em redes.py.

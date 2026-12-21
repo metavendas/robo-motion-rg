@@ -10,6 +10,7 @@
 //   registrar {dia,tema,artigo_id,status,roteiro?,videos?,erro?,pausar?} -> log; falha pausa o tema e acende o sininho
 // Fase 2 (21/12): upload_url, limpar, destinos, destino_resultado, segredo_get/set (so Threads),
 //   telegram {para:canal|edson}, site (tabela videos), avisar (Telegram do Edson). 3 falhas numa rede = ela pausa.
+// Estrategia dos 7 canais (21/12): ponte (narracao de ligacao da compilacao de domingo), horas (painel semanal).
 //
 // Regras do Edson: nunca repetir noticia nem video (indice unico no log); sem noticia do dia = nao publica;
 // conferencia falhou = pausa sozinho e avisa. Nada aqui publica no YouTube.
@@ -181,6 +182,80 @@ async function roteiro(artigo_id: string) {
   return { ok: false, problemas: ultimoProb };
 }
 
+// ------------------------------------------------------------------ compilacao de domingo (mudanca 2, 21/12/2026)
+// ponte {tema, nome, periodo, itens:[{dia, titulo}], alvo_chars:[...]} -> narracao NOVA que liga as noticias da semana:
+// abertura, 1 ponte antes de cada noticia (menos a 1a) e uma sintese final. Fonte = os artigos dos motions publicados
+// (achados pelo log dia+tema). Mesma regra dos roteiros: so fatos dos artigos, numero conferido e checagem por IA.
+const SIS_PONTE = `Voce e o apresentador da Rede Global de Comunicacao (Brasil) num resumo semanal em video.
+Escreva a narracao que LIGA as noticias da semana: contexto, por que importa para quem assiste e o elo com a noticia anterior.
+REGRAS: use SOMENTE fatos dos ARTIGOS. Nunca invente numero, nome, data, instituicao ou estudo. Nao repita a manchete
+que o video da noticia vai dizer logo depois: prepare o espectador para ela. Sem opiniao politica, sem promessa de cura,
+sem conselho financeiro individual, sem emoji, sem travessao, sem lista numerada. Frases faladas e claras.`;
+
+async function ponte(b: any) {
+  const itens = Array.isArray(b.itens) ? b.itens.slice(0, 15) : [];
+  if (itens.length < 2) throw new Error("ponte_precisa_2_itens");
+  const arts: any[] = [];
+  for (const it of itens) {
+    const lg = (await rest(`robo_motion_log?status=eq.publicado&dia=eq.${encodeURIComponent(it.dia)}&tema=eq.${encodeURIComponent(it.tema || b.tema)}&select=artigo_id&limit=1`))?.[0];
+    const a = lg ? (await rest(`artigos?id=eq.${lg.artigo_id}&select=titulo,subtitulo,resumo,conteudo`))?.[0] : null;
+    arts.push({ titulo: it.titulo, texto: a ? `${a.titulo}\n${a.subtitulo || ""}\n${a.resumo || ""}\n${textoPuro(a.conteudo)}`.slice(0, 3500) : String(it.titulo) });
+  }
+  const base = arts.map((a) => a.texto).join("\n").replace(/\s/g, "");
+  const alvo: number[] = itens.map((_: any, i: number) => Math.max(150, Math.min(650, Number(b.alvo_chars?.[i]) || 300)));
+  const bloco = arts.map((a, i) => `NOTICIA ${i + 1}: ${a.titulo}\n${a.texto}`).join("\n\n");
+  const pedido = `Resumo semanal "${b.nome}" (${b.periodo}).\n\nARTIGOS, na ordem do video:\n${bloco}\n\nDevolva este JSON:
+{"abertura":{"fala":"ate 260 caracteres: apresenta a semana e o fio que liga as noticias, sem numero"},
+ "pontes":[{"antes_da":2,"fala":"texto"}],
+ "sintese":{"tela":"ate 9 palavras","fala":"350 a 600 caracteres: o que as noticias da semana tem em comum e o que observar na proxima"}}
+"pontes" tem exatamente ${itens.length - 1} itens, um antes de cada noticia da 2 em diante. Tamanho de cada fala de ponte, em caracteres:
+${alvo.slice(1).map((n, i) => `antes da noticia ${i + 2}: entre ${Math.round(n * .8)} e ${Math.round(n * 1.15)}`).join("; ")}.`;
+  let prob: string[] = [];
+  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+    const corr = prob.length ? `\n\nA versao anterior foi RECUSADA por: ${prob.join("; ")}. Corrija.` : "";
+    const { dados: r, modelo } = await iaComReserva(SIS_PONTE, pedido + corr, 3500);
+    prob = [];
+    const pontes = Array.isArray(r?.pontes) ? r.pontes : [];
+    if (!r?.abertura?.fala || !r?.sintese?.fala || !r?.sintese?.tela) prob.push("faltou abertura ou sintese");
+    if (pontes.length !== itens.length - 1) prob.push(`pontes ${pontes.length} (esperado ${itens.length - 1})`);
+    const falas = [r?.abertura?.fala, ...pontes.map((x: any) => x?.fala), r?.sintese?.fala, r?.sintese?.tela].filter(Boolean).map(String);
+    for (const f of falas) {
+      if (/[\u2013\u2014]/.test(f) || /(^|[\s;:])\d{1,2}[.)]\s/.test(f)) prob.push("travessao ou lista numerada");
+      for (const n of digitos(f)) if (!base.includes(n) && !base.includes(n.replace(",", ".")) && !base.includes(n.replace(".", ","))) prob.push(`numero ${n} nao esta nos artigos`);
+    }
+    pontes.forEach((x: any, i: number) => { const n = String(x?.fala || "").length, a = alvo[i + 1];
+      if (n < a * .6 || n > a * 1.4) prob.push(`ponte ${i + 2} com ${n} caracteres (alvo ${a})`); });
+    if (prob.length) continue;
+    const conf = [{ id: "abertura", texto: r.abertura.fala }, ...pontes.map((x: any, i: number) => ({ id: `ponte${i + 2}`, texto: x.fala })),
+      { id: "sintese", texto: `${r.sintese.tela}. ${r.sintese.fala}` }];
+    const { dados: c } = await iaComReserva(SIS_CONF, `ARTIGOS:\n${bloco.slice(0, 16000)}\n\nFALAS DO ROTEIRO:\n${JSON.stringify(conf)}\n\n` +
+      `Devolva {"falas":[{"id":"abertura","trecho_do_artigo":"...","ok":true,"motivo":""}],"aprovado":true}`, 3000);
+    const ruins = (Array.isArray(c?.falas) ? c.falas : []).filter((x: any) => x?.ok !== true);
+    const cobriu = conf.every((f) => (c?.falas || []).some((x: any) => x?.id === f.id));
+    if (c?.aprovado === true && !ruins.length && cobriu) return { ok: true, tentativa, modelo, abertura: r.abertura, pontes, sintese: r.sintese };
+    prob = ruins.length ? ruins.map((x: any) => `${x.id}: ${x.motivo || "sem motivo"}`) : ["conferencia reprovou"];
+  }
+  return { ok: false, problemas: prob };
+}
+
+// ------------------------------------------------------------------ painel de horas (mudanca 4, 21/12/2026)
+// horas {linhas:[{dia, handle, canal_id, ...numeros}]} -> grava a semana em robo_youtube_horas e devolve a medicao anterior
+// de cada canal (para o painel mostrar quanto subiu). So numeros do YouTube Analytics; nenhum token passa por aqui.
+async function horas(b: any) {
+  const linhas = (Array.isArray(b.linhas) ? b.linhas : []).slice(0, 20).map((l: any) => ({
+    dia: String(l.dia), handle: String(l.handle).toLowerCase(), canal_id: String(l.canal_id || ""),
+    h365_longo: Number(l.h365_longo) || 0, h365_total: Number(l.h365_total) || 0, h28_longo: Number(l.h28_longo) || 0,
+    views28: Number(l.views28) || 0, shorts_views90: Number(l.shorts_views90) || 0, inscritos: Number(l.inscritos) || 0,
+    detalhe: l.detalhe ?? null }));
+  const anteriores: Record<string, any> = {};
+  for (const l of linhas) {
+    anteriores[l.handle] = (await rest(`robo_youtube_horas?handle=eq.${encodeURIComponent(l.handle)}&dia=lt.${l.dia}&order=dia.desc&limit=1&select=*`))?.[0] || null;
+  }
+  if (linhas.length) await rest("robo_youtube_horas?on_conflict=dia,handle", { method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(linhas) });
+  return { gravadas: linhas.length, anteriores };
+}
+
 function b64url(b: Uint8Array) {
   let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -324,6 +399,10 @@ async function telegram(b: any) {
   let j = await r.json().catch(() => ({}));
   if (!j.ok && corpo.thumbnail) { delete corpo.thumbnail; r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendVideo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }); j = await r.json().catch(() => ({})); }
   if (!j.ok) throw new Error("telegram: " + String(j.description || r.status).slice(0, 200));
+  if (b.foto_url) { // arte de foto do dia (pacote do perfil do Facebook, 21/12/2026); falhar aqui nao derruba o envio
+    await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendPhoto`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, photo: String(b.foto_url), caption: "Foto do dia (4:5) para o seu perfil", disable_notification: true }) }).catch(() => {});
+  }
   if (b.texto_extra) {
     await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text: String(b.texto_extra).slice(0, 4000), disable_web_page_preview: true, disable_notification: true }) });
@@ -362,6 +441,8 @@ Deno.serve(async (req) => {
       case "segredo_set": return json({ ok: await segredoSet(String(b.chave), String(b.valor || "")) });
       case "telegram": return json({ ok: true, ...(await telegram(b)) });
       case "site": return json({ ok: true, ...(await site(b)) });
+      case "ponte": return json(await ponte(b));
+      case "horas": return json({ ok: true, ...(await horas(b)) });
       case "avisar": await alertaEdson(String(b.titulo || "Aviso"), String(b.texto || ""), !!b.urgente); return json({ ok: true });
       default: return json({ ok: false, erro: "acao desconhecida" }, 400);
     }
