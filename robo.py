@@ -142,8 +142,10 @@ def mixar(pasta: Path, cenas, duracao, bpm, semente):
          "-ar", "48000", str(pasta / "mix.wav")])
 
 
-def montar(item, dia, pasta: Path, nw=3):
+def montar(item, dia, pasta: Path, nw=3, lg="pt"):
+    """lg (21/12/2026): "pt" = motion de sempre; "en"/"es" = versao narrada no idioma (canal proprio, sem estreia nem preco em reais)."""
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
+    vt = VERSAO_TXT.get(lg)
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
     # capa do artigo (Pixabay, credito na descricao)
@@ -155,8 +157,8 @@ def montar(item, dia, pasta: Path, nw=3):
         falas.append({"id": f"p{k+1}", "tipo": "ponto", "k": k, "n": n, "fala": limpa(p["fala"]),
                       "tela": limpa(p["tela"]), "destaque": limpa(p["destaque"])[:1].upper() + limpa(p["destaque"])[1:]})
     falas.append({"id": "fecho", "tipo": "fecho", "fala": limpa(rot["fecho"]["fala"]), "tela": limpa(rot["fecho"]["tela"])})
-    falas.append({"id": "cta", "tipo": "cta", "fala": fala_cta(), "tela": ""})
-    est = redes.estreia()  # 21/12/2026 (Edson): anuncio da estreia do Rede Global Responde no fim; some sozinho apos 01/01 13h
+    falas.append({"id": "cta", "tipo": "cta", "fala": vt["cta_fala"] if vt else fala_cta(), "tela": ""})
+    est = None if vt else redes.estreia()  # 21/12/2026 (Edson): anuncio da estreia do Rede Global Responde no fim; some sozinho apos 01/01 13h
     if est:
         falas.append({"id": "estreia", "tipo": "estreia", "fala": est["fala"], "tela": ""})
 
@@ -179,10 +181,13 @@ def montar(item, dia, pasta: Path, nw=3):
         t += d
     duracao = round(t, 3)
     dados = {"dia": dia, "tema": {"nome": cfg["nome"], "cor": cfg["cor"]}, "handle": cfg["canal_handle"],
-             "aviso": AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
+             "aviso": FIXO[lg]["aviso"].get(tema, "") if vt else AVISOS.get(tema, ""), "cenas": cenas, "duracao": duracao,
              "semente": int(dia.replace("-", "")) + cfg["ordem"], "molde": molde, "molde_nome": MOLDE_NOME[molde],
-             "assinar": {"moedas": redes.moedas(), "preco": redes.preco(), "acervo": redes.acervo(), "url": SITE},
+             "assinar": ({"moedas": "", "preco": "", "acervo": vt["acervo"], "url": SITE} if vt else
+                         {"moedas": redes.moedas(), "preco": redes.preco(), "acervo": redes.acervo(), "url": SITE}),
              "estreia": est, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
+    if vt:
+        dados.update(trad=vt["trad"], data_tela=vt["data"](dia))
     (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
 
     log(tema, "molde", MOLDE_NOME[molde])
@@ -263,7 +268,7 @@ def youtube(handle):
     return yt
 
 
-def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None, idiomas=None):
+def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None, idiomas=None, lingua="pt-BR"):
     """idiomas (21/12/2026): {"en": {"title", "description"}, "es": {...}} vira localizations do video. Quem assiste
     com o YouTube em ingles ou espanhol ve o titulo e a descricao no idioma dele (o audio continua em portugues,
     com a dublagem automatica do YouTube por cima). O escopo youtube.upload ja permite; nada a reautorizar."""
@@ -272,7 +277,7 @@ def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None, idioma
     if publicar_em:
         status = {**status, "privacyStatus": "private", "publishAt": publicar_em}
     corpo = {"snippet": {"title": titulo[:100], "description": descricao[:4900], "tags": tags[:15],
-                         "categoryId": CATEGORIA_YT, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
+                         "categoryId": CATEGORIA_YT, "defaultLanguage": lingua, "defaultAudioLanguage": lingua},
              "status": status}
     partes = "snippet,status"
     if idiomas:
@@ -487,6 +492,112 @@ def publicar(item, saidas, dados, pasta):
     return feitos
 
 
+# ------------------------------------------------------------------ versoes EN e ES (21/12/2026, pedido do Edson)
+# "os proximos ter versoes em ingles e espanhol": depois do motion em portugues, o robo monta o MESMO motion narrado em
+# ingles e em espanhol (roteiro inteiro traduzido pela Edge acao `versao`, com trava de numero e de vacina) e publica no
+# canal do idioma. Variaveis do GitHub: VERSOES (padrao "nao"; "en,es" liga) e CANAL_EN / CANAL_ES (handle do canal novo,
+# que precisa estar em YT_TOKENS). Uma versao que falha nunca derruba o motion em portugues nem a outra versao.
+MESES = {"en": ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
+         "es": ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]}
+def _data_en(dia): a, m, d = dia.split("-"); return f"{MESES['en'][int(m) - 1]} {int(d)}, {a}"
+def _data_es(dia): a, m, d = dia.split("-"); return f"{int(d)} {MESES['es'][int(m) - 1]} {a}"
+VERSAO_TXT = {
+    "en": {"locale": "en-US", "lingua": "en", "data": _data_en, "acervo": "Daily news from Brazil",
+           "nome": {"saude": "Health", "economia": "Economy", "trabalho": "Work & Investing", "geopolitica": "Geopolitics"},
+           "cta_fala": "For the full story, visit the Rede Global website. The link is in the description. And subscribe for daily news from Brazil.",
+           "sintetica": "Narrated with a synthetic voice. Script checked against the published article.",
+           "trad": {"NOTÍCIAS": "NEWS", "EM RESUMO": "THE BOTTOM LINE", "HOJE EM": "TODAY IN", "PONTOS": "POINTS", "DE": "OF",
+                    "GOSTOU? APOIE O JORNALISMO": "ENJOYED IT? SUPPORT INDEPENDENT NEWS", "Assine nosso conteúdo": "Get the full story",
+                    "EM": "", "POR": "", "acesse ": "visit ", "clique em Assine Já": "Link in the description", "INSCREVA-SE": "SUBSCRIBE",
+                    "Inscreva-se": "Subscribe", "MATÉRIA COMPLETA NO SITE": "FULL STORY ON OUR WEBSITE", "A SEGUIR": "UP NEXT",
+                    "A SEMANA EM": "THE WEEK IN"}},
+    "es": {"locale": "es-US", "lingua": "es-419", "data": _data_es, "acervo": "Noticias de Brasil todos los días",
+           "nome": {"saude": "Salud", "economia": "Economía", "trabalho": "Trabajo e Inversiones", "geopolitica": "Geopolítica"},
+           "cta_fala": "Para leer la nota completa, visita el sitio de Rede Global. El enlace está en la descripción. Y suscríbete para recibir las noticias de Brasil todos los días.",
+           "sintetica": "Narrado con voz sintética. Guion verificado con la nota publicada.",
+           "trad": {"NOTÍCIAS": "NOTICIAS", "EM RESUMO": "EN RESUMEN", "HOJE EM": "HOY EN", "PONTOS": "PUNTOS", "DE": "DE",
+                    "GOSTOU? APOIE O JORNALISMO": "¿TE GUSTÓ? APOYA EL PERIODISMO", "Assine nosso conteúdo": "Lee la nota completa",
+                    "EM": "", "POR": "", "acesse ": "visita ", "clique em Assine Já": "Enlace en la descripción", "INSCREVA-SE": "SUSCRÍBETE",
+                    "Inscreva-se": "Suscríbete", "MATÉRIA COMPLETA NO SITE": "NOTA COMPLETA EN EL SITIO", "A SEGUIR": "A CONTINUACIÓN",
+                    "A SEMANA EM": "LA SEMANA EN"}},
+}
+
+
+def versoes_ligadas():
+    v = (os.environ.get("VERSOES") or "nao").strip().lower()
+    return [] if v in ("nao", "não", "0", "false", "") else [x for x in re.findall(r"[a-z]{2}", v) if x in VERSAO_TXT]
+
+
+def bucket_versao(dia, tema, lg, saidas, pasta):
+    urls = {}
+    for nome, arq, tipo in ((f"{lg}_9x16.mp4", saidas["9x16"], "video/mp4"), (f"{lg}_16x9.mp4", saidas["16x9"], "video/mp4"),
+                            (f"{lg}_capa_16x9.jpg", pasta / "thumb_16x9.jpg", "image/jpeg")):
+        u = edge("upload_url", caminho=f"{dia}/{tema}/{nome}")
+        req = urllib.request.Request(u["upload"], data=Path(arq).read_bytes(), method="PUT", headers={"Content-Type": tipo, "x-upsert": "true"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            r.read()
+        urls[nome] = u["publico"]
+    log(tema, lg, "arquivos no bucket:", ", ".join(urls))
+    return urls
+
+
+def versoes(it, dia, pasta: Path, nw, publicar_agora):
+    """Monta (e publica, se publicar_agora) as versoes EN/ES do motion que acabou de sair em portugues."""
+    tema, cfg, art = it["tema"], it["config"], it["artigo"]
+    out = []
+    for lg in versoes_ligadas():
+        vt = VERSAO_TXT[lg]
+        handle = (os.environ.get(f"CANAL_{lg.upper()}") or "").strip().lower()
+        try:
+            # sem canal do idioma ainda: monta e manda para a pasta do PC (bucket), so nao vai ao YouTube
+            tem_canal = bool(handle) and handle in json.loads(os.environ.get("YT_TOKENS") or "{}")
+            r = edge("versao", lg=lg, roteiro=it["roteiro"])
+            if not r.get("ok"):
+                raise RuntimeError("traducao reprovada: " + "; ".join(r.get("problemas") or [r.get("erro", "?")])[:300])
+            rot = r["roteiro"]
+            cfg2 = {**cfg, "nome": vt["nome"].get(tema, cfg["nome"]), "canal_handle": handle or cfg["canal_handle"],
+                    "voz": re.sub(r"^[a-z]{2}-[A-Z]{2}", vt["locale"], cfg["voz"])}
+            saidas, dados = montar({**it, "config": cfg2, "roteiro": rot}, dia, pasta / lg, nw, lg)
+            (pasta / lg / "roteiro_versao.json").write_text(json.dumps(rot, ensure_ascii=False, indent=1), encoding="utf-8")
+            item = {"idioma": lg, "canal": handle, "titulo": rot["titulo_youtube"], "duracao": dados["duracao"]}
+            if not publicar_agora:
+                out.append({**item, "status": "montado", "arquivos": [str(p) for p in saidas.values()]})
+                continue
+            # 21/12/2026 (Edson: "suba os videos em ingles e espanhol para a pasta motion canais rg"): arquivos no bucket
+            # como <dia>/<tema>/<lg>_9x16.mp4, <lg>_16x9.mp4 e <lg>_capa_16x9.jpg; o baixar_motions.ps1 do PC leva para
+            # a pasta <dia>_<hora>_<tema>_<lg>. Os mp4 saem do bucket em 3 dias (limpar), a capa fica.
+            item.update(descricao=rot["descricao"], tags=rot.get("tags", []), arquivos=bucket_versao(dia, tema, lg, saidas, pasta / lg))
+            if not tem_canal:
+                log(tema, lg, "sem canal do idioma ainda: so arquivos para a pasta do PC")
+                out.append({**item, "status": "so_arquivos"})
+                continue
+            f = FIXO[lg]
+            ex = f"{handle.lstrip('@')}_{lg}"
+            credito = f"{f['imagem']} {art.get('capa_credito')}." if art.get("capa_credito") else ""
+            desc = lambda fmt: (f"{rot['descricao']}\n\n{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}\n\n"
+                                f"{f['assine']} https://www.{SITE}\n\n{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
+                                f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg2['nome'])} #Brazil")
+            tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg2["nome"], "Brazil" if lg == "en" else "Brasil"]
+            yt = youtube(handle)
+            agora = datetime.now(timezone.utc)
+            iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            t16, t9 = agora + timedelta(minutes=5), agora + timedelta(minutes=45)
+            v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], desc("video"), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
+            v2 = subir(yt, saidas["9x16"], rot["titulo_youtube"][:88] + " #shorts", desc("short") + " #shorts", tags, iso(t9), None, None, vt["lingua"])
+            log(tema, lg, handle, "enviado", v1, v2)
+            out.append({**item, "status": "publicado", "youtube": [{"formato": "16x9", "video_id": v1, "publica_em": iso(t16)},
+                                                                    {"formato": "9x16", "video_id": v2, "publica_em": iso(t9)}]})
+        except Exception as e:  # nunca derruba o motion em portugues
+            log(tema, "versao", lg, "FALHOU:", str(e)[:300])
+            out.append({"idioma": lg, "canal": handle, "status": "falhou", "erro": str(e)[:400]})
+            if publicar_agora:
+                try:
+                    edge("avisar", titulo=f"Versão {lg.upper()} do motion não saiu", texto=f"{tema} {dia}: {str(e)[:300]}. O motion em português saiu normal.")
+                except Exception:
+                    pass
+    return out
+
+
 # ------------------------------------------------------------------ principal
 def main():
     ap = argparse.ArgumentParser()
@@ -535,14 +646,17 @@ def main():
             feitos += 1
             if a.sem_publicar:
                 relatorio["itens"].append({"tema": it["tema"], "status": "montado", "artigo": art["titulo"],
-                                           "arquivos": [str(p) for p in saidas.values()]})
+                                           "arquivos": [str(p) for p in saidas.values()],
+                                           "versoes": versoes(it, dia, saida / it["tema"], a.workers, False)})
                 continue
             videos = publicar(it, saidas, dados, saida / it["tema"])
             # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
             outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
+            vers = versoes(it, dia, saida / it["tema"], a.workers, True)  # 21/12/2026: EN e ES nos canais do idioma (VERSOES)
             edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
                  videos={"youtube": videos, "redes": outras, "cta_ini": next(c["ini"] for c in dados["cenas"] if c["tipo"] == "cta"), "duracao": dados["duracao"],
-                         "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID")})
+                         "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID"),
+                         **({"versoes": vers} if vers else {})})
             relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos, "redes": outras})
         except Exception as e:
             log(it["tema"], "FALHOU:", e)

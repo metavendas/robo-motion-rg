@@ -23,6 +23,10 @@ CANAIS = [
     "@sauderedeglobal",
 ]
 
+# 21/12/2026 (versoes EN e ES): canais novos entram pela linha de comando, ex.:
+#   python pc\autorizar_canais.py @redeglobalnewsbrazil @redeglobalnoticiasbrasil
+CANAIS = CANAIS + [c if c.startswith("@") else "@" + c for c in sys.argv[1:] if c.strip()]
+
 def ja_feitos():
     feitos = {}
     for f in TOKENS.glob("*.json"):
@@ -43,7 +47,7 @@ def main():
         faltam = [c for c in CANAIS if c.lower() not in feitos]
         print("\nJa autorizados:", ", ".join(sorted(feitos)) or "nenhum")
         if not faltam:
-            print("\nPRONTO: os 7 canais estao autorizados (Analytics + legenda).")
+            print(f"\nPRONTO: os {len(CANAIS)} canais estao autorizados (Analytics + legenda).")
             return
         print("Faltam:", ", ".join(faltam))
         input(f"\nAperte Enter para autorizar o proximo (sugestao: {faltam[0]}). "
@@ -68,7 +72,7 @@ def main():
             "escopos": ESCOPOS,
         }
         (TOKENS / f"{canal['id']}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
-        aviso = "" if handle in [c.lower() for c in CANAIS] else "  (ATENCAO: nao e um dos 7 canais da lista)"
+        aviso = "" if handle in [c.lower() for c in CANAIS] else "  (ATENCAO: nao e um dos canais da lista)"
         print(f"OK: {canal['snippet']['title']} {handle}{aviso}")
 
 if __name__ == "__main__":

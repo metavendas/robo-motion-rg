@@ -85,6 +85,9 @@
 <script>
 (function(){
 const D = window.DADOS;
+// idioma (21/12/2026): textos fixos traduzidos por D.trad {pt: outro}; sem D.trad tudo sai em portugues como antes
+const TR = D.trad || {}; const T = s => TR[s] || s;
+if (TR['NOTÍCIAS']) document.querySelector('#brand .nt').textContent = TR['NOTÍCIAS'];
 const V = D.fmt === '9x16';
 const W = V ? 1080 : 1920, H = V ? 1920 : 1080, FPS = 30;
 const $ = s => document.querySelector(s);
@@ -126,7 +129,7 @@ Object.assign(cap.style, V ? {left:'70px', right:'70px', top:'1300px', fontSize:
 // ---------- cenas ----------
 const cam = $('#cam');
 function words(t, cls=''){ return String(t).split(/\s+/).filter(Boolean).map(w => `<span class="mask"><span class="${cls}">${esc(w)}</span></span>`).join(' '); }
-const dataTxt = D.dia.split('-').reverse().join('.');
+const dataTxt = D.data_tela || D.dia.split('-').reverse().join('.');
 // ---------- moldes (mudanca 6, 21/12/2026): 4 composicoes que se alternam por dia e por canal ----------
 // 0 Painel (original) · 1 Manchete (foto cheia, texto centralizado, corte com flash)
 // 2 Ficha (faixa na cor do tema, numero vazado, corte vertical) · 3 Linha do tempo (foto lateral, trilho de pontos, corte em iris)
@@ -156,7 +159,7 @@ const MOLDE = {
       <div class="L rule" style="left:${V?420:840}px;top:0px;width:240px;transform-origin:50% 50%"></div>
       <div class="L tela" style="left:${V?90:220}px;right:${V?90:220}px;text-align:center;top:0px;font-size:${V?68:66}px">${words(c.tela,'w')}</div>`,
     fecho: c => `
-      <div class="L meta" style="left:${V?90:120}px;top:${V?640:260}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L meta" style="left:${V?90:120}px;top:${V?640:260}px;font-size:${V?30:26}px;color:var(--acc)">${T('EM RESUMO')}</div>
       <div class="L rule" style="left:${V?90:120}px;top:${V?700:310}px;width:180px"></div>
       <div class="L tela fit" data-lim="${V?1270:880}" style="left:${V?90:120}px;right:${V?90:420}px;top:${V?750:360}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>`,
   },
@@ -164,7 +167,7 @@ const MOLDE = {
     gancho: c => V ? `
       <div class="L painel" style="left:0;top:300px;width:${W}px;height:250px"></div>
       <div class="L meta" style="left:90px;top:350px;font-size:30px;color:#05070c">${esc(D.tema.nome.toUpperCase())} · ${dataTxt}</div>
-      <div class="L meta" style="left:90px;top:420px;font-size:44px;color:#05070c;letter-spacing:.08em">HOJE EM ${pontos.length} PONTOS</div>
+      <div class="L meta" style="left:90px;top:420px;font-size:44px;color:#05070c;letter-spacing:.08em">${T('HOJE EM')} ${pontos.length} ${T('PONTOS')}</div>
       <div class="L titulo fit" data-lim="1000" style="left:90px;right:90px;top:620px;font-size:92px">${words(c.tela,'w')}</div>
       <div class="L card" style="left:90px;top:1040px;width:420px;height:230px"><img src="${D.capa}"></div>`
     : `
@@ -177,20 +180,20 @@ const MOLDE = {
       <div class="L card" style="left:860px;top:640px;width:440px;height:240px"><img src="${D.capa}"></div>`,
     ponto: c => V ? `
       <div class="L big" style="left:80px;top:330px;font-size:300px">${String(c.k+1).padStart(2,'0')}</div>
-      <div class="L num" style="left:560px;top:420px;font-size:30px">DE ${String(c.n).padStart(2,'0')}</div>
+      <div class="L num" style="left:560px;top:420px;font-size:30px">${T('DE')} ${String(c.n).padStart(2,'0')}</div>
       <div class="L destaque" style="left:84px;top:680px;font-size:200px"><span class="dv"></span></div>
       <div class="L rule" style="left:90px;top:0px;width:260px"></div>
       <div class="L tela" style="left:90px;right:90px;top:0px;font-size:68px">${words(c.tela,'w')}</div>`
     : `
       <div class="L painel" style="left:0;top:0;width:600px;height:${H}px;opacity:.92"></div>
       <div class="L big" style="left:90px;top:300px;font-size:380px;-webkit-text-stroke:4px #05070c">${String(c.k+1).padStart(2,'0')}</div>
-      <div class="L num" style="left:120px;top:250px;font-size:26px;color:#05070c">DE ${String(c.n).padStart(2,'0')}</div>
+      <div class="L num" style="left:120px;top:250px;font-size:26px;color:#05070c">${T('DE')} ${String(c.n).padStart(2,'0')}</div>
       <div class="L destaque" style="left:700px;top:260px;font-size:230px"><span class="dv"></span></div>
       <div class="L rule" style="left:708px;top:0px;width:240px"></div>
       <div class="L tela" style="left:708px;width:1080px;top:0px;font-size:66px">${words(c.tela,'w')}</div>`,
     fecho: c => `
       <div class="L painel" style="left:${V?90:260}px;right:${V?90:260}px;top:${V?620:230}px;height:${V?640:600}px;border-radius:26px;opacity:.14"></div>
-      <div class="L meta" style="left:${V?130:320}px;top:${V?670:280}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L meta" style="left:${V?130:320}px;top:${V?670:280}px;font-size:${V?30:26}px;color:var(--acc)">${T('EM RESUMO')}</div>
       <div class="L tela fit" data-lim="${V?1220:800}" style="left:${V?130:320}px;right:${V?130:320}px;top:${V?740:340}px;font-size:${V?90:96}px">${words(c.tela,'w')}</div>`,
   },
   3: {
@@ -219,7 +222,7 @@ const MOLDE = {
       <div class="L tela" style="left:120px;width:900px;top:0px;font-size:64px">${words(c.tela,'w')}</div>
       ${trilho(c.k, 120, 1000, 860)}`,
     fecho: c => `
-      <div class="L meta" style="left:0;right:0;text-align:center;top:${V?660:250}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L meta" style="left:0;right:0;text-align:center;top:${V?660:250}px;font-size:${V?30:26}px;color:var(--acc)">${T('EM RESUMO')}</div>
       <div class="L tela fit centro" data-lim="${V?1080:700}" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?740:320}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
       ${V ? trilho(pontos.length, 140, 940, 1180) : trilho(pontos.length, 360, 1560, 800)}`,
   },
@@ -254,14 +257,14 @@ cenas.forEach((c, i) => {
       <div class="L card" style="${esq?'left:1100px':'left:120px'};top:250px;width:690px;height:460px;opacity:.9"><img src="${D.capa}" class="crop" style="filter:saturate(.9) brightness(.88)"></div>`;
   } else if (c.tipo === 'fecho') {
     el.innerHTML = `
-      <div class="L meta" style="left:0;right:0;text-align:center;top:${V?700:300}px;font-size:${V?30:26}px;color:var(--acc)">EM RESUMO</div>
+      <div class="L meta" style="left:0;right:0;text-align:center;top:${V?700:300}px;font-size:${V?30:26}px;color:var(--acc)">${T('EM RESUMO')}</div>
       <div class="L tela fit" data-lim="${V?1220:620}" style="left:${V?90:260}px;right:${V?90:260}px;text-align:center;top:${V?780:370}px;font-size:${V?96:104}px">${words(c.tela,'w')}</div>
       <div class="L rule" style="left:${V?390:810}px;top:${V?1240:640}px;width:300px"></div>`;
   } else if (c.tipo === 'semana') { // abertura da compilacao semanal: "A semana em Saude" + capitulos
     const itens = (c.itens || []).slice(0, V ? 6 : 7);
     el.innerHTML = `
       <div class="L" style="left:${V?90:120}px;top:${V?330:230}px;font-size:${V?28:26}px"><span class="pill">${esc(c.periodo || '')}</span></div>
-      <div class="L meta" style="left:${V?90:120}px;top:${V?420:322}px;font-size:${V?34:30}px;color:var(--acc)">${esc(c.sobre || 'A SEMANA EM')}</div>
+      <div class="L meta" style="left:${V?90:120}px;top:${V?420:322}px;font-size:${V?34:30}px;color:var(--acc)">${esc(c.sobre || T('A SEMANA EM'))}</div>
       <div class="L titulo" style="left:${V?90:120}px;${V?'right:90px':'width:880px'};top:${V?470:366}px;font-size:${V?120:140}px">${words(c.tela,'w')}</div>
       <div class="L lista" style="left:${V?90:1080}px;right:${V?90:120}px;top:${V?760:232}px;font-size:${V?34:30}px">
         ${itens.map((x,i) => `<div class="it" style="display:flex;gap:.7em;align-items:baseline;padding:.42em 0;border-bottom:1px solid rgba(255,255,255,.12)"><span class="num" style="font-size:.8em;color:var(--acc)">${String(i+1).padStart(2,'0')}</span><span style="font-weight:700;line-height:1.15">${esc(x)}</span></div>`).join('')}
@@ -269,35 +272,35 @@ cenas.forEach((c, i) => {
   } else if (c.tipo === 'ponte') { // compilacao de domingo: narracao de ligacao antes de cada noticia
     const itens = (c.itens || []).slice(0, V ? 3 : 4);
     el.innerHTML = V ? `
-      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">${esc(c.sobre || 'A SEGUIR')}</div>
+      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">${esc(c.sobre || T('A SEGUIR'))}</div>
       <div class="L card" style="left:90px;top:400px;width:900px;height:300px"><img src="${D.capa}"></div>
       <div class="L titulo fit" data-lim="930" style="left:90px;right:90px;top:740px;font-size:72px">${words(c.tela,'w')}</div>
       <div class="L lista lista2" style="left:90px;right:90px;top:960px;font-size:30px">${itens.map(x => `<div class="it" style="padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15">${esc(x)}</div>`).join('')}</div>`
     : `
-      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">${esc(c.sobre || 'A SEGUIR')}</div>
+      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">${esc(c.sobre || T('A SEGUIR'))}</div>
       <div class="L titulo fit" data-lim="560" style="left:120px;width:880px;top:290px;font-size:80px">${words(c.tela,'w')}</div>
       <div class="L lista lista2" style="left:120px;width:880px;top:600px;font-size:30px">${itens.map(x => `<div class="it" style="padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15">${esc(x)}</div>`).join('')}</div>
       <div class="L card" style="left:1100px;top:240px;width:700px;height:470px"><img src="${D.capa}"></div>`;
   } else if (c.tipo === 'sintese') { // compilacao de domingo: o que ligou as noticias da semana
     const itens = (c.itens || []).slice(0, V ? 5 : 6);
     el.innerHTML = V ? `
-      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">O QUE LIGOU A SEMANA</div>
+      <div class="L meta" style="left:90px;top:330px;font-size:30px;color:var(--acc)">${T('O QUE LIGOU A SEMANA')}</div>
       <div class="L tela fit" data-lim="760" style="left:90px;right:90px;top:400px;font-size:84px">${words(c.tela,'w')}</div>
       <div class="L lista lista2" style="left:90px;right:90px;top:800px;font-size:30px">${itens.map((x,i) => `<div class="it" style="display:flex;gap:.6em;padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15"><span class="num" style="color:var(--acc)">${String(i+1).padStart(2,'0')}</span>${esc(x)}</div>`).join('')}</div>`
     : `
-      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">O QUE LIGOU A SEMANA</div>
+      <div class="L meta" style="left:120px;top:240px;font-size:26px;color:var(--acc)">${T('O QUE LIGOU A SEMANA')}</div>
       <div class="L tela fit" data-lim="760" style="left:120px;width:820px;top:300px;font-size:88px">${words(c.tela,'w')}</div>
       <div class="L lista lista2" style="left:1040px;right:120px;top:240px;font-size:28px">${itens.map((x,i) => `<div class="it" style="display:flex;gap:.6em;padding:.38em 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;line-height:1.15"><span class="num" style="color:var(--acc)">${String(i+1).padStart(2,'0')}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
   } else if (c.tipo === 'cta') { // fecho: assinatura (o selo continua no canto)
     const ass = D.assinar || {moedas:'reais', url:'redeglobaldecomunicacao.com.br'};
     el.innerHTML = `
-      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?500:200}px;font-size:${V?30:26}px;color:var(--acc)">GOSTOU? APOIE O JORNALISMO</div>
-      <div class="L titulo" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?570:262}px;font-size:${V?96:112}px">${words('Assine nosso conteúdo','w')}</div>
-      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?800:400}px;font-size:${V?34:32}px;color:#fff;letter-spacing:.12em;line-height:1.45">${ass.preco ? 'POR <span style="color:var(--acc);font-weight:900">' + esc(ass.preco.toUpperCase()) + '</span>' : 'EM ' + esc(ass.moedas.toUpperCase())}${ass.acervo ? (V ? '<br>' : ' · ') + esc(ass.acervo.toUpperCase()) : ''}</div>
-      <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?935:880):480}px;font-size:${V?54:68}px">${words('acesse ' + ass.url,'w')}</div>
-      <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1125:1070):610}px;font-size:${V?50:52}px"><span class="assine btn">clique em Assine Já</span></div>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?500:200}px;font-size:${V?30:26}px;color:var(--acc)">${T('GOSTOU? APOIE O JORNALISMO')}</div>
+      <div class="L titulo" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?570:262}px;font-size:${V?96:112}px">${words(T('Assine nosso conteúdo'),'w')}</div>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?800:400}px;font-size:${V?34:32}px;color:#fff;letter-spacing:.12em;line-height:1.45">${[ass.preco ? T('POR') + ' <span style="color:var(--acc);font-weight:900">' + esc(ass.preco.toUpperCase()) + '</span>' : (ass.moedas ? T('EM') + ' ' + esc(ass.moedas.toUpperCase()) : ''), ass.acervo ? esc(ass.acervo.toUpperCase()) : ''].filter(Boolean).join(V ? '<br>' : ' · ')}</div>
+      <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?935:880):480}px;font-size:${V?54:68}px">${words(T('acesse ') + ass.url,'w')}</div>
+      <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1125:1070):610}px;font-size:${V?50:52}px"><span class="assine btn">${T('clique em Assine Já')}</span></div>
       <svg class="L cursor" viewBox="0 0 24 24" style="left:${V?640:1110}px;top:${V?(ass.acervo?1195:1140):680}px;font-size:${V?80:72}px"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#05070c" stroke-width="1.5"/></svg>
-      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1305:1250):790}px;font-size:${V?28:26}px">INSCREVA-SE · ${esc(D.handle)}</div>`;
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?(ass.acervo?1305:1250):790}px;font-size:${V?28:26}px">${T('INSCREVA-SE')} · ${esc(D.handle)}</div>`;
   } else if (c.tipo === 'estreia') { // anuncio da estreia ao vivo (21/12/2026, some sozinho depois de 01/01 13h)
     const e = D.estreia || {nome:'Rede Global Responde', quando_tela:'01.01.2027 · 13H00', grade:'De segunda a sexta, às 13h', url_tela:'redeglobaldecomunicacao.com.br/lives'};
     const X = V ? 70 : 120;
@@ -307,13 +310,13 @@ cenas.forEach((c, i) => {
       <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?850:410}px;font-size:${V?52:50}px;color:var(--acc);font-weight:900;letter-spacing:.08em">${esc(e.quando_tela)}</div>
       <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?940:490}px;font-size:${V?32:30}px;color:#fff;letter-spacing:.14em">${esc(e.grade)}</div>
       <div class="L cta-url" style="left:${X}px;right:${X}px;text-align:center;top:${V?1060:580}px;font-size:${V?44:60}px">${words(e.url_tela,'w')}</div>
-      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?1170:700}px;font-size:${V?28:26}px">PERGUNTE E A REDE GLOBAL RESPONDE</div>`;
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?1170:700}px;font-size:${V?28:26}px">${T('PERGUNTE E A REDE GLOBAL RESPONDE')}</div>`;
   } else { // cta antigo (reserva)
     el.innerHTML = `
-      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?640:250}px;font-size:${V?30:26}px">MATÉRIA COMPLETA NO SITE</div>
+      <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?640:250}px;font-size:${V?30:26}px">${T('MATÉRIA COMPLETA NO SITE')}</div>
       <div class="L cta-url" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?710:310}px;font-size:${V?54:70}px">${words('redeglobaldecomunicacao.com.br','w')}</div>
       <div class="L titulo" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?840:440}px;font-size:${V?120:150}px">REDE <span style="color:var(--red)">GLOBAL</span></div>
-      <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?1020:640}px;font-size:${V?40:38}px"><span class="cta-sub sub"><span class="play"></span>Inscreva-se</span></div>
+      <div class="L" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?1020:640}px;font-size:${V?40:38}px"><span class="cta-sub sub"><span class="play"></span>${T('Inscreva-se')}</span></div>
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?1130:740}px;font-size:${V?30:28}px">${esc(D.handle)}</div>`;
   }
   cam.appendChild(el);
