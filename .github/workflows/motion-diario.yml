@@ -54,6 +54,12 @@ jobs:
           LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
           ASSINATURA_MOEDAS: ${{ vars.ASSINATURA_MOEDAS }}
           ASSINATURA_ACERVO: ${{ vars.ASSINATURA_ACERVO }}
+          ASSINATURA_PRECO: ${{ vars.ASSINATURA_PRECO }}
+          ASSINATURA_PRECO_FALA: ${{ vars.ASSINATURA_PRECO_FALA }}
+          ESTREIA_DESLIGADA: ${{ vars.ESTREIA_DESLIGADA }}
+          MOLDES: ${{ vars.MOLDES }}
+          IDIOMAS: ${{ vars.IDIOMAS }}
+          LEGENDA_EN: ${{ vars.LEGENDA_EN }}
           CHROME_PATH: /usr/bin/google-chrome
         run: |
           if [ "${{ inputs.checar_redes }}" = "true" ]; then python robo.py --checar-redes; exit $?; fi
@@ -72,4 +78,6 @@ jobs:
             saida/*/*.mp4
             saida/*/roteiro.json
             saida/*/dados.json
+            saida/*/idiomas.json
+            saida/*/legenda_en.srt
           retention-days: 10  # a compilacao de domingo busca aqui os 16:9 em HD da semana

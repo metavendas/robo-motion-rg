@@ -191,7 +191,7 @@ def textos(item, link, dia):
     A = lambda rede, extra="": assinar_txt(rede, tema, dia, extra)   # chamada de assinatura com rastreio
     E = lambda rede, extra="": (lambda x: f"\n\n{x}" if x else "")(estreia_txt(rede, tema, dia, extra))  # estreia ao vivo (some sozinho)
     est = estreia()
-    E_tg = (f"\n🔴 <a href=\"{utm(est['url'], 'telegram', tema, dia, 'lives')}\">Estreia ao vivo: {est['nome']}, 01.01.2027 às 13h00</a> "
+    E_tg = (f"\n🔴 <a href=\"{_esc(utm(est['url'], 'telegram', tema, dia, 'lives'))}\">Estreia ao vivo: {est['nome']}, 01.01.2027 às 13h00</a> "
             f"({est['grade'].lower()})") if est else ""
     titulo = rot["titulo_youtube"].strip()
     desc = rot["descricao"].strip()
@@ -212,8 +212,8 @@ def textos(item, link, dia):
         "threads": (f"{titulo}\n\n{desc}"[:300] + f"\n\nMatéria completa: {L('threads')}")[:500],
         "linkedin": (f"{titulo}\n\n{desc}\n\n" + "\n".join(pontos) + f"\n\nMatéria completa no jornal Rede Global: {L('linkedin')}\n\n"
                      f"{A('linkedin')}{E('linkedin')}\n\n" + " ".join(tags)),
-        "telegram": (f"<b>{_esc(titulo)}</b>\n\n{_esc(desc)}\n\n▶️ <a href=\"{L('telegram')}\">Matéria completa no site</a>\n"
-                     f"⭐ <a href=\"{utm(SITE_ASSINAR, 'telegram', tema, dia)}\">{oferta()}</a> (botão Assine Já){E_tg}\n\n" + " ".join(tags)),
+        "telegram": _tg_legenda(titulo, desc, f"\n\n▶️ <a href=\"{_esc(L('telegram'))}\">Matéria completa no site</a>\n"
+                                f"⭐ <a href=\"{_esc(utm(SITE_ASSINAR, 'telegram', tema, dia))}\">{_esc(oferta())}</a> (botão Assine Já){E_tg}", tags),
         "app": f"🎬 {titulo}\n\n{desc}\n\nMatéria completa: {L('app')}{E('app')}",
         "site_desc": f"{desc}\n\n{L('site')}",
         "pacote": (f"PACOTE PARA POSTAR ({cfg['nome']})\nVídeo 9:16 e foto acima.\n\n"
@@ -231,6 +231,27 @@ def textos(item, link, dia):
 
 def _esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _visivel(html):
+    """Tamanho que o Telegram conta na legenda (depois de tirar as tags e desfazer &amp; etc.)."""
+    t = re.sub(r"<[^>]+>", "", html)
+    return len(t.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
+
+
+def _tg_legenda(titulo, desc, meio, tags, limite=1000):
+    """21/12/2026: a legenda do canal passava de 1024 e a Edge cortava no meio de uma tag <a> (HTTP 500).
+    Agora fica abaixo de 1000 caracteres visiveis: as hashtags saem primeiro, depois a descricao encurta na frase."""
+    def monta(d, tg):
+        return f"<b>{_esc(titulo)}</b>\n\n{_esc(d)}{meio}" + (("\n\n" + " ".join(tg)) if tg else "")
+    tg = list(tags)
+    while tg and _visivel(monta(desc, tg)) > limite:
+        tg.pop()
+    d = desc
+    while _visivel(monta(d, tg)) > limite and len(d) > 80:
+        corte = d[:-1].rfind(". ")
+        d = (d[:corte + 1] if corte > 60 else d[:len(d) - 40].rstrip() + "…")
+    return monta(d, tg)
 
 
 # ------------------------------------------------------------------ redes

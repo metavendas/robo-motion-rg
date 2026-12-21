@@ -84,7 +84,7 @@ def edge(acao, **corpo):
         try:
             with urllib.request.urlopen(req, timeout=400) as r:
                 j = json.load(r)
-            if j.get("ok") is False and acao != "roteiro":
+            if j.get("ok") is False and acao not in ("roteiro", "localizar"):  # estes devolvem a reprovacao para o robo decidir
                 raise RuntimeError(j.get("erro"))
             return j
         except Exception as e:
@@ -263,7 +263,10 @@ def youtube(handle):
     return yt
 
 
-def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None):
+def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None, idiomas=None):
+    """idiomas (21/12/2026): {"en": {"title", "description"}, "es": {...}} vira localizations do video. Quem assiste
+    com o YouTube em ingles ou espanhol ve o titulo e a descricao no idioma dele (o audio continua em portugues,
+    com a dublagem automatica do YouTube por cima). O escopo youtube.upload ja permite; nada a reautorizar."""
     from googleapiclient.http import MediaFileUpload
     status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
     if publicar_em:
@@ -271,7 +274,11 @@ def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None):
     corpo = {"snippet": {"title": titulo[:100], "description": descricao[:4900], "tags": tags[:15],
                          "categoryId": CATEGORIA_YT, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
              "status": status}
-    req = yt.videos().insert(part="snippet,status", body=corpo, media_body=MediaFileUpload(str(mp4), chunksize=8 << 20, resumable=True))
+    partes = "snippet,status"
+    if idiomas:
+        corpo["localizations"] = {lg: {"title": v["title"][:100], "description": v["description"][:4900]} for lg, v in idiomas.items()}
+        partes += ",localizations"
+    req = yt.videos().insert(part=partes, body=corpo, media_body=MediaFileUpload(str(mp4), chunksize=8 << 20, resumable=True))
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
@@ -282,6 +289,107 @@ def subir(yt, mp4, titulo, descricao, tags, publicar_em=None, thumb=None):
         except Exception as e:  # canal sem verificacao por telefone nao aceita capa propria
             log("capa nao aplicada:", str(e)[:120])
     return vid
+
+
+# ------------------------------------------------------------------ idiomas (21/12/2026, camada 1 da expansao global)
+# Variaveis do GitHub: IDIOMAS (padrao "en,es"; "nao" desliga) e LEGENDA_EN (padrao "16x9"; "todos" poe tambem no
+# Short; "nao" desliga). Nada aqui derruba a publicacao: se a IA ou a legenda falharem, o video sai so em portugues.
+IDIOMA_YT = {"en": "en", "es": "es-419"}  # es-419 = espanhol da America Latina
+FIXO = {
+    "en": {"materia": "Full story (in Portuguese) on Rede Global:",
+           "audio": "Narrated in Portuguese. English dub (when available) in the audio track menu, and English subtitles in CC.",
+           "audio_sem_cc": "Narrated in Portuguese. English dub (when available) in the audio track menu.",
+           "semana": "Full video of the week:", "imagem": "Image:",
+           "assine": "Subscribe to Rede Global:",
+           "aviso": {"saude": "For information only. Not a substitute for advice from a doctor or nutritionist.",
+                     "economia": "For information only. Not investment advice.",
+                     "trabalho": "For information only. Not investment advice.", "geopolitica": ""}},
+    "es": {"materia": "Nota completa (en portugués) en Rede Global:",
+           "audio": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
+           "audio_sem_cc": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
+           "semana": "Video completo de la semana:", "imagem": "Imagen:",
+           "assine": "Suscríbete a Rede Global:",
+           "aviso": {"saude": "Contenido informativo. No reemplaza la orientación de un médico o nutricionista.",
+                     "economia": "Contenido informativo. No es una recomendación de inversión.",
+                     "trabalho": "Contenido informativo. No es una recomendación de inversión.", "geopolitica": ""}},
+}
+
+
+def idiomas_ligados():
+    v = (os.environ.get("IDIOMAS") or "en,es").strip().lower()
+    return [] if v in ("nao", "não", "0", "false") else [x for x in re.findall(r"[a-z]{2}", v) if x in IDIOMA_YT]
+
+
+def localizar(item, dados, pasta):
+    """Pede a Edge titulo e descricao com angulo proprio em ingles e espanhol + a legenda EN fala a fala."""
+    if not idiomas_ligados():
+        return None
+    rot = item["roteiro"]
+    falas = [{"id": c["id"], "fala": c["fala"]} for c in dados["cenas"] if c.get("fala")]
+    try:
+        r = edge("localizar", titulo=limpa(rot["titulo_youtube"]), descricao=limpa(rot.get("descricao", "")), falas=falas)
+    except Exception as e:
+        log("idiomas: edge falhou, video sai so em portugues:", str(e)[:150])
+        return None
+    if not r.get("ok"):
+        log("idiomas reprovados, video sai so em portugues:", "; ".join(r.get("problemas") or [])[:300])
+        return None
+    (pasta / "idiomas.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    log("idiomas ok:", r["en"]["titulo"], "|", r["es"]["titulo"])
+    return r
+
+
+def _ts(t):
+    ms = int(round(t * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def _quebrar(txt, max_c=84):
+    """Divide a fala em blocos equilibrados de ate ~2 linhas (nenhum bloco de 1 palavra sobrando no fim)."""
+    palavras = txt.split()
+    k = max(1, -(-len(txt) // max_c))
+    alvo, partes, atual = len(txt) / k, [], ""
+    for w in palavras:
+        if atual and len(partes) < k - 1 and len(atual) + 1 + len(w) > alvo:
+            partes.append(atual)
+            atual = w
+        else:
+            atual = f"{atual} {w}".strip()
+    if atual:
+        partes.append(atual)
+    return partes
+
+
+def srt_en(dados, loc, destino):
+    """Legenda EN no tempo da voz de cada cena (vini/vdur), dividida em blocos pelo tamanho do texto."""
+    linhas, n = [], 0
+    for c in dados["cenas"]:
+        txt = (loc["en"]["falas"].get(c["id"]) or "").strip()
+        if not txt:
+            continue
+        blocos = _quebrar(txt)
+        total = sum(len(b) for b in blocos) or 1
+        t = c["vini"]
+        for b in blocos:
+            d = c["vdur"] * len(b) / total
+            n += 1
+            linhas += [str(n), f"{_ts(t)} --> {_ts(t + d)}", b, ""]
+            t += d
+    destino.write_text("\n".join(linhas), encoding="utf-8")
+    return destino
+
+
+def legenda(yt, video_id, srt):
+    """captions.insert custa 400 unidades (cota 10.000/dia) e pede o escopo youtube.force-ssl. Token antigo sem esse
+    escopo = so registra no log; o resto da publicacao segue."""
+    from googleapiclient.http import MediaFileUpload
+    try:
+        yt.captions().insert(part="snippet", body={"snippet": {"videoId": video_id, "language": "en", "name": "English", "isDraft": False}},
+                             media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
+        return True
+    except Exception as e:
+        log("legenda EN nao aplicada (canal precisa reautorizar com youtube.force-ssl?):", str(e)[:160])
+        return False
 
 
 def _segundos(iso_dur):
@@ -334,6 +442,24 @@ def publicar(item, saidas, dados, pasta):
                 f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
     titulo = limpa(rot["titulo_youtube"])
+    loc = localizar(item, dados, pasta)
+    srt = srt_en(dados, loc, pasta / "legenda_en.srt") if loc else None
+    leg = (os.environ.get("LEGENDA_EN") or "16x9").strip().lower()
+    def idiomas(handle, fmt, ver_longo):
+        """Pagina do video em ingles/espanhol: titulo e descricao proprios + linhas fixas no idioma (link com UTM)."""
+        if not loc:
+            return None
+        def cred_lg(f): return f"{f['imagem']} {art.get('capa_credito')}." if art.get("capa_credito") else ""
+        out = {}
+        for lg in idiomas_ligados():
+            f, v = FIXO[lg], loc[lg]
+            ex = f"{handle.lstrip('@')}_{fmt}_{lg}"
+            tit = v["titulo"] if fmt == "video" else (v["titulo"][:88] + " #shorts")
+            com_cc = bool(srt) and (fmt == "video" and leg in ("16x9", "todos", "sim") or leg == "todos")
+            desc = (f"{v['descricao']}\n\n{f['audio'] if com_cc else f['audio_sem_cc']}\n\n{(f['semana'] + ' ' + ver_longo) if ver_longo else ''}{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
+                    f"{f['assine']} https://www.{SITE}\n\n{f['aviso'].get(tema, '')}\n{cred_lg(f)}\n#RedeGlobal")
+            out[IDIOMA_YT[lg]] = {"title": tit, "description": desc + (" #shorts" if fmt == "short" else "")}
+        return out
     agora = datetime.now(timezone.utc)
     feitos = []
     for handle in canais_permitidos(tema, cfg["canal_handle"]):
@@ -347,11 +473,16 @@ def publicar(item, saidas, dados, pasta):
         tit = f"{cfg['nome']} | {titulo}" if principal and len(titulo) + len(cfg["nome"]) < 92 else titulo
         abre = f"Rede Global {cfg['nome']}: a notícia do dia em 1 minuto.\n\n" if principal else ""
         ver = (f"▶ Vídeo completo da semana: {longo['titulo']}\nhttps://youtu.be/{longo['id']}\n\n") if longo else ""
-        v1 = subir(yt, saidas["16x9"], tit, abre + ver + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg")
-        feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16)})
-        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + ver + base(handle, "short") + " #shorts", tags, iso(t9))
+        ver_lg = (f"https://youtu.be/{longo['id']}\n\n") if longo else ""
+        i16, i9 = idiomas(handle, "video", ver_lg), idiomas(handle, "short", ver_lg)
+        v1 = subir(yt, saidas["16x9"], tit, abre + ver + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg", i16)
+        l1 = bool(srt) and leg in ("16x9", "todos", "sim") and legenda(yt, v1, srt)
+        feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16),
+                       **({"idiomas": sorted(i16), "legenda_en": l1} if i16 else {})})
+        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + ver + base(handle, "short") + " #shorts", tags, iso(t9), None, i9)
+        l2 = bool(srt) and leg == "todos" and legenda(yt, v2, srt)
         feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9),
-                       **({"relacionado": longo} if longo else {})})
+                       **({"relacionado": longo} if longo else {}), **({"idiomas": sorted(i9), "legenda_en": l2} if i9 else {})})
         log(tema, handle, "enviado", v1, v2)
     return feitos
 

@@ -11,6 +11,7 @@
 // Fase 2 (21/12): upload_url, limpar, destinos, destino_resultado, segredo_get/set (so Threads),
 //   telegram {para:canal|edson}, site (tabela videos), avisar (Telegram do Edson). 3 falhas numa rede = ela pausa.
 // Estrategia dos 7 canais (21/12): ponte (narracao de ligacao da compilacao de domingo), horas (painel semanal).
+// Idiomas (21/12): localizar {titulo, descricao, falas[]} -> titulo/descricao proprios em ingles e espanhol + legenda EN.
 //
 // Regras do Edson: nunca repetir noticia nem video (indice unico no log); sem noticia do dia = nao publica;
 // conferencia falhou = pausa sozinho e avisa. Nada aqui publica no YouTube.
@@ -256,6 +257,62 @@ async function horas(b: any) {
   return { gravadas: linhas.length, anteriores };
 }
 
+// ------------------------------------------------------------------ idiomas (21/12/2026, camada 1 da expansao global)
+// localizar {titulo, descricao, falas:[{id, fala}]} -> {en:{titulo, descricao, falas:{id:texto}}, es:{titulo, descricao}}
+// Titulo e descricao NAO sao traducao literal: cada idioma ganha o seu angulo (regra de conteudo repetido do YouTube,
+// jul/2026). As falas em ingles viram a legenda EN do video, entao ali a traducao e fiel, frase a frase.
+// Mesma trava dos roteiros: nenhum numero que nao esteja no roteiro em portugues. Falhou 3x = o robo publica so em PT.
+const SIS_IDIOMAS = `Voce e editor internacional da Rede Global de Comunicacao (Brasil). Recebe um video curto de noticia narrado
+em portugues e prepara a pagina dele no YouTube para quem fala INGLES e para quem fala ESPANHOL (America Latina).
+TITULO: escrito como um editor nativo escreveria, com o angulo que interessa a quem esta fora do Brasil
+(se a noticia e brasileira, diga Brazil/Brasil; se e global, va direto ao fato). Nunca traducao palavra por palavra,
+nunca caca-clique, nunca exagero. DESCRICAO: 2 a 4 frases proprias para aquele publico.
+LEGENDA (so ingles): traducao FIEL de cada fala, frase a frase, sem acrescentar nem cortar fato.
+REGRAS: use so os fatos do texto em portugues. Numeros, nomes e datas exatamente iguais. Sem emoji, sem os sinais < e >.`;
+
+async function localizar(b: any) {
+  const falas = (Array.isArray(b.falas) ? b.falas : []).slice(0, 12)
+    .map((f: any) => ({ id: String(f.id), fala: String(f.fala || "") })).filter((f: any) => f.fala);
+  if (!b.titulo || !falas.length) throw new Error("localizar_precisa_titulo_e_falas");
+  const base = `${b.titulo} ${b.descricao || ""} ${falas.map((f: any) => f.fala).join(" ")}`.replace(/\s/g, "");
+  const pedido = `VIDEO EM PORTUGUES
+Titulo: ${b.titulo}
+Descricao: ${b.descricao || ""}
+Falas (na ordem do video): ${JSON.stringify(falas)}
+
+Devolva este JSON:
+{"en":{"titulo":"ate 90 caracteres","descricao":"2 a 4 frases","falas":{${falas.map((f: any) => `"${f.id}":"traducao fiel"`).join(",")}}},
+ "es":{"titulo":"ate 90 caracteres","descricao":"2 a 4 frases"}}`;
+  let prob: string[] = [];
+  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+    const corr = prob.length ? `\n\nA versao anterior foi RECUSADA por: ${prob.join("; ")}. Corrija.` : "";
+    const { dados: r, modelo } = await iaComReserva(SIS_IDIOMAS, pedido + corr, 2600);
+    prob = [];
+    for (const lg of ["en", "es"]) {
+      const t = String(r?.[lg]?.titulo || ""), d = String(r?.[lg]?.descricao || "");
+      if (t.length < 15 || t.length > 100) prob.push(`${lg}.titulo com ${t.length} caracteres`);
+      if (d.length < 60 || d.length > 1200) prob.push(`${lg}.descricao com ${d.length} caracteres`);
+      if (/[<>]/.test(t + d)) prob.push(`${lg} com < ou >`);
+      if (t.trim().toLowerCase() === String(b.titulo).trim().toLowerCase()) prob.push(`${lg}.titulo igual ao portugues`);
+      for (const n of digitos(`${t} ${d}`)) if (!base.includes(n) && !base.includes(n.replace(",", ".")) && !base.includes(n.replace(".", ","))) prob.push(`${lg}: numero ${n} nao esta no video`);
+    }
+    if (String(r?.en?.titulo || "").trim().toLowerCase() === String(r?.es?.titulo || "").trim().toLowerCase()) prob.push("titulos en e es iguais");
+    const fe = r?.en?.falas || {};
+    for (const f of falas) {
+      const t = String(fe[f.id] || "");
+      if (!t) prob.push(`legenda sem a fala ${f.id}`);
+      else if (t.length < f.fala.length * 0.45 || t.length > f.fala.length * 1.8) prob.push(`legenda ${f.id} fora do tamanho`);
+      // numero da fala tem de aparecer na traducao (pega numero trocado na legenda); "70 bilhoes" pode virar "70 billion"
+      for (const n of digitos(f.fala)) { const m = n.replace(/[.,]/g, ""); if (!t.replace(/[.,]/g, "").includes(m)) prob.push(`legenda ${f.id} perdeu o numero ${n}`); }
+    }
+    if (prob.length) continue;
+    return { ok: true, tentativa, modelo,
+      en: { titulo: r.en.titulo.trim(), descricao: r.en.descricao.trim(), falas: Object.fromEntries(falas.map((f: any) => [f.id, String(fe[f.id]).trim()])) },
+      es: { titulo: r.es.titulo.trim(), descricao: r.es.descricao.trim() } };
+  }
+  return { ok: false, problemas: prob };
+}
+
 function b64url(b: Uint8Array) {
   let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -392,13 +449,23 @@ async function telegram(b: any) {
   if (!TG_TOKEN) throw new Error("sem_bot_telegram");
   const chat = b.para === "edson" ? (await rest("app_segredos?chave=eq.telegram_alerta_chat_id&select=valor"))?.[0]?.valor : TG_CANAL;
   if (!chat) throw new Error("sem_chat_telegram");
-  const corpo: any = { chat_id: chat, caption: String(b.texto || "").slice(0, 1024), parse_mode: "HTML",
+  // 21/12/2026: o limite de 1024 do Telegram conta o texto VISIVEL; cortar o HTML cru quebrava uma tag <a> (HTTP 500).
+  // Agora o HTML vai inteiro (ate 4000) e, se o Telegram recusar, vai de novo em texto puro cortado em 1024.
+  const cru = String(b.texto || "");
+  const puro = cru.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").slice(0, 1024);
+  const corpo: any = { chat_id: chat, caption: cru.slice(0, 4000), parse_mode: "HTML",
     disable_notification: b.silencioso !== false, supports_streaming: true, video: String(b.video_url) };
   if (b.capa_url) corpo.thumbnail = String(b.capa_url);
   let r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendVideo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
   let j = await r.json().catch(() => ({}));
   if (!j.ok && corpo.thumbnail) { delete corpo.thumbnail; r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendVideo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }); j = await r.json().catch(() => ({})); }
-  if (!j.ok) throw new Error("telegram: " + String(j.description || r.status).slice(0, 200));
+  if (!j.ok) {
+    const motivo = String(j.description || r.status).slice(0, 200);
+    delete corpo.parse_mode; corpo.caption = puro;
+    r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendVideo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    j = await r.json().catch(() => ({}));
+    if (!j.ok) return { ok: false, erro: "telegram: " + String(j.description || r.status).slice(0, 200) + " (antes, com HTML: " + motivo + ")" };
+  }
   if (b.foto_url) { // arte de foto do dia (pacote do perfil do Facebook, 21/12/2026); falhar aqui nao derruba o envio
     await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendPhoto`, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chat, photo: String(b.foto_url), caption: "Foto do dia (4:5) para o seu perfil", disable_notification: true }) }).catch(() => {});
@@ -439,9 +506,10 @@ Deno.serve(async (req) => {
       case "destino_resultado": return json({ ok: true, ...(await destinoResultado(String(b.destino), !!b.ok, b.erro || "")) });
       case "segredo_get": return json({ ok: true, valor: await segredoGet(String(b.chave)) });
       case "segredo_set": return json({ ok: await segredoSet(String(b.chave), String(b.valor || "")) });
-      case "telegram": return json({ ok: true, ...(await telegram(b)) });
+      case "telegram": return json({ ok: true, ...(await telegram(b)) });  // telegram() devolve ok:false + erro legivel quando o Telegram recusa
       case "site": return json({ ok: true, ...(await site(b)) });
       case "ponte": return json(await ponte(b));
+      case "localizar": return json(await localizar(b));
       case "horas": return json({ ok: true, ...(await horas(b)) });
       case "avisar": await alertaEdson(String(b.titulo || "Aviso"), String(b.texto || ""), !!b.urgente); return json({ ok: true });
       default: return json({ ok: false, erro: "acao desconhecida" }, 400);

@@ -2,6 +2,7 @@
 # Roda no PC do Edson. Para cada canal: abre o navegador, voce escolhe o canal e clica em Permitir.
 # Guarda um token por canal em Documents\robo-youtube\tokens\ (fora de qualquer pasta do GitHub).
 # 21/12/2026 (painel de horas): os tokens ganharam a leitura do YouTube Analytics (yt-analytics.readonly).
+# 21/12/2026 (idiomas): e o youtube.force-ssl, que o YouTube exige para enviar a legenda em ingles.
 # Rodar de novo refaz so os canais cujo token ainda nao tem essa leitura.
 import json, sys, pathlib
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -14,6 +15,7 @@ ESCOPOS = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",  # 21/12/2026: legenda em ingles (captions.insert)
 ]
 CANAIS = [
     "@redeglobaldecomunicacao", "@escolaredeglobalai", "@redeglobaltrabalho",
@@ -26,7 +28,7 @@ def ja_feitos():
     for f in TOKENS.glob("*.json"):
         try:
             t = json.loads(f.read_text(encoding="utf-8"))
-            if set(ESCOPOS) <= set(t.get("escopos") or []):  # token antigo sem o Analytics conta como "falta"
+            if set(ESCOPOS) <= set(t.get("escopos") or []):  # token antigo sem os escopos novos conta como "falta"
                 feitos[t.get("handle", "").lower()] = f.name
         except Exception:
             pass
@@ -41,7 +43,7 @@ def main():
         faltam = [c for c in CANAIS if c.lower() not in feitos]
         print("\nJa autorizados:", ", ".join(sorted(feitos)) or "nenhum")
         if not faltam:
-            print("\nPRONTO: os 7 canais estao autorizados (com o Analytics).")
+            print("\nPRONTO: os 7 canais estao autorizados (Analytics + legenda).")
             return
         print("Faltam:", ", ".join(faltam))
         input(f"\nAperte Enter para autorizar o proximo (sugestao: {faltam[0]}). "
