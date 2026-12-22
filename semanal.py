@@ -293,7 +293,7 @@ def main():
     ap.add_argument("--sem-publicar", action="store_true")
     ap.add_argument("--sem-voz", action="store_true", help="teste: silencio no lugar da voz (nao chama o Supabase)")
     ap.add_argument("--local", help="teste: pasta com <tema>_<dia>.mp4 + .json no lugar dos artefatos do GitHub")
-    ap.add_argument("--so", help="so um tema (saude, economia, trabalho, geopolitica, geral)")
+    ap.add_argument("--so", help="so um tema (saude, economia, trabalho, geopolitica, ia, geral)")
     ap.add_argument("--saida", default="semanal")
     a = ap.parse_args()
     hoje = datetime.now(timezone.utc) - timedelta(hours=3)
@@ -305,7 +305,8 @@ def main():
     if a.local or a.sem_voz:
         temas = {t: {"tema": t, "nome": n, "cor": c, "voz": v, "canal_handle": h} for t, n, c, v, h in [
             ("saude", "Saúde", "#16B39A", "Kore", "@sauderedeglobal"), ("economia", "Economia", "#F2B705", "Charon", "@redeglobaleconomia"),
-            ("trabalho", "Trabalho", "#3D8BFF", "Puck", "@redeglobaltrabalho"), ("geopolitica", "Geopolítica", "#E3202B", "Fenrir", "@jornalredeglobaldecomunicacao")]}
+            ("trabalho", "Trabalho", "#3D8BFF", "Puck", "@redeglobaltrabalho"), ("geopolitica", "Geopolítica", "#E3202B", "Fenrir", "@jornalredeglobaldecomunicacao"),
+            ("ia", "IA, Tecnologia e Educação", "#8B5CF6", "Aoede", "@escolaredeglobalai")]}
     else:
         temas = {t["tema"]: t for t in edge("estado")["temas"]}
     grupos = {}

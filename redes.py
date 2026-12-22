@@ -30,6 +30,7 @@ HASHTAGS = {
     "economia": ["#economia", "#dinheiro", "#financas", "#brasil"],
     "trabalho": ["#trabalho", "#carreira", "#empreendedorismo", "#emprego"],
     "geopolitica": ["#geopolitica", "#mundo", "#noticias", "#internacional"],
+    "ia": ["#inteligenciaartificial", "#tecnologia", "#educacao", "#IA"],
 }
 PAGINAS_FB = ["Conhecimento é Poder", "Canal Metavendas Brazil"]
 

@@ -37,8 +37,9 @@ AVISOS = {
     "economia": "Conteúdo informativo. Não é recomendação de investimento.",
     "trabalho": "Conteúdo informativo. Não é recomendação de investimento.",
     "geopolitica": "",
+    "ia": "Conteúdo informativo, conferido com a matéria publicada.",
 }
-BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96}
+BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96, "ia": 98}
 # Mudanca 6 (21/12/2026): 4 moldes que se alternam, para os motions nao terem cara de fabrica.
 # 0 Painel · 1 Manchete · 2 Ficha · 3 Linha do tempo. Cada molde muda composicao, corte, ritmo (folga apos a fala
 # e andamento da trilha) e, por consequencia, a capa. Variavel MOLDES do GitHub restringe (ex.: "0,2").
@@ -61,6 +62,8 @@ CANAIS_DO_TEMA = {
     "economia": {"@redeglobaleconomia"},
     "trabalho": {"@redeglobaltrabalho"},
     "geopolitica": {"@jornalredeglobaldecomunicacao"},
+    # 22/12/2026 (Edson, "Ligar agora" + "inclua IA, tecnologia e Educação"): 1 motion/dia na Escola AI
+    "ia": {"@escolaredeglobalai"},
 }
 NUNCA_GEO = {"@escolaredeglobalai", "@sauderedeglobal"}
 
@@ -308,7 +311,8 @@ FIXO = {
            "assine": "Subscribe to Rede Global:",
            "aviso": {"saude": "For information only. Not a substitute for advice from a doctor or nutritionist.",
                      "economia": "For information only. Not investment advice.",
-                     "trabalho": "For information only. Not investment advice.", "geopolitica": ""}},
+                     "trabalho": "For information only. Not investment advice.", "geopolitica": "",
+                     "ia": "For information only. Checked against the published article."}},
     "es": {"materia": "Nota completa (en portugués) en Rede Global:",
            "audio": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
            "audio_sem_cc": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
@@ -316,7 +320,8 @@ FIXO = {
            "assine": "Suscríbete a Rede Global:",
            "aviso": {"saude": "Contenido informativo. No reemplaza la orientación de un médico o nutricionista.",
                      "economia": "Contenido informativo. No es una recomendación de inversión.",
-                     "trabalho": "Contenido informativo. No es una recomendación de inversión.", "geopolitica": ""}},
+                     "trabalho": "Contenido informativo. No es una recomendación de inversión.", "geopolitica": "",
+                     "ia": "Contenido informativo, verificado con la nota publicada."}},
 }
 
 
@@ -503,7 +508,8 @@ def _data_en(dia): a, m, d = dia.split("-"); return f"{MESES['en'][int(m) - 1]} 
 def _data_es(dia): a, m, d = dia.split("-"); return f"{int(d)} {MESES['es'][int(m) - 1]} {a}"
 VERSAO_TXT = {
     "en": {"locale": "en-US", "lingua": "en", "data": _data_en, "acervo": "Daily news from Brazil",
-           "nome": {"saude": "Health", "economia": "Economy", "trabalho": "Work & Investing", "geopolitica": "Geopolitics"},
+           "nome": {"saude": "Health", "economia": "Economy", "trabalho": "Work & Investing", "geopolitica": "Geopolitics",
+                    "ia": "AI, Tech & Education"},
            "cta_fala": "For the full story, visit the Rede Global website. The link is in the description. And subscribe for daily news from Brazil.",
            "sintetica": "Narrated with a synthetic voice. Script checked against the published article.",
            "trad": {"NOTÍCIAS": "NEWS", "EM RESUMO": "THE BOTTOM LINE", "HOJE EM": "TODAY IN", "PONTOS": "POINTS", "DE": "OF",
@@ -512,7 +518,8 @@ VERSAO_TXT = {
                     "Inscreva-se": "Subscribe", "MATÉRIA COMPLETA NO SITE": "FULL STORY ON OUR WEBSITE", "A SEGUIR": "UP NEXT",
                     "A SEMANA EM": "THE WEEK IN"}},
     "es": {"locale": "es-US", "lingua": "es-419", "data": _data_es, "acervo": "Noticias de Brasil todos los días",
-           "nome": {"saude": "Salud", "economia": "Economía", "trabalho": "Trabajo e Inversiones", "geopolitica": "Geopolítica"},
+           "nome": {"saude": "Salud", "economia": "Economía", "trabalho": "Trabajo e Inversiones", "geopolitica": "Geopolítica",
+                    "ia": "IA, Tecnología y Educación"},
            "cta_fala": "Para leer la nota completa, visita el sitio de Rede Global. El enlace está en la descripción. Y suscríbete para recibir las noticias de Brasil todos los días.",
            "sintetica": "Narrado con voz sintética. Guion verificado con la nota publicada.",
            "trad": {"NOTÍCIAS": "NOTICIAS", "EM RESUMO": "EN RESUMEN", "HOJE EM": "HOY EN", "PONTOS": "PUNTOS", "DE": "DE",
