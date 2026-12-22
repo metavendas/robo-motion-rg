@@ -26,6 +26,8 @@ RENDER = AQUI / "render"
 EDGE = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion"
 PRINCIPAL = "@redeglobaldecomunicacao"
 SITE = "redeglobaldecomunicacao.com.br"
+# 22/12/2026: ponte com o Jornal e os Videos internacionais (/en e /es). Escreve so em videos_i18n.
+EDGE_I18N = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion-i18n"
 PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao voltar (False religa)
 # Fecho de todo motion (pedido do Edson 21/12): assinatura. Moedas em ASSINATURA_MOEDAS (padrao "reais";
 # "reais ou dólar" so depois de confirmar o PayPal). A URL vai escrita por extenso para a voz ler certo.
@@ -87,7 +89,7 @@ def edge(acao, **corpo):
         try:
             with urllib.request.urlopen(req, timeout=400) as r:
                 j = json.load(r)
-            if j.get("ok") is False and acao not in ("roteiro", "localizar"):  # estes devolvem a reprovacao para o robo decidir
+            if j.get("ok") is False and acao not in ("roteiro", "localizar", "versao"):  # estes devolvem a reprovacao para o robo decidir
                 raise RuntimeError(j.get("erro"))
             return j
         except Exception as e:
@@ -309,6 +311,7 @@ FIXO = {
            "audio_sem_cc": "Narrated in Portuguese. English dub (when available) in the audio track menu.",
            "semana": "Full video of the week:", "imagem": "Image:",
            "assine": "Subscribe to Rede Global:",
+           "materia_lg": "Full story on Rede Global:", "mais": "More news from Brazil:",
            "aviso": {"saude": "For information only. Not a substitute for advice from a doctor or nutritionist.",
                      "economia": "For information only. Not investment advice.",
                      "trabalho": "For information only. Not investment advice.", "geopolitica": "",
@@ -318,6 +321,7 @@ FIXO = {
            "audio_sem_cc": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
            "semana": "Video completo de la semana:", "imagem": "Imagen:",
            "assine": "Suscríbete a Rede Global:",
+           "materia_lg": "Nota completa en Rede Global:", "mais": "Más noticias de Brasil:",
            "aviso": {"saude": "Contenido informativo. No reemplaza la orientación de un médico o nutricionista.",
                      "economia": "Contenido informativo. No es una recomendación de inversión.",
                      "trabalho": "Contenido informativo. No es una recomendación de inversión.", "geopolitica": "",
@@ -535,32 +539,93 @@ def versoes_ligadas():
     return [] if v in ("nao", "não", "0", "false", "") else [x for x in re.findall(r"[a-z]{2}", v) if x in VERSAO_TXT]
 
 
+def edge_i18n(acao, **corpo):
+    req = urllib.request.Request(EDGE_I18N, data=json.dumps({"acao": acao, **corpo}).encode(),
+                                 headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        j = json.load(r)
+    if j.get("ok") is False:
+        raise RuntimeError(j.get("erro"))
+    return j
+
+
+# 22/12/2026 (agenda internacional, passo 5): 1 versao por dia em cada idioma, no horario nobre do publico.
+# VERSOES_TEMAS = temas preferidos (o primeiro que sair no dia leva a versao); a partir de VERSOES_TARDE (hora BRT)
+# qualquer tema serve, para o idioma nao ficar sem video. VERSOES_MAX_DIA (padrao 1) por idioma.
+# Horario nobre (UTC): EN 22h = 17h Nova York; ES 00h = 18h Cidade do Mexico. Se ja passou, sai em 5 minutos.
+HORA_NOBRE_UTC = {"en": 22, "es": 24}
+
+
+def versoes_temas():
+    v = (os.environ.get("VERSOES_TEMAS") or "economia,geopolitica,trabalho,ia").strip().lower()
+    return [x for x in re.split(r"[,\s]+", v) if x]
+
+
+def hora_nobre(lg, agora):
+    """Proxima hora nobre do idioma, se cair entre 15 min e 14 h a partir de agora; senao, em 5 minutos."""
+    h = HORA_NOBRE_UTC.get(lg)
+    alvo = agora.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(hours=h or 0)
+    if h is None or not (timedelta(minutes=15) < alvo - agora <= timedelta(hours=14)):
+        return agora + timedelta(minutes=5)
+    return alvo
+
+
+def leve(orig, dest, largura=None):
+    """Copia comprimida para o bucket (o master crf19 passa de 150 MB e o bucket recusava com 400 em 21/12)."""
+    vf = ["-vf", f"scale={largura}:-2"] if largura else []
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(orig), *vf, "-c:v", "libx264", "-preset", "medium",
+         "-crf", "23" if not largura else "26", "-maxrate", "4500k" if not largura else "1800k", "-bufsize", "9000k",
+         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(dest)])
+    return dest
+
+
 def bucket_versao(dia, tema, lg, saidas, pasta):
     urls = {}
-    for nome, arq, tipo in ((f"{lg}_9x16.mp4", saidas["9x16"], "video/mp4"), (f"{lg}_16x9.mp4", saidas["16x9"], "video/mp4"),
-                            (f"{lg}_capa_16x9.jpg", pasta / "thumb_16x9.jpg", "image/jpeg")):
+    arqs = ((f"{lg}_9x16.mp4", leve(saidas["9x16"], pasta / "b_9x16.mp4"), "video/mp4"),
+            (f"{lg}_16x9.mp4", leve(saidas["16x9"], pasta / "b_16x9.mp4"), "video/mp4"),
+            (f"{lg}_16x9_leve.mp4", leve(saidas["16x9"], pasta / "b_16x9_leve.mp4", 1280), "video/mp4"),
+            (f"{lg}_capa_16x9.jpg", pasta / "thumb_16x9.jpg", "image/jpeg"))
+    for nome, arq, tipo in arqs:
         u = edge("upload_url", caminho=f"{dia}/{tema}/{nome}")
         req = urllib.request.Request(u["upload"], data=Path(arq).read_bytes(), method="PUT", headers={"Content-Type": tipo, "x-upsert": "true"})
         with urllib.request.urlopen(req, timeout=600) as r:
             r.read()
         urls[nome] = u["publico"]
-    log(tema, lg, "arquivos no bucket:", ", ".join(urls))
+    log(tema, lg, "arquivos no bucket:", ", ".join(f"{n} {Path(a).stat().st_size // 1024} KB" for n, a, _ in arqs))
     return urls
 
 
-def versoes(it, dia, pasta: Path, nw, publicar_agora):
+def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
     """Monta (e publica, se publicar_agora) as versoes EN/ES do motion que acabou de sair em portugues."""
     tema, cfg, art = it["tema"], it["config"], it["artigo"]
     out = []
-    for lg in versoes_ligadas():
+    lgs = versoes_ligadas()
+    if not lgs:
+        return out
+    ctx = {"feitos": {}, "materia": {}, "home": {}}
+    try:
+        ctx = edge_i18n("contexto", dia=dia, artigo_id=art["id"])
+    except Exception as e:  # sem contexto: segue com a trava pelo log local (nenhuma) e links em portugues
+        log(tema, "versao: contexto i18n indisponivel:", str(e)[:200])
+    hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
+    tarde = int(os.environ.get("VERSOES_TARDE") or 18)
+    maxdia = int(os.environ.get("VERSOES_MAX_DIA") or 1)
+    pt_yt = next((v.get("video_id") for v in (pt_videos or []) if v.get("formato") == "16x9" and v.get("video_id")), None)
+    for lg in lgs:
         vt = VERSAO_TXT[lg]
         handle = (os.environ.get(f"CANAL_{lg.upper()}") or "").strip().lower()
+        if publicar_agora and (ctx.get("feitos") or {}).get(lg, 0) >= maxdia:
+            log(tema, lg, f"versao do dia ja saiu ({maxdia}/dia): pulando")
+            continue
+        if publicar_agora and tema not in versoes_temas() and hora < tarde:
+            log(tema, lg, f"tema fora de VERSOES_TEMAS antes das {tarde}h: pulando (espera um tema preferido)")
+            continue
         try:
             # sem canal do idioma ainda: monta e manda para a pasta do PC (bucket), so nao vai ao YouTube
-            tem_canal = bool(handle) and handle in json.loads(os.environ.get("YT_TOKENS") or "{}")
+            tem_canal = bool(handle) and handle in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}
             r = edge("versao", lg=lg, roteiro=it["roteiro"])
             if not r.get("ok"):
-                raise RuntimeError("traducao reprovada: " + "; ".join(r.get("problemas") or [r.get("erro", "?")])[:300])
+                raise RuntimeError("traducao reprovada: " + "; ".join(str(x) for x in (r.get("problemas") or [r.get("erro", "?")]))[:300])
             rot = r["roteiro"]
             cfg2 = {**cfg, "nome": vt["nome"].get(tema, cfg["nome"]), "canal_handle": handle or cfg["canal_handle"],
                     "voz": re.sub(r"^[a-z]{2}-[A-Z]{2}", vt["locale"], cfg["voz"])}
@@ -572,8 +637,9 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora):
                 continue
             # 21/12/2026 (Edson: "suba os videos em ingles e espanhol para a pasta motion canais rg"): arquivos no bucket
             # como <dia>/<tema>/<lg>_9x16.mp4, <lg>_16x9.mp4 e <lg>_capa_16x9.jpg; o baixar_motions.ps1 do PC leva para
-            # a pasta <dia>_<hora>_<tema>_<lg>. Os mp4 saem do bucket em 3 dias (limpar), a capa fica.
-            item.update(descricao=rot["descricao"], tags=rot.get("tags", []), arquivos=bucket_versao(dia, tema, lg, saidas, pasta / lg))
+            # a pasta <dia>_<hora>_<tema>_<lg>. Os mp4 saem do bucket em 3 dias (limpar), o _leve e a capa ficam.
+            arq = bucket_versao(dia, tema, lg, saidas, pasta / lg)
+            item.update(descricao=rot["descricao"], tags=rot.get("tags", []), arquivos=arq)
             if not tem_canal:
                 log(tema, lg, "sem canal do idioma ainda: so arquivos para a pasta do PC")
                 out.append({**item, "status": "so_arquivos"})
@@ -581,19 +647,35 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora):
             f = FIXO[lg]
             ex = f"{handle.lstrip('@')}_{lg}"
             credito = f"{f['imagem']} {art.get('capa_credito')}." if art.get("capa_credito") else ""
-            desc = lambda fmt: (f"{rot['descricao']}\n\n{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}\n\n"
-                                f"{f['assine']} https://www.{SITE}\n\n{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
+            mat = (ctx.get("materia") or {}).get(lg)
+            home = (ctx.get("home") or {}).get(lg)
+            linha_mat = lambda fmt: (f"{f['materia_lg']}\n{redes.utm(mat, 'youtube', tema, dia, ex + '_' + fmt)}" if mat else
+                                     f"{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}")
+            # sem convite de assinatura paga fora do Brasil ate o teste do PayPal em US$ (agenda, passo 8)
+            linha_mais = f"{f['mais']} {home}" if home else ""
+            desc = lambda fmt: (f"{rot['descricao']}\n\n{linha_mat(fmt)}\n\n{linha_mais}\n\n{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
                                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg2['nome'])} #Brazil")
             tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg2["nome"], "Brazil" if lg == "en" else "Brasil"]
             yt = youtube(handle)
             agora = datetime.now(timezone.utc)
             iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-            t16, t9 = agora + timedelta(minutes=5), agora + timedelta(minutes=45)
-            v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], desc("video"), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
-            v2 = subir(yt, saidas["9x16"], rot["titulo_youtube"][:88] + " #shorts", desc("short") + " #shorts", tags, iso(t9), None, None, vt["lingua"])
-            log(tema, lg, handle, "enviado", v1, v2)
-            out.append({**item, "status": "publicado", "youtube": [{"formato": "16x9", "video_id": v1, "publica_em": iso(t16)},
-                                                                    {"formato": "9x16", "video_id": v2, "publica_em": iso(t9)}]})
+            t16 = hora_nobre(lg, agora)
+            t9 = t16 + timedelta(minutes=40)
+            v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], re.sub(r"\n{3,}", "\n\n", desc("video")), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
+            v2 = subir(yt, saidas["9x16"], rot["titulo_youtube"][:88] + " #shorts", re.sub(r"\n{3,}", "\n\n", desc("short")) + " #shorts", tags, iso(t9), None, None, vt["lingua"])
+            log(tema, lg, handle, "agendado", v1, iso(t16), v2, iso(t9))
+            site = {}
+            for vid, fmt, quando, mp4 in ((v1, "16x9", t16, arq.get(f"{lg}_16x9_leve.mp4")), (v2, "9x16", t9, arq.get(f"{lg}_9x16.mp4"))):
+                try:  # aba Videos internacionais (/en/videos, /es/videos); aparece so na hora em que o YouTube solta
+                    site[fmt] = edge_i18n("site", idioma=lg, artigo_id=art["id"], titulo=rot["titulo_youtube"], descricao=rot["descricao"],
+                                          youtube_id=vid, video_mp4_url=mp4, thumbnail_url=arq.get(f"{lg}_capa_16x9.jpg"),
+                                          duracao=dados["duracao"], short=(fmt == "9x16"), publicado_em=iso(quando), pt_youtube_id=pt_yt).get("id")
+                except Exception as e:  # o site e extra: nunca derruba a versao
+                    log(tema, lg, "site i18n falhou:", str(e)[:200])
+                    site[fmt] = "erro: " + str(e)[:150]
+            out.append({**item, "status": "publicado", "site": site,
+                        "youtube": [{"formato": "16x9", "video_id": v1, "publica_em": iso(t16)},
+                                    {"formato": "9x16", "video_id": v2, "publica_em": iso(t9)}]})
         except Exception as e:  # nunca derruba o motion em portugues
             log(tema, "versao", lg, "FALHOU:", str(e)[:300])
             out.append({"idioma": lg, "canal": handle, "status": "falhou", "erro": str(e)[:400]})
@@ -659,7 +741,7 @@ def main():
             videos = publicar(it, saidas, dados, saida / it["tema"])
             # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
             outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
-            vers = versoes(it, dia, saida / it["tema"], a.workers, True)  # 21/12/2026: EN e ES nos canais do idioma (VERSOES)
+            vers = versoes(it, dia, saida / it["tema"], a.workers, True, videos)  # 21/12/2026: EN e ES nos canais do idioma (VERSOES)
             edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
                  videos={"youtube": videos, "redes": outras, "cta_ini": next(c["ini"] for c in dados["cenas"] if c["tipo"] == "cta"), "duracao": dados["duracao"],
                          "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID"),
