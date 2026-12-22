@@ -619,10 +619,10 @@ def versoes_temas():
 
 
 def hora_nobre(lg, agora):
-    """Proxima hora nobre do idioma, se cair entre 15 min e 14 h a partir de agora; senao, em 5 minutos."""
+    """Proxima hora nobre do idioma, se cair entre 15 min e 20 h a partir de agora; senao, em 5 minutos."""
     h = HORA_NOBRE_UTC.get(lg)
     alvo = agora.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(hours=h or 0)
-    if h is None or not (timedelta(minutes=15) < alvo - agora <= timedelta(hours=14)):
+    if h is None or not (timedelta(minutes=15) < alvo - agora <= timedelta(hours=20)):  # 22/12: rodada das 5h BRT soltava o ES as 5h40; 20 h cobre o dia inteiro
         return agora + timedelta(minutes=5)
     return alvo
 
