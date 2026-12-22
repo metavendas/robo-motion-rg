@@ -1,0 +1,29 @@
+# Visualizacoes dos motions (21/12/2026): todo dia 22h35 de Brasilia, antes do relatorio das 23h15
+# (e-mail + bot Rede Global no Telegram, Edge robo-motion-relatorio). So le numeros; nao publica nada.
+name: metricas-diarias
+on:
+  schedule:
+    - cron: "35 1 * * *"
+  workflow_dispatch:
+concurrency:
+  group: metricas-diarias
+  cancel-in-progress: false
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth
+      - name: Medir
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python metricas.py
