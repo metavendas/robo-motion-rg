@@ -214,7 +214,8 @@ def main():
         if lg == "en":
             passo("facebook", lambda: redes.facebook({"paginas": ["Rede Global News Brazil"]}, urls, tx))
         passo("site", lambda: robo.edge_i18n("site", idioma=lg, titulo=tx["titulo"], descricao=tx["site_desc"], youtube_id=yt_principal,
-                                             video_url=urls["16x9_leve"], capa_url=urls["capa_16x9"], duracao=53, tema=TEMA))
+                                             video_mp4_url=urls["16x9_leve"], thumbnail_url=urls["capa_16x9"], duracao=53, short=False,
+                                             pt_youtube_id="LhcS0xur7yE"))
 
     Path(f"comunicado_{lg}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     linhas = []
