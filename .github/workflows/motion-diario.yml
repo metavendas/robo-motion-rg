@@ -60,6 +60,7 @@ jobs:
           MOLDES: ${{ vars.MOLDES }}
           IDIOMAS: ${{ vars.IDIOMAS }}
           VERSOES: ${{ vars.VERSOES }}
+          GANCHO_AB: ${{ vars.GANCHO_AB }}
           CANAL_EN: ${{ vars.CANAL_EN }}
           CANAL_ES: ${{ vars.CANAL_ES }}
           LEGENDA_EN: ${{ vars.LEGENDA_EN }}

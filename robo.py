@@ -147,8 +147,9 @@ def mixar(pasta: Path, cenas, duracao, bpm, semente):
          "-ar", "48000", str(pasta / "mix.wav")])
 
 
-def montar(item, dia, pasta: Path, nw=3, lg="pt"):
-    """lg (21/12/2026): "pt" = motion de sempre; "en"/"es" = versao narrada no idioma (canal proprio, sem estreia nem preco em reais)."""
+def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
+    """lg (21/12/2026): "pt" = motion de sempre; "en"/"es" = versao narrada no idioma (canal proprio, sem estreia nem preco em reais).
+    formatos (22/12/2026): a abertura B do teste A/B renderiza so o que vai usar (9:16, e o 16:9 nos dias B)."""
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
     vt = VERSAO_TXT.get(lg)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -199,7 +200,7 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt"):
     mixar(pasta, cenas, duracao, bpm, dados["semente"])
 
     saidas = {}
-    for fmt in ("16x9", "9x16"):
+    for fmt in formatos:
         erros = json.loads(run(["node", str(RENDER / "checar.mjs"), str(pasta), fmt]).strip().splitlines()[-1])
         if erros:
             raise RuntimeError(f"layout {fmt}: " + "; ".join(erros[:6]))
@@ -215,6 +216,9 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt"):
     # capa (quadro do gancho com titulo inteiro). 21/12/2026: o gancho comeca 0,7 s adiantado (legivel no 1o quadro) e some
     # nos ultimos 0,3 s da cena; o quadro antigo (fim - 0,4 s) caia no apagado e a capa saia vazia. Agora: fim - 1,1 s.
     t_capa = str(round(max(0.25, cenas[0]["dur"] - 1.1), 2))
+    if "16x9" not in formatos:  # abertura B so em 9:16: sem capa nem foto (usa as da A)
+        conferir(saidas, duracao, pasta)
+        return saidas, dados
     run(["node", str(RENDER / "shot.mjs"), str(pasta), "16x9", str(pasta), "1", t_capa])
     capa = next(pasta.glob("s_16x9_*.jpg"))
     capa.rename(pasta / "thumb_16x9.jpg")
@@ -501,6 +505,59 @@ def publicar(item, saidas, dados, pasta):
     return feitos
 
 
+# ------------------------------------------------------------------ teste de abertura A/B (22/12/2026, passo 3 da agenda)
+# A = abertura do roteiro (fato direto). B = outra abertura com os MESMOS fatos, no estilo "pergunta que toca a vida de
+# quem assiste", feita pela Edge robo-motion-pacote (trava de numero e de vacina). Onde vai cada uma:
+#   A: Shorts, Reel do Instagram, Threads, canal do Telegram, app;  B: pacote TikTok/Kwai e perfil do Facebook (Telegram
+#   privado do Edson) e copia 9x16_b no bucket (pasta do PC);  Paginas do Facebook: uma recebe A e a outra B, trocando
+#   a cada dia (comparacao justa, mesma rede);  16:9 do YouTube: alterna por dia (dia impar = B), porque o "Testar e
+#   comparar" do YouTube so testa titulo/miniatura e nao tem API.
+# Variavel GANCHO_AB (padrao "nao"; "sim" liga). QUALQUER falha na B = o motion sai com a abertura A em todo lugar.
+EDGE_PACOTE = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion-pacote"
+
+
+def ab_ligado():
+    return (os.environ.get("GANCHO_AB") or "nao").strip().lower() in ("sim", "1", "true", "ligado")
+
+
+def edge_pacote(acao, timeout=100, **corpo):
+    req = urllib.request.Request(EDGE_PACOTE, data=json.dumps({"acao": acao, **corpo}).encode(),
+                                 headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def abertura_b(it, dia, pasta: Path, nw):
+    """Monta a variante B. Devolve None (e o motion segue so com a A) se estiver desligado ou se qualquer passo falhar."""
+    if not ab_ligado():
+        return None
+    try:
+        rot = it["roteiro"]
+        r = edge_pacote("gancho_b", artigo_id=it["artigo"]["id"], gancho=rot["gancho"], tema=it["tema"])
+        if not r.get("ok"):
+            log(it["tema"], "abertura B nao saiu:", r.get("motivo") or r.get("erro"))
+            return None
+        dia_b = int(dia[-2:]) % 2 == 1  # dia impar: o 16:9 do YouTube tambem leva a B
+        saidas_b, _ = montar({**it, "roteiro": {**rot, "gancho": r["gancho"]}}, dia, pasta / "b", nw,
+                             formatos=("16x9", "9x16") if dia_b else ("9x16",))
+        log(it["tema"], "abertura B pronta:", r["gancho"]["tela"])
+        return {"gancho_a": rot["gancho"], "gancho_b": r["gancho"], "modelo": r.get("modelo"),
+                "v16x9": "B" if dia_b else "A", "saidas": saidas_b, "pasta": pasta / "b", "pagina_b": 1 if dia_b else 0}
+    except Exception as e:
+        log(it["tema"], "abertura B falhou (segue com A):", str(e)[:200])
+        return None
+
+
+def ab_registro(ab, outras):
+    """O que vai para robo_motion_log.videos.ab (le-se em robo_ab_semana)."""
+    if not ab:
+        return None
+    pags = {p["pagina"]: p.get("variante", "A") for p in ((outras or {}).get("facebook") or {}).get("paginas", [])}
+    return {"gancho_a": ab["gancho_a"], "gancho_b": ab["gancho_b"], "modelo": ab.get("modelo"), "v16x9": ab["v16x9"],
+            "paginas": pags, "b_em": ["tiktok", "kwai", "facebook_perfil", "pasta"] + (["youtube_16x9", "linkedin", "site"] if ab["v16x9"] == "B" else []),
+            "b_arquivo": ((outras or {}).get("arquivos") or {}).get("9x16_b")}
+
+
 # ------------------------------------------------------------------ versoes EN e ES (21/12/2026, pedido do Edson)
 # "os proximos ter versoes em ingles e espanhol": depois do motion em portugues, o robo monta o MESMO motion narrado em
 # ingles e em espanhol (roteiro inteiro traduzido pela Edge acao `versao`, com trava de numero e de vacina) e publica no
@@ -730,22 +787,26 @@ def main():
                 raise RuntimeError("conferencia de fatos reprovou: " + "; ".join(r.get("problemas") or [r.get("erro", "?")]))
             it["roteiro"] = r["roteiro"]
             saidas, dados = montar(it, dia, saida / it["tema"], a.workers)
+            ab = abertura_b(it, dia, saida / it["tema"], a.workers)  # 22/12/2026: teste A/B (None = so A)
+            if ab and ab["v16x9"] == "B":
+                saidas = {**saidas, "16x9": ab["saidas"]["16x9"]}
+                shutil.copy(ab["pasta"] / "thumb_16x9.jpg", saida / it["tema"] / "thumb_16x9.jpg")
             # 21/12: so conta a rodada depois do video pronto. Se a conferencia ou o layout reprovarem um tema,
             # a mesma rodada tenta o proximo tema (no maximo 2 tentativas), em vez de terminar sem publicar nada.
             feitos += 1
             if a.sem_publicar:
                 relatorio["itens"].append({"tema": it["tema"], "status": "montado", "artigo": art["titulo"],
-                                           "arquivos": [str(p) for p in saidas.values()],
+                                           "arquivos": [str(p) for p in saidas.values()] + ([str(p) for p in ab["saidas"].values()] if ab else []),
                                            "versoes": versoes(it, dia, saida / it["tema"], a.workers, False)})
                 continue
             videos = publicar(it, saidas, dados, saida / it["tema"])
             # fase 2: as outras redes. Nunca derruba o YouTube; cada rede pausa sozinha se falhar 3x.
-            outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos)
+            outras = redes.distribuir(edge, it, saidas, dados, saida / it["tema"], dia, videos, ab)
             vers = versoes(it, dia, saida / it["tema"], a.workers, True, videos)  # 21/12/2026: EN e ES nos canais do idioma (VERSOES)
             edge("registrar", dia=dia, tema=it["tema"], artigo_id=art["id"], status="publicado", roteiro=r["roteiro"],
                  videos={"youtube": videos, "redes": outras, "cta_ini": next(c["ini"] for c in dados["cenas"] if c["tipo"] == "cta"), "duracao": dados["duracao"],
                          "titulo": limpa(r["roteiro"]["titulo_youtube"]), "run_id": os.environ.get("GITHUB_RUN_ID"),
-                         **({"versoes": vers} if vers else {})})
+                         **({"versoes": vers} if vers else {}), **({"ab": ab_registro(ab, outras)} if ab else {})})
             relatorio["itens"].append({"tema": it["tema"], "status": "publicado", "artigo": art["titulo"], "videos": videos, "redes": outras})
         except Exception as e:
             log(it["tema"], "FALHOU:", e)

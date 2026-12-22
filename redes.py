@@ -154,8 +154,9 @@ def _sem_token(url):
 
 
 # ------------------------------------------------------------------ arquivos
-def preparar_arquivos(edge, saidas, pasta: Path, dia, tema):
-    """Gera as versoes leves e sobe tudo ao bucket publico. Devolve {nome: url_publica}."""
+def preparar_arquivos(edge, saidas, pasta: Path, dia, tema, saidas_b=None):
+    """Gera as versoes leves e sobe tudo ao bucket publico. Devolve {nome: url_publica}.
+    saidas_b (22/12/2026, teste A/B): 9:16 com a abertura B vira 9x16_b e 9x16_b_leve. Se falhar, segue sem a B."""
     # versao "redes" do 9:16 (1080x1920, ate ~4,5 Mbps = ~35 MB por minuto): cabe no limite de upload do Supabase
     # e e o que Instagram/Threads/Facebook recomendam. Versoes leves (720p, ~5 MB): Telegram, app e site.
     perfis = {"9x16": (saidas["9x16"], None, "23", "-maxrate", "4500k", "-bufsize", "9000k", "160k"),
@@ -169,18 +170,33 @@ def preparar_arquivos(edge, saidas, pasta: Path, dia, tema):
               ["-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", str(dest)]
         subprocess.run(cmd, check=True)
         arquivos[nome] = dest
+    if saidas_b and saidas_b.get("9x16"):
+        try:
+            for nome, esc, crf, extra, ab_ in (("9x16_b", None, "23", ["-maxrate", "4500k", "-bufsize", "9000k"], "160k"),
+                                               ("9x16_b_leve", "720:1280", "27", [], "112k")):
+                dest = pasta / f"rede_{nome}.mp4"
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(saidas_b["9x16"])] + (["-vf", f"scale={esc}"] if esc else []) +
+                               ["-c:v", "libx264", "-preset", "medium", "-crf", crf] + extra + ["-c:a", "aac", "-b:a", ab_, "-movflags", "+faststart", str(dest)], check=True)
+                arquivos[nome] = dest
+        except Exception as e:
+            _log("abertura B: copia leve falhou (segue so com A):", str(e)[:150])
     arquivos["capa_16x9"] = pasta / "thumb_16x9.jpg"
     if (pasta / "foto_4x5.jpg").exists():
         arquivos["capa_foto"] = pasta / "foto_4x5.jpg"
     urls = {}
     for nome, arq in arquivos.items():
         ext = "jpg" if nome.startswith("capa") else "mp4"
-        u = edge("upload_url", caminho=f"{dia}/{tema}/{nome}.{ext}")
-        req = urllib.request.Request(u["upload"], data=Path(arq).read_bytes(), method="PUT",
-                                     headers={"Content-Type": "image/jpeg" if ext == "jpg" else "video/mp4", "x-upsert": "true"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            r.read()
-        urls[nome] = u["publico"]
+        try:
+            u = edge("upload_url", caminho=f"{dia}/{tema}/{nome}.{ext}")
+            req = urllib.request.Request(u["upload"], data=Path(arq).read_bytes(), method="PUT",
+                                         headers={"Content-Type": "image/jpeg" if ext == "jpg" else "video/mp4", "x-upsert": "true"})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                r.read()
+            urls[nome] = u["publico"]
+        except Exception as e:
+            if "_b" not in nome:  # so a abertura B pode faltar sem derrubar a rodada
+                raise
+            _log("abertura B: upload falhou (segue so com A):", str(e)[:150])
     _log("arquivos no bucket:", ", ".join(f"{k} {Path(v).stat().st_size // 1024} KB" for k, v in arquivos.items()))
     return urls
 
@@ -279,7 +295,7 @@ def instagram(cfg, urls, txt):
     return {"id": p["id"], "link": link}
 
 
-def facebook(cfg, urls, txt):
+def facebook(cfg, urls, txt, pagina_b=None):
     tok = os.environ["META_TOKEN"].strip()
     todas = _http(f"{GRAPH}/me/accounts?fields=id,name,access_token&limit=50&access_token={tok}")[0].get("data", [])
     # 21/12/2026 (Edson aprovou): so 2 Paginas recebem o motion. Nome EXATO (ha "Conhecimento é Poder 4" e "Canal Metavendas
@@ -296,12 +312,14 @@ def facebook(cfg, urls, txt):
             ini, _ = _http(f"{GRAPH}/{pg['id']}/video_reels", {"upload_phase": "start", "access_token": pt}, form=True)
             vid = ini["video_id"]
             up = ini.get("upload_url") or f"https://rupload.facebook.com/video-upload/{versao}/{vid}"
-            _http(up, {}, cab={"Authorization": f"OAuth {pt}", "file_url": urls["9x16"]}, metodo="POST")
+            # teste A/B (22/12/2026): a Pagina de indice pagina_b recebe a abertura B; troca a cada dia
+            var = "B" if pagina_b is not None and i % 2 == pagina_b and urls.get("9x16_b") else "A"
+            _http(up, {}, cab={"Authorization": f"OAuth {pt}", "file_url": urls["9x16_b"] if var == "B" else urls["9x16"]}, metodo="POST")
             fim, _ = _http(f"{GRAPH}/{pg['id']}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
                                                              "description": txt["facebook"](i)[:2200], "access_token": pt}, form=True)
             if not fim.get("success", True):
                 raise RuntimeError(str(fim)[:200])
-            feitos.append({"pagina": pg["name"], "video_id": vid})
+            feitos.append({"pagina": pg["name"], "video_id": vid, **({"variante": var} if pagina_b is not None else {})})
             _log("facebook ok:", pg["name"])
         except Exception as e:
             erros.append(f"{pg.get('name')}: {str(e)[:160]}")
@@ -437,7 +455,7 @@ def ligar_relacionado(yt_videos):
 
 def pacote_edson(edge, urls, txt, relacionado=""):
     extra = (relacionado + "\n\n" if relacionado else "") + txt["pacote"]
-    return edge("telegram", para="edson", video_url=urls["9x16_leve"], foto_url=urls.get("capa_foto"),
+    return edge("telegram", para="edson", video_url=urls.get("9x16_b_leve") or urls["9x16_leve"], foto_url=urls.get("capa_foto"),
                 texto="📦 Pacote do dia: seu perfil do Facebook, TikTok, Kwai e Bilibili", silencioso=False, texto_extra=extra)
 
 
@@ -462,7 +480,7 @@ def app(cfg, urls, txt, push):
 
 
 # ------------------------------------------------------------------ orquestra
-def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
+def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos, ab=None):
     """Publica nas redes ligadas. Nunca levanta excecao: devolve {rede: resultado ou erro}."""
     res = {}
     try:
@@ -473,7 +491,7 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
     antes = d["publicados_hoje"]  # motions ja publicados hoje ANTES deste
     com_som = antes < 2
     try:
-        urls = preparar_arquivos(edge, saidas, pasta, dia, item["tema"])
+        urls = preparar_arquivos(edge, saidas, pasta, dia, item["tema"], (ab or {}).get("saidas"))
     except Exception as e:
         return {"erro_geral": f"arquivos: {str(e)[:300]}"}
     res["arquivos"] = urls
@@ -488,7 +506,7 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos):
         ("instagram", lambda c: instagram(c, urls, txt), "META_TOKEN"),
         ("threads", lambda c: threads(edge, urls, txt), None),
         ("linkedin", lambda c: linkedin(edge, saidas, txt, link), "LINKEDIN_TOKEN"),
-        ("facebook", lambda c: facebook(c, urls, txt), "META_TOKEN"),
+        ("facebook", lambda c: facebook(c, urls, txt, (ab or {}).get("pagina_b")), "META_TOKEN"),
         ("tiktok", lambda c: pacote_edson(edge, urls, txt, rel), None),
     ]
     rel = ligar_relacionado(yt_videos)
