@@ -1,0 +1,57 @@
+# Publicacao UNICA do comunicado "nova Rede Global internacional" (22/12/2026). So roda quando o Edson manda.
+# Videos: release "comunicado-2212" deste repositorio. Mesmos segredos do robo de motions.
+name: comunicado
+on:
+  workflow_dispatch:
+    inputs:
+      idioma:
+        description: "pt, en ou es"
+        required: true
+        default: "pt"
+      so:
+        description: "Refazer so estes canais (ex.: instagram,threads). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: comunicado
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth
+          LG=$(echo "${{ inputs.idioma }}" | tr a-z A-Z)
+          mkdir -p entrada
+          gh release download comunicado-2212 -D entrada -p "Comunicado-RG-Internacional-$LG-*.mp4"
+          ls -la entrada
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python comunicado.py --idioma "${{ inputs.idioma }}" --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comunicado-${{ inputs.idioma }}-${{ github.run_id }}
+          path: comunicado_*.json
+          retention-days: 30
