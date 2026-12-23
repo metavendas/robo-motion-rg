@@ -1,0 +1,26 @@
+# Historico dos canais do YouTube para o Painel de Audiencia (22/12/2026). Roda SO quando voce manda (uma vez basta):
+# GitHub > Actions > historico-canais > Run workflow. Reconstroi 120 dias de fotos dos canais. Nao publica nada.
+name: historico-canais
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Quantos dias reconstruir"
+        default: "120"
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth
+      - name: Historico
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+        run: python historico.py --dias "${{ inputs.dias }}"

@@ -15,7 +15,7 @@ Precisa do escopo yt-analytics.readonly nos tokens (pc/reautorizar_analytics.ps1
 "falta reautorizar" e o resto do painel sai normalmente.
 Uso: python painel.py [--sem-enviar]
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from datetime import date, datetime, timedelta, timezone
 
 from robo import edge, log
@@ -49,7 +49,10 @@ def por_tipo(ya, ini, fim, metricas):
     r = ya.reports().query(ids="channel==MINE", startDate=str(ini), endDate=str(fim), metrics=metricas,
                            dimensions="creatorContentType").execute()
     cols = [c["name"] for c in r.get("columnHeaders", [])]
-    return {row[0]: dict(zip(cols[1:], row[1:])) for row in r.get("rows", [])}
+    # A API devolve o tipo em camelCase ("videoOnDemand", "liveStream", "shorts"); o LONGO e o SHORTS daqui sao
+    # MAIUSCULOS. Sem normalizar, h365_longo/h28_longo/shorts_views90 saiam ZERO (defeito achado 22/12/2026).
+    norm = lambda k: str(k) if str(k).isupper() else re.sub(r"(?<!^)(?=[A-Z])", "_", str(k)).upper()
+    return {norm(row[0]): dict(zip(cols[1:], row[1:])) for row in r.get("rows", [])}
 
 
 def medir(handle, fim):
