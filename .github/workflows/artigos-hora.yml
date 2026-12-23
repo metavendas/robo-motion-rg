@@ -1,0 +1,35 @@
+# Artigos resumidos nas redes (23/12/2026). Disparado de hora em hora pela Edge artigos-redes (pg_cron no Supabase),
+# nao pelo relogio do GitHub (o schedule nunca disparou neste repositorio). Desligado no banco = a rodada nao faz nada.
+name: artigos-hora
+on:
+  workflow_dispatch:
+concurrency:
+  group: artigos-hora
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar 1 materia
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+        run: python artigos.py
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artigos-${{ github.run_id }}
+          path: artigos_*.json
+          retention-days: 10
+          if-no-files-found: ignore
