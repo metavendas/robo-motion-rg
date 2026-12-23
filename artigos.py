@@ -9,6 +9,7 @@ Uma rede que falha NAO derruba as outras. Uso: python artigos.py [--checar]  (--
 """
 import json, os, sys, time, urllib.parse, urllib.request
 
+import gastro
 import redes
 from redes import _http, _norm, GRAPH, THREADS
 
@@ -135,6 +136,11 @@ def main():
     if "--checar" in sys.argv:
         log("modo checar: nao publica (a materia volta para a fila na proxima rodada so se alguem reabrir)")
         return
+    # 23/12/2026: receita-destaque da Gastronomia = motion + artigo no MESMO post (Reel no Facebook, video no Threads
+    # e no app, com o texto e o link do artigo). Se o motion falhar, cada rede cai no post de sempre.
+    g = gastro.preparar(it, edge_motion)
+    com_video = {"facebook": lambda x: gastro.facebook_video(x, g), "threads": lambda x: gastro.threads_video(x, g, edge_motion),
+                 "app": lambda x: gastro.app_video(x, g)} if g else {}
     res = {}
     for nome, (fn, segredo) in CANAIS.items():
         if nome not in it["canais"]:
@@ -144,7 +150,14 @@ def main():
             res[nome] = {"pulado": True, "motivo": f"sem {segredo}"}
             continue
         try:
-            r = fn(it)
+            if nome in com_video:
+                try:
+                    r = com_video[nome](it)
+                except Exception as e:
+                    log(nome, "com motion falhou, vai o post de sempre:", str(e)[:200])
+                    r = fn(it)
+            else:
+                r = fn(it)
             res[nome] = {"ok": True, **(r if isinstance(r, dict) else {})}
             if r.get("pulado"):
                 res[nome] = {"pulado": True, "motivo": r.get("motivo")}
@@ -152,6 +165,9 @@ def main():
         except Exception as e:
             res[nome] = {"ok": False, "erro": str(e)[:300]}
             log(nome, "falhou:", str(e)[:300])
+    if g:
+        res["gastro_motion"] = {"ok": True, "urls": g["urls"], "duracao": g["duracao"], "receita": g["receita"].get("id"),
+                                **gastro.extras(it, g, edge_motion)}
     fim = _post(EDGE_ARTIGOS, {"acao": "resultado", "id": it["id"], "canais": res})
     log("registrado:", fim.get("status"))
     with open(f"artigos_{it['id']}.json", "w", encoding="utf-8") as f:

@@ -11,12 +11,24 @@ permissions:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # 23/12/2026: o motion da receita do dia (gastro.py) so roda na vaga das 11h BRT; nas outras horas nada e instalado
+      - name: Ferramentas do motion da receita (so 10h-12h BRT)
+        run: |
+          H=$(TZ=America/Sao_Paulo date +%H)
+          if [ "$H" -ge 10 ] && [ "$H" -le 12 ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+            pip install -q numpy scipy
+            npm install --no-save playwright@1
+          fi
       - name: Publicar 1 materia
         env:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
@@ -24,6 +36,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          GASTRO_MOTION: ${{ vars.GASTRO_MOTION }}
         run: python artigos.py
       - name: Guardar resultado
         if: always()
