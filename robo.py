@@ -155,6 +155,8 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
     # capa do artigo (Pixabay, credito na descricao)
+    if not str(art.get("thumbnail_url") or "").startswith("http"):  # 24/12/2026: log 17 caiu com "unknown url type: ''"
+        raise RuntimeError("materia ainda sem capa (o cron de capas grava em ate 10 min); fica para a proxima rodada")
     urllib.request.urlretrieve(art["thumbnail_url"], pasta / "capa.jpg")
 
     falas = [{"id": "gancho", "tipo": "gancho", "fala": limpa(rot["gancho"]["fala"]), "tela": limpa(rot["gancho"]["tela"])}]
@@ -475,7 +477,7 @@ def publicar(item, saidas, dados, pasta):
             tit = v["titulo"] if fmt == "video" else (v["titulo"][:88] + " #shorts")
             com_cc = bool(srt) and (fmt == "video" and leg in ("16x9", "todos", "sim") or leg == "todos")
             desc = (f"{v['descricao']}\n\n{f['audio'] if com_cc else f['audio_sem_cc']}\n\n{(f['semana'] + ' ' + ver_longo) if ver_longo else ''}{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
-                    f"{f['assine']} https://www.{SITE}\n\n{f['aviso'].get(tema, '')}\n{cred_lg(f)}\n#RedeGlobal")
+                    f"{f['assine']} {redes.utm('https://www.' + SITE + '/', 'youtube', tema, dados['dia'], ex + '_assine')}\n\n{f['aviso'].get(tema, '')}\n{cred_lg(f)}\n#RedeGlobal")
             out[IDIOMA_YT[lg]] = {"title": tit, "description": desc + (" #shorts" if fmt == "short" else "")}
         return out
     agora = datetime.now(timezone.utc)
@@ -652,6 +654,76 @@ def bucket_versao(dia, tema, lg, saidas, pasta):
     return urls
 
 
+# 24/12/2026 (Edson: "por que nao esta postando os videos em en e es nos canais do facebook"; regra 12: todo conteudo EN/ES
+# vai a todos os canais do idioma). Cada versao vai SO para a Pagina do seu idioma, no mesmo horario nobre do YouTube.
+# A Pagina e achada em me/accounts pelo nome exato ou pelo id (trocar sem mexer no codigo: FB_PAGINA_EN / FB_PAGINA_ES,
+# nome ou id, separados por virgula). O portugues continua indo so para redes.PAGINAS_FB (filtro por nome no redes.py).
+# Desligar sem mexer no codigo: FB_VERSOES=nao.
+FB_PAGINA_PADRAO = {"en": "Rede Global News Brazil", "es": "Rede Global Noticias Brasil"}  # nome exato; id so por FB_PAGINA_<LG> (24/12: id ES lido com duvida)
+
+
+def fb_paginas_lg(lg):
+    v = (os.environ.get(f"FB_PAGINA_{lg.upper()}") or FB_PAGINA_PADRAO.get(lg, "")).strip()
+    return [x.strip() for x in v.split(",") if x.strip()]
+
+
+def facebook_versao(lg, url_9x16, texto, quando):
+    """Reel da versao EN/ES so na(s) Pagina(s) do idioma. Agenda para `quando` (SCHEDULED); perto demais, publica ja."""
+    if (os.environ.get("FB_VERSOES") or "sim").strip().lower() in ("nao", "não", "0", "false"):
+        return {"status": "desligado"}
+    tok = (os.environ.get("META_TOKEN") or "").strip()
+    if not tok:
+        raise RuntimeError("META_TOKEN ausente")
+    alvo = fb_paginas_lg(lg)
+    if not alvo:
+        return {"status": "sem_pagina"}
+    pt = {redes._norm(n) for n in redes.PAGINAS_FB}
+    todas = redes._http(f"{redes.GRAPH}/me/accounts?fields=id,name,access_token&limit=50&access_token={tok}")[0].get("data", [])
+    norm = {redes._norm(a) for a in alvo}
+    # trava: nunca uma Pagina do portugues, mesmo que alguem a ponha em FB_PAGINA_<LG> por engano
+    paginas = [pg for pg in todas if (redes._norm(pg.get("name")) in norm or pg.get("id") in alvo) and redes._norm(pg.get("name")) not in pt]
+    if not paginas:
+        raise RuntimeError(f"o token ainda nao enxerga a Pagina {lg.upper()} ({', '.join(alvo)}); enxerga: "
+                           + ", ".join(pg.get("name", "?") for pg in todas)[:300])
+    agora = datetime.now(timezone.utc)
+    agendar = quando is not None and quando - agora > timedelta(minutes=20)  # a Meta pede folga minima para agendar
+    versao = redes.GRAPH.rsplit("/", 1)[1]
+    feitos, erros = [], []
+    for pg in paginas:
+        try:
+            ptk = pg["access_token"]
+            ini, _ = redes._http(f"{redes.GRAPH}/{pg['id']}/video_reels", {"upload_phase": "start", "access_token": ptk}, form=True)
+            vid = ini["video_id"]
+            up = ini.get("upload_url") or f"https://rupload.facebook.com/video-upload/{versao}/{vid}"
+            redes._http(up, {}, cab={"Authorization": f"OAuth {ptk}", "file_url": url_9x16}, metodo="POST")
+            fim_d = {"upload_phase": "finish", "video_id": vid, "description": texto[:2200], "access_token": ptk}
+            if agendar:
+                fim_d.update(video_state="SCHEDULED", scheduled_publish_time=str(int(quando.timestamp())))
+            else:
+                fim_d.update(video_state="PUBLISHED")
+            fim, _ = redes._http(f"{redes.GRAPH}/{pg['id']}/video_reels", fim_d, form=True)
+            if not fim.get("success", True):
+                raise RuntimeError(str(fim)[:200])
+            feitos.append({"pagina": pg["name"], "pagina_id": pg["id"], "video_id": vid,
+                           "publica_em": quando.strftime("%Y-%m-%dT%H:%M:%SZ") if agendar else "agora"})
+        except Exception as e:
+            erros.append(f"{pg.get('name')}: {str(e)[:200]}")
+    if not feitos:
+        raise RuntimeError("Pagina do idioma nao publicou: " + " | ".join(erros)[:400])
+    return {"status": "agendado" if agendar else "publicado", "paginas": feitos, "falhas": erros}
+
+
+def texto_fb_versao(lg, rot, tema, dia, mat, home, art, cfg2):
+    f, vt = FIXO[lg], VERSAO_TXT[lg]
+    link = redes.utm(mat, "facebook", tema, dia, f"pagina_{lg}") if mat else redes.utm(art["link"], "facebook", tema, dia, f"pagina_{lg}")
+    rot_mat = f["materia_lg"] if mat else f["materia"]
+    mais = f"\n{f['mais']} {redes.utm(home, 'facebook', tema, dia, f'pagina_{lg}_home')}" if home else ""
+    aviso = f["aviso"].get(tema, "")
+    tag = re.sub(r"[^A-Za-zÀ-ú]", "", cfg2["nome"])
+    return re.sub(r"\n{3,}", "\n\n", f"{rot['titulo_youtube'].strip()}\n\n{rot['descricao'].strip()}\n\n{rot_mat} {link}{mais}\n\n"
+                  f"{aviso}\n{vt['sintetica']}\n\n#RedeGlobal #{tag} #{'Brazil' if lg == 'en' else 'Brasil'}")
+
+
 def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
     """Monta (e publica, se publicar_agora) as versoes EN/ES do motion que acabou de sair em portugues."""
     tema, cfg, art = it["tema"], it["config"], it["artigo"]
@@ -697,6 +769,22 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             # a pasta <dia>_<hora>_<tema>_<lg>. Os mp4 saem do bucket em 3 dias (limpar), o _leve e a capa ficam.
             arq = bucket_versao(dia, tema, lg, saidas, pasta / lg)
             item.update(descricao=rot["descricao"], tags=rot.get("tags", []), arquivos=arq)
+            # Facebook do idioma: independente do YouTube (sai mesmo sem canal YT) e nunca derruba nada
+            fb = {}
+            try:
+                t_fb = hora_nobre(lg, datetime.now(timezone.utc))
+                fb = facebook_versao(lg, arq.get(f"{lg}_9x16.mp4"),
+                                     texto_fb_versao(lg, rot, tema, dia, (ctx.get("materia") or {}).get(lg), (ctx.get("home") or {}).get(lg), art, cfg2),
+                                     t_fb)
+                log(tema, lg, "facebook:", fb.get("status"), ", ".join(p["pagina"] for p in fb.get("paginas", [])))
+            except Exception as e:
+                log(tema, lg, "facebook FALHOU:", str(e)[:300])
+                fb = {"status": "falhou", "erro": str(e)[:300]}
+                try:
+                    edge("avisar", titulo=f"Facebook {lg.upper()} não publicou o motion", texto=f"{tema} {dia}: {str(e)[:300]}. YouTube e português seguem normais.")
+                except Exception:
+                    pass
+            item["facebook"] = fb
             if not tem_canal:
                 log(tema, lg, "sem canal do idioma ainda: so arquivos para a pasta do PC")
                 out.append({**item, "status": "so_arquivos"})
@@ -709,7 +797,8 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             linha_mat = lambda fmt: (f"{f['materia_lg']}\n{redes.utm(mat, 'youtube', tema, dia, ex + '_' + fmt)}" if mat else
                                      f"{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}")
             # sem convite de assinatura paga fora do Brasil ate o teste do PayPal em US$ (agenda, passo 8)
-            linha_mais = f"{f['mais']} {home}" if home else ""
+            # 24/12/2026 (plano YouTube, acao 1): o link da casa EN/ES tambem leva UTM, para contar as visitas vindas dos canais do idioma
+            linha_mais = f"{f['mais']} {redes.utm(home, 'youtube', tema, dia, ex + '_home')}" if home else ""
             desc = lambda fmt: (f"{rot['descricao']}\n\n{linha_mat(fmt)}\n\n{linha_mais}\n\n{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
                                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg2['nome'])} #Brazil")
             tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg2["nome"], "Brazil" if lg == "en" else "Brasil"]
@@ -779,6 +868,12 @@ def main():
             relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": it["pulado"]})
             continue
         art = it["artigo"]
+        if not str(art.get("thumbnail_url") or "").startswith("http"):
+            # 24/12/2026: materia recem-publicada ainda sem capa (o cron de capas grava em ate 10 min). Em 22/12 23h04 isso
+            # derrubou o tema economia com "unknown url type: ''" (log 17). Agora pula sem registrar falha; sai na proxima rodada.
+            log(it["tema"], "pulado: materia ainda sem capa:", art["titulo"])
+            relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": "materia ainda sem capa"})
+            continue
         log(it["tema"], "artigo:", art["titulo"])
         tentativas += 1
         try:
