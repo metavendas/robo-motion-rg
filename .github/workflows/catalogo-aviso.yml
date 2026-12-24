@@ -1,0 +1,35 @@
+# Aviso do Catalogo de Videos 2027 no Facebook (Paginas PT) e no Threads (24/12/2026). Edson aprovou os textos (conversa
+# "Divulgar o catalogo em todos os canais"). Publicacao avulsa, so por Run workflow. aplicar vazio = so mostra o que faria.
+# Nunca repete: antes de postar, le os ultimos posts de cada Pagina e do Threads e pula onde o link do catalogo ja esta.
+# Trava do robo (IG/FB/Threads 18h45-20h15 BRT): fora dela, ou para sem postar.
+name: catalogo-aviso
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "sim = publica; vazio = so mostra o que faria"
+        required: false
+        default: ""
+      so:
+        description: "facebook, threads ou vazio = os dois"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar aviso
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          APLICAR: ${{ inputs.aplicar }}
+          SO: ${{ inputs.so }}
+        run: python serietom/catalogo_aviso.py
