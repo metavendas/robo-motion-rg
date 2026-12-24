@@ -1,0 +1,50 @@
+# Publicacao UNICA do motion "Assine a Rede Global" v2 (24/12/2026). So roda quando o Edson manda.
+# Videos: bucket publico robo-motion/2026-12-24/assinar/ (md5 conferido). Mesmos segredos do robo de motions.
+name: assinar
+on:
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Refazer so estes canais (ex.: instagram,threads). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: assinar
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth
+          mkdir -p entrada && cd entrada
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/assinar
+          for f in master_39s_16x9.mp4 master_39s_9x16.mp4 master_21s_9x16.mp4 capa_master_16x9.jpg; do curl -sSf -o $f $B/$f; done
+          printf '%s\n' "eb6d0bb1e6db9674cf920f5831f60683  master_39s_16x9.mp4" "eee8f0e9a1669b2453b19cbfcb5e3b6a  master_39s_9x16.mp4" \
+            "a71188dfefaa82e6202996b0bc620958  master_21s_9x16.mp4" "310b7cc05d4edffaf09cf6eaef4dc74f  capa_master_16x9.jpg" | md5sum -c
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python assinar.py --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assinar-${{ github.run_id }}
+          path: assinar_*.json
+          retention-days: 30
