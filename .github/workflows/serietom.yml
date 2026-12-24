@@ -1,0 +1,67 @@
+# Publicacao dos motions da serie "O que nao te contaram" (24/12/2026).
+# Dispara sozinho quando um episodio NOVO (serietom/epNN.json) entra no main: so entra episodio aprovado pelo Edson.
+# Editar um json que ja existe NAO republica. Refazer canal que falhou: Actions > serietom > Run workflow (ep + so).
+name: serietom
+on:
+  push:
+    branches: [main]
+    paths: ["serietom/ep*.json"]
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episodio (ex.: ep03)"
+        required: true
+      so:
+        description: "Refazer so estes canais (ex.: instagram,threads). Nunca repetir o que ja saiu."
+        required: true
+concurrency:
+  group: serietom
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Episodios novos
+        id: eps
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "lista=serietom/${{ inputs.ep }}.json" >> $GITHUB_OUTPUT
+          else
+            L=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'serietom/ep*.json' | tr '\n' ' ')
+            echo "lista=$L" >> $GITHUB_OUTPUT
+          fi
+      - name: Ferramentas
+        if: steps.eps.outputs.lista != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth
+      - name: Publicar
+        if: steps.eps.outputs.lista != ''
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          ESTREIA_DESLIGADA: "sim"
+        run: |
+          for f in ${{ steps.eps.outputs.lista }}; do python serietom/publicar.py "$f" --so "${{ inputs.so }}"; done
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: serietom-${{ github.run_id }}
+          path: serietom_*.json
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,43 @@
+{
+ "ep": "ep03",
+ "dia": "2026-12-24",
+ "tema": "economia",
+ "artigo_slug": "r-255-bilhoes-de-lucro-bancario-versus-400-ao-ano-no-rotativo-do-cartao",
+ "log_id": 27,
+ "aprovado": "Edson 24/12/2026 17h37 UTC (cartao 'Sim, publicar o EP. 3'); vale so para este episodio",
+ "bucket": "2026-12-24/serietom",
+ "md5": {
+  "ep03_master_longo_16x9.mp4": "c7a424e4771c4ef2d8ce928e889defdc",
+  "ep03_master_longo_9x16.mp4": "191547e62af8cff54d47a0e3d9079400",
+  "ep03_master_corte_9x16.mp4": "c5a07646d234289a89530aa8726dc8dd",
+  "ep03_capa_16x9.jpg": "614a0932c18b8a963ff152ef70245e66"
+ },
+ "duracao_longo": 76,
+ "canal_youtube": "@redeglobaleconomia",
+ "titulo": "R$ 255 bilhões de lucro x 400% no rotativo: o que não te contaram sobre os bancos | EP. 3",
+ "titulo_curto": "Bancos lucraram R$ 255 bi. E o rotativo do seu cartão?",
+ "gancho": "R$ 255 bilhões de lucro para os bancos em 2025. No mesmo ano, o rotativo do cartão passou de 400% ao ano.",
+ "corpo": "Te contaram que a Selic em 15% era para proteger você da inflação. Não te contaram que foi o melhor retorno dos bancos desde 2021.\nA Febraban diz que a inadimplência explica 35,4% do spread. E os outros 64,6%?",
+ "fonte": "Fonte: Banco Central, via g1 (22/06/2026); Febraban, citando dado do Banco Central.",
+ "hashtags": "#OQueNaoTeContaram #RedeGlobal #Juros #CartaoDeCredito #Selic",
+ "tags_yt": [
+  "O que não te contaram",
+  "Rede Global",
+  "lucro dos bancos",
+  "rotativo do cartão",
+  "juros",
+  "Selic",
+  "spread bancário",
+  "Febraban",
+  "Banco Central",
+  "economia",
+  "cartão de crédito"
+ ],
+ "tags_site": [
+  "serie-o-que-nao-te-contaram",
+  "economia",
+  "bancos",
+  "juros"
+ ],
+ "threads_extra": "A Febraban diz que a inadimplência explica 35,4% do spread. E os outros 64,6%?"
+}
