@@ -1,0 +1,26 @@
+# Corrige a legenda dos Reels EP. 2 e EP. 9 na 2a Pagina do Facebook (24/12/2026). So edita texto, nunca republica.
+# Actions > fb-legenda > Run workflow: aplicar vazio = so mostra antes/depois; aplicar = sim grava e confere.
+name: fb-legenda
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "sim = grava a legenda nova; vazio = so mostra antes/depois"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Corrigir legenda
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          APLICAR: ${{ inputs.aplicar }}
+        run: python serietom/fb_legenda.py
