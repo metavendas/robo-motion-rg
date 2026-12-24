@@ -1,0 +1,47 @@
+{
+ "ep": "ep01",
+ "dia": "2026-12-24",
+ "tema": "geopolitica",
+ "artigo_slug": "766-bilhoes-de-dolares-quem-ganha-quando-o-mundo-entra-em-guerra",
+ "aprovado": "Edson 24/12/2026 18h34 UTC ('Publicar direto' para os 7 motions restantes); EN/ES saem com o PT (regra do Edson 24/12)",
+ "bucket": "2026-12-24/serietom",
+ "md5": {
+  "ep01_es_master_longo_16x9.mp4": "f0f37ee55fa837ec46aab5106927331a",
+  "ep01_es_master_longo_9x16.mp4": "f1a20e8d7ba986b58d44cb78eeda6971",
+  "ep01_es_master_corte_16x9.mp4": "33d908d8a9a50766b883e23852f529e1",
+  "ep01_es_master_corte_9x16.mp4": "8407d1c38210e7359e359c68443f73be",
+  "ep01_es_capa_16x9.jpg": "2612aa0b44edeced9d3b4c812506961a"
+ },
+ "duracao_longo": 83,
+ "canal_youtube": "@RedeGlobalNoticiasBrasil",
+ "titulo": "US$ 766 mil millones: ¿quién factura cuando el mundo entra en guerra? | Lo que no te contaron EP. 1",
+ "titulo_curto": "US$ 766 mil millones en armas. ¿Quién factura con la guerra?",
+ "gancho": "Mientras tú veías las bombas, alguien veía el balance: los 100 mayores fabricantes de armas del mundo facturaron un récord de US$ 766 mil millones en 2025, un alza del 7,7%.",
+ "corpo": "Te contaron ataques, muertos y mapas del frente. No te contaron el mapa del dinero: las armas, en general, las compran los Estados, con dinero público.\nEntre los que más crecieron hay empresas de inteligencia artificial: Anduril (+115%) y Palantir (+67%). Los números no dicen que estas empresas provoquen guerras. Muestran quién factura cuando los países gastan más en defensa.",
+ "fonte": "Fuente: informe SIPRI Top 100, vía Defence Industry Europe (07/12/2026).",
+ "hashtags": "#LoQueNoTeContaron #Guerra #IndustriaDeArmas #Geopolítica #IA",
+ "tags_yt": [
+  "Lo que no te contaron",
+  "Rede Global",
+  "industria de armas",
+  "SIPRI",
+  "guerra",
+  "geopolítica",
+  "Anduril",
+  "Palantir",
+  "inteligencia artificial",
+  "gasto militar",
+  "defensa"
+ ],
+ "tags_site": [
+  "serie-o-que-nao-te-contaram",
+  "geopolitica",
+  "guerra",
+  "industria-de-armas"
+ ],
+ "threads_extra": "¿Quién fiscaliza la inteligencia artificial usada en la guerra? El informe muestra cuánto facturan estas empresas, no quién las controla.",
+ "materia_url": "https://redeglobaldecomunicacao.com.br/es/noticias/766-mil-millones-de-dolares-quien-gana-cuando-el-mundo-entra-en-guerra",
+ "idioma": "es",
+ "artigo_id": "c69a6c2a-9274-4d13-9278-f50ed11b9d41",
+ "pt_youtube_id": null
+}

@@ -1,0 +1,47 @@
+{
+ "ep": "ep01",
+ "dia": "2026-12-24",
+ "tema": "geopolitica",
+ "artigo_slug": "766-bilhoes-de-dolares-quem-ganha-quando-o-mundo-entra-em-guerra",
+ "aprovado": "Edson 24/12/2026 18h34 UTC ('Publicar direto' para os 7 motions restantes); EN/ES saem com o PT (regra do Edson 24/12)",
+ "bucket": "2026-12-24/serietom",
+ "md5": {
+  "ep01_en_master_longo_16x9.mp4": "4dde462ae5d28ce8e9c4aa6e2ac49c77",
+  "ep01_en_master_longo_9x16.mp4": "44de4fd066c632d67baf77cf26b183d8",
+  "ep01_en_master_corte_16x9.mp4": "b29fb07a0164cca7b691e850e98cfa79",
+  "ep01_en_master_corte_9x16.mp4": "7542cdd9f88bcc35a00e62076cabe4a4",
+  "ep01_en_capa_16x9.jpg": "aaa3a0cae6bb40906caaad0af646b2ee"
+ },
+ "duracao_longo": 70,
+ "canal_youtube": "@RedeGlobalNewsBrazil",
+ "titulo": "$766 billion: who profits when the world goes to war? | What they didn't tell you EP. 1",
+ "titulo_curto": "$766 billion in weapons. Who profits from war?",
+ "gancho": "While you watched the bombs, someone was watching the balance sheet: the world's 100 largest arms makers took in a record $766 billion in 2025, up 7.7%.",
+ "corpo": "They told you about attacks, deaths and front-line maps. They didn't tell you about the money map: weapons are mostly bought by governments, with public money.\nAmong the fastest-growing are artificial intelligence companies: Anduril (+115%) and Palantir (+67%). The numbers don't say these companies cause wars. They show who profits when countries spend more on defense.",
+ "fonte": "Source: SIPRI Top 100 report, via Defence Industry Europe (12/07/2026).",
+ "hashtags": "#WhatTheyDidntTellYou #War #ArmsIndustry #Geopolitics #AI",
+ "tags_yt": [
+  "What they didn't tell you",
+  "Rede Global",
+  "arms industry",
+  "SIPRI",
+  "war",
+  "geopolitics",
+  "Anduril",
+  "Palantir",
+  "artificial intelligence",
+  "military spending",
+  "defense"
+ ],
+ "tags_site": [
+  "serie-o-que-nao-te-contaram",
+  "geopolitics",
+  "war",
+  "arms-industry"
+ ],
+ "threads_extra": "Who oversees the artificial intelligence used in war? The report shows how much these companies make, not who controls it.",
+ "materia_url": "https://redeglobaldecomunicacao.com.br/en/news/766-billion-dollars-who-profits-when-the-world-goes-to-war",
+ "idioma": "en",
+ "artigo_id": "c69a6c2a-9274-4d13-9278-f50ed11b9d41",
+ "pt_youtube_id": null
+}
