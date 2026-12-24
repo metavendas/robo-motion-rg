@@ -133,6 +133,7 @@ def textos(ep):
         "facebook": lambda i: (f"{[g, 'O que não te contaram sobre o lucro dos bancos.'][i % 2]}\n\n"
                                f"{c if i % 2 == 0 else g + chr(10) + c}\n\n📰 Matéria completa: {u('facebook', f'pagina{i + 1}')}\n{f}\n\n{hs}"),
         "threads": f"{g}\n\n{ep.get('threads_extra', '')}\n\n📰 {u('threads')}".replace("\n\n\n\n", "\n\n")[:500],
+        "titulo": tit,  # redes.linkedin usa txt["titulo"] como titulo do video (KeyError no EP. 3, 24/12)
         "linkedin": f"{tit}\n\n{g}\n{c}\n\n📰 Matéria completa: {u('linkedin')}\n{f}\n\n{hs}",
         "telegram": (f"<b>{redes._esc(tit)}</b>\n\n{redes._esc(g)}\n{redes._esc(c)}\n\n"
                      f"📰 <a href=\"{redes._esc(u('telegram'))}\">Matéria completa, com as fontes</a>"),
