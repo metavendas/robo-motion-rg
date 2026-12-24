@@ -50,8 +50,10 @@ jobs:
       - name: Ferramentas
         if: steps.lg.outputs.pular != '1'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q numpy scipy pillow faster-whisper
+          # man-db reindexa o manual a cada apt no ubuntu 24.04 e prendeu este passo 23 min (24/12): desligado.
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -q numpy scipy pillow "faster-whisper==1.1.1"
       - uses: actions/cache@v4
         if: steps.lg.outputs.pular != '1'
         with:

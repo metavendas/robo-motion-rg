@@ -182,6 +182,15 @@ def _wer(ref, hip):
     return d[len(h)] / len(r)
 
 
+def _audio16k(arq):
+    """Decodifica com o ffmpeg (16 kHz mono float32) e entrega o array ao Whisper. Motivo (24/12): o decodificador
+    interno do faster-whisper usa PyAV, e o PyAV novo tirou o argumento metadata_errors (falha no GitHub)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
 def conferir_pronuncia(arqs, falas, lg):
     """Whisper (faster-whisper small, CPU) ouve CADA bloco e compara com o texto do roteiro. Bloco com taxa de erro
     alta = palavra pronunciada errado (ou a voz engoliu um trecho)."""
@@ -189,7 +198,7 @@ def conferir_pronuncia(arqs, falas, lg):
     modelo = WhisperModel(os.environ.get("WHISPER_MODELO", "small"), device="cpu", compute_type="int8")
     blocos, prob, erros, palavras = [], [], 0.0, 0
     for i, (a, f) in enumerate(zip(arqs, falas)):
-        segs, _ = modelo.transcribe(str(a), language=CFG[lg]["whisper"], beam_size=5, vad_filter=False)
+        segs, _ = modelo.transcribe(_audio16k(a), language=CFG[lg]["whisper"], beam_size=5, vad_filter=False)
         ouvido = " ".join(s.text for s in segs).strip()
         w = _wer(f, ouvido)
         n = len(_norm(f))
