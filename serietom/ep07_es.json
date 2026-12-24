@@ -1,0 +1,46 @@
+{
+ "ep": "ep07",
+ "dia": "2026-12-24",
+ "tema": "economia",
+ "artigo_slug": "73-4-milhoes-de-mwh-desperdicados-o-que-acontece-com-a-energia-que-o-nordeste-deixa-de-gerar",
+ "artigo_id": "cc62733e-6de3-4d7a-b544-c0592ae5ef17",
+ "aprovado": "7 motions da série com publicação direta, sem OK um a um (Edson 24/12/2026 18h34 UTC, cartão 'Publicar direto' + 'pode publicar os 9 motions em todos os canais'); conferido imagem, som e fatos",
+ "bucket": "2026-12-24/serietom",
+ "canal_youtube": "@RedeGlobalNoticiasBrasil",
+ "materia_url": "https://redeglobaldecomunicacao.com.br/es/noticias/73-4-millones-de-mwh-desperdiciados-la-energia-limpia-que-brasil-corta-en-el-nordeste",
+ "titulo": "Brasil cortó 73,4 millones de MWh de viento y sol: ¿quién paga la cuenta? | EP. 7",
+ "titulo_curto": "73,4 millones de MWh de viento y sol cortados. ¿Quién paga?",
+ "gancho": "De octubre de 2021 a agosto de 2026, Brasil cortó 73,4 millones de MWh de energía eólica y solar. Alcanzaría para abastecer São Paulo, Río y Fortaleza.",
+ "corpo": "Te contaron que Brasil es líder en energía limpia. No te contaron que más del 95% de los cortes ocurre en el Nordeste, con una pérdida estimada de R$ 8.600 millones a R$ 13.100 millones.\nLa Justicia negó R$ 6.000 millones de resarcimiento. El gobierno ofreció hasta R$ 3.300 millones, si las empresas desisten de las demandas. ¿Quién paga esta cuenta al final?",
+ "fonte": "Fuente: Volt Robotics, vía O Povo (17/09/2026); Abeeólica, vía O Povo (07/04/2026); Ordenanza MME 140/2026.",
+ "hashtags": "#LoQueNoTeContaron #EnergíaLimpia #EnergíaEólica #EnergíaSolar #Brasil",
+ "tags_yt": [
+  "Lo que no te contaron",
+  "Rede Global",
+  "energía en Brasil",
+  "energía limpia",
+  "energía eólica",
+  "energía solar",
+  "curtailment",
+  "Nordeste de Brasil",
+  "energías renovables",
+  "noticias de Brasil"
+ ],
+ "tags_site": [
+  "serie-o-que-nao-te-contaram",
+  "energia",
+  "energia-limpia",
+  "brasil"
+ ],
+ "threads_extra": "La fuente no dice quién paga esta cuenta. Los datos muestran el corte y la pérdida, no quién paga. ¿Lo sabías?",
+ "idioma": "es",
+ "pt_youtube_id": null,
+ "md5": {
+  "ep07_es_master_longo_16x9.mp4": "fd5a489c2e262824ad29c345e0ba54c2",
+  "ep07_es_master_longo_9x16.mp4": "725a3255a9b31f452ad49605d59707ae",
+  "ep07_es_master_corte_16x9.mp4": "a881ccc5fd6fff669a0e25a894fdb879",
+  "ep07_es_master_corte_9x16.mp4": "14ca2e798e1c73595f10a918f7c91387",
+  "ep07_es_capa_16x9.jpg": "9ed3df243a0d7cc9a11a8ef2b01ba187"
+ },
+ "duracao_longo": 92
+}
