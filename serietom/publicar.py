@@ -130,7 +130,7 @@ def textos(ep):
         "yt_desc": f"📰 Matéria completa, com as fontes: {u('youtube', 'video')}\n\n{g}\n{c}\n\n{f}\n\n{hs}",
         "yt_short": f"📰 Matéria completa: {u('youtube', 'short')}\n\n{g}\n{c}\n\n{f}\n\n{hs} #shorts",
         "reel": f"{g}\n{c}\n\nMatéria completa, com as fontes, no Jornal Rede Global: link na bio.\n{f}\n\n{hs}",
-        "facebook": lambda i: (f"{[g, 'O que não te contaram sobre o lucro dos bancos.'][i % 2]}\n\n"
+        "facebook": lambda i: (f"{[g, 'O que não te contaram: ' + tc][i % 2]}\n\n"
                                f"{c if i % 2 == 0 else g + chr(10) + c}\n\n📰 Matéria completa: {u('facebook', f'pagina{i + 1}')}\n{f}\n\n{hs}"),
         "threads": f"{g}\n\n{ep.get('threads_extra', '')}\n\n📰 {u('threads')}".replace("\n\n\n\n", "\n\n")[:500],
         "titulo": tit,  # redes.linkedin usa txt["titulo"] como titulo do video (KeyError no EP. 3, 24/12)
