@@ -12,8 +12,18 @@ o script espera a janela passar.
 
   python serietom/publicar.py serietom/ep03.json                 # tudo
   python serietom/publicar.py serietom/ep03.json --so instagram  # refaz so o que falhou (nunca repetir o que deu certo)
+
+24/12/2026 (Edson: "por que ja nao deixa pronto um roteiro onde publicar todos os dias em todos os canais... cada dia as
+coisas funcionam de uma forma"):
+  ROTEIRO   os canais saem da tabela publicacao_roteiro (Edge robo-publicacao), nao de memoria. Canal 'auto' e ativo = publica.
+  RESULTADO cada canal grava ok/falhou/pulado + link em publicacao_resultado (peca = ep03, ep03_en, ep03_es).
+  SEM DUPLICAR canal que ja esta 'ok' no banco para a peca nunca e refeito, nem num Run workflow manual.
+  CONFERENCIA no fim compara o que saiu com o roteiro, refaz UMA vez so o canal que falhou e manda ao Edson 1 mensagem curta.
+  EN/ES     epNN_en.json / epNN_es.json ("idioma": "en"|"es"): YouTube do idioma (CANAL_EN/CANAL_ES) no horario nobre,
+            Short +40 min, Reel na Pagina do idioma (robo.facebook_versao) e aba Videos /en ou /es (robo-motion-i18n).
+            Canais EN/ES que ainda nao existem ficam 'falta_criar' no roteiro e nao sao tentados.
 """
-import argparse, hashlib, json, subprocess, sys, time, urllib.request
+import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,6 +33,26 @@ import robo  # noqa: E402
 
 SITE = "https://www.redeglobaldecomunicacao.com.br"
 JANELA_BRT = ((18, 45), (20, 15))  # sem IG/FB/Threads aqui
+EDGE_PUB = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-publicacao"
+RUN = f"github {os.environ.get('GITHUB_RUN_ID', 'local')}"
+
+
+def edge_pub(acao, **corpo):
+    """Roteiro e resultado no banco. Falha aqui nunca derruba a publicacao (cai no modo antigo: todos os canais)."""
+    req = urllib.request.Request(EDGE_PUB, data=json.dumps({"acao": acao, **corpo}).encode(),
+                                 headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        j = json.load(r)
+    if j.get("ok") is False:
+        raise RuntimeError(j.get("erro"))
+    return j
+
+
+def link_de(v):
+    if not isinstance(v, dict):
+        return None
+    pg = ", ".join(f"{p.get('pagina')} {p.get('video_id')}" for p in v.get("paginas", []) or [])
+    return v.get("link") or v.get("video") or v.get("slug") or v.get("post") or v.get("id") or v.get("message_id") or pg or None
 
 
 def log(*a):
@@ -51,7 +81,7 @@ def baixar(ep, pasta):
         urllib.request.urlretrieve(f"{base}/{nome}", p)
         if hashlib.md5(p.read_bytes()).hexdigest() != md5:
             sys.exit(f"md5 nao confere: {nome}")
-        loc[nome.split("_", 1)[1].rsplit(".", 1)[0]] = p  # master_longo_16x9, capa_16x9...
+        loc[re.search(r"((?:master|capa)_.+)\.", nome).group(1)] = p  # master_longo_16x9, capa_16x9 (ep03_ ou ep03_en_)
     log("masters conferidos por md5:", ", ".join(loc))
     return loc
 
@@ -80,7 +110,7 @@ def arquivos(ep, m, pasta):
                     str(loc["capa_site"])], check=True)
     for nome, arq in loc.items():
         ext = arq.suffix[1:]
-        r = robo.edge("upload_url", caminho=f"{ep['dia']}/serietom/{ep['ep']}_{nome}.{ext}")
+        r = robo.edge("upload_url", caminho=f"{ep['dia']}/serietom/{ep['peca']}_{nome}.{ext}")
         req = urllib.request.Request(r["upload"], data=arq.read_bytes(), method="PUT",
                                      headers={"Content-Type": "image/jpeg" if ext == "jpg" else "video/mp4", "x-upsert": "true"})
         with urllib.request.urlopen(req, timeout=600) as x:
@@ -117,85 +147,201 @@ def textos(ep):
     }
 
 
+TX_LG = {
+    "en": {"materia": "Full story, with sources:", "sintetica": "Narrated with a synthetic voice. Script checked against the published article.",
+           "tag": "#Brazil #RedeGlobal"},
+    "es": {"materia": "Nota completa, con las fuentes:", "sintetica": "Narrado con voz sintética. Guion verificado con la nota publicada.",
+           "tag": "#Brasil #RedeGlobal"},
+}
+
+
+def textos_lg(ep, lg):
+    """Textos da versao EN/ES. Gancho, corpo, fonte, titulos e hashtags ja vem traduzidos no json do episodio."""
+    dia, tema, f = ep["dia"], ep["tema"], TX_LG[lg]
+    mat = ep.get("materia_url") or f"{SITE}/{lg}"
+    u = lambda rede, extra: redes.utm(mat, rede, tema, dia, f"{ep['peca']}_{extra}")
+    g, c, fo, hs = ep["gancho"], ep["corpo"], ep["fonte"], ep["hashtags"]
+    base = f"{g}\n{c}\n\n{fo}\n{f['sintetica']}\n\n{hs} {f['tag']}"
+    return {"yt_desc": f"📰 {f['materia']} {u('youtube', 'video')}\n\n{base}",
+            "yt_short": f"📰 {f['materia']} {u('youtube', 'short')}\n\n{base} #shorts",
+            "facebook": f"{ep['titulo']}\n\n{g}\n{c}\n\n📰 {f['materia']} {u('facebook', f'pagina_{lg}')}\n{fo}\n\n{hs} {f['tag']}",
+            "site_desc": f"{g}\n{c}\n\n{fo}"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episodio")
-    ap.add_argument("--so", default="", help="youtube,site,telegram,app,instagram,threads,linkedin,facebook,pacote")
+    ap.add_argument("--so", default="", help="youtube,short,site,telegram,app,instagram,threads,linkedin,facebook,pacote")
     a = ap.parse_args()
     ep = json.loads(Path(a.episodio).read_text(encoding="utf-8"))
+    lg = ep.get("idioma", "pt")
+    ep["peca"] = ep["ep"] if lg == "pt" else f"{ep['ep']}_{lg}"
     so = {x.strip() for x in a.so.split(",") if x.strip()}
-    quer = lambda n: not so or n in so
-    pasta = Path("saida_" + ep["ep"]); pasta.mkdir(exist_ok=True)
+
+    # ROTEIRO do banco: o que e automatico e ativo neste idioma. Sem banco = modo antigo (todos os canais do codigo).
+    try:
+        rot = edge_pub("roteiro", idioma=lg, tipo="serie")["roteiro"]
+        auto = {r["canal"] for r in rot if r["modo"] == "auto"}
+        feitos = {x["roteiro_id"] for x in edge_pub("feitos", peca=ep["peca"])["feitos"]}
+        log("roteiro", lg, "automaticos:", ", ".join(sorted(auto)), "| ja feitos:", ", ".join(sorted(feitos)) or "nenhum")
+    except Exception as e:
+        log("roteiro indisponivel, sigo com todos os canais do codigo:", e)
+        rot, auto, feitos = None, None, set()
+
+    def quer(n):
+        if so and n not in so:
+            return False
+        if auto is not None and n not in auto and n != "pasta":
+            return False
+        return f"{lg}_{n}" not in feitos  # SEM DUPLICAR: o que ja saiu ok nunca e refeito
+
+    pasta = Path("saida_" + ep["peca"]); pasta.mkdir(exist_ok=True)
     m = baixar(ep, pasta)
     loc, urls = arquivos(ep, m, pasta)
-    tx = textos(ep)
     res = {"arquivos": urls}
-    d = robo.edge("destinos", dia=ep["dia"])
-    dest = {x["destino"]: x for x in d["destinos"]}
-    com_som = int(d.get("publicados_hoje") or 9) < 2  # som/push so nos 2 primeiros motions do dia (regra do robo)
+    cort = {"9x16": urls["corte_9x16"], "9x16_leve": urls["corte_9x16_leve"]}
+    longo = {"9x16": urls["longo_9x16"], "9x16_leve": urls["longo_9x16_leve"]}
 
-    def passo(nome, fn):
-        if not quer(nome):
+    def gravar(nome, v):
+        if rot is None or not isinstance(v, dict):
+            return
+        st = "pulado" if "pulado" in v else ("ok" if v.get("ok") else "falhou")
+        try:
+            edge_pub("registrar", peca=ep["peca"], dia=ep["dia"], run=RUN,
+                     itens=[{"roteiro_id": f"{lg}_{nome}", "status": st, "link": link_de(v), "erro": v.get("erro") or v.get("pulado")}])
+        except Exception as e:
+            log("registro no banco falhou:", nome, e)
+
+    if lg == "pt":
+        tx = textos(ep)
+        d = robo.edge("destinos", dia=ep["dia"])
+        dest = {x["destino"]: x for x in d["destinos"]}
+        com_som = int(d.get("publicados_hoje") or 9) < 2  # som/push so nos 2 primeiros motions do dia (regra do robo)
+    else:
+        tx, dest, com_som = textos_lg(ep, lg), {}, False
+
+    def passo(nome, fn, forcar=False):
+        if not forcar and not quer(nome):
             return
         info = dest.get(nome) or {}
         if nome in dest and (not info.get("ativo") or info.get("pausado")):
             res[nome] = {"pulado": "desligado ou pausado no banco"}
-            return
-        try:
-            res[nome] = {"ok": True, **(fn((info.get("config") or {})) or {})}
-            log(nome, "ok", json.dumps(res[nome], ensure_ascii=False)[:300])
-        except Exception as e:
-            res[nome] = {"ok": False, "erro": redes._sem_token(str(e))[:400]}
-            log(nome, "FALHOU", res[nome]["erro"])
+        else:
+            try:
+                res[nome] = {"ok": True, **(fn((info.get("config") or {})) or {})}
+                log(nome, "ok", json.dumps(res[nome], ensure_ascii=False)[:300])
+            except Exception as e:
+                res[nome] = {"ok": False, "erro": redes._sem_token(str(e))[:400]}
+                log(nome, "FALHOU", res[nome]["erro"])
+        gravar(nome, res[nome])
 
-    yt_id = None
-    if quer("youtube"):
-        h = ep["canal_youtube"]
-        r = {}
-        try:
-            yt = robo.youtube(h)
-            v = robo.subir(yt, m["master_longo_16x9"], ep["titulo"], tx["yt_desc"], ep["tags_yt"], None, loc["capa_site"])
-            r["video"], yt_id = f"https://youtu.be/{v}", v
-            s = robo.subir(yt, m["master_corte_9x16"], ep["titulo_curto"] + " #shorts", tx["yt_short"], ep["tags_yt"])
-            r["short"], r["short_id"] = f"https://youtube.com/shorts/{s}", s
-            r["ok"] = True
-        except Exception as e:
-            r = {**r, "ok": bool(r), "erro": str(e)[:300]}
-        res["youtube"] = {h: r}
-        log("youtube", h, r)
-    cort = {"9x16": urls["corte_9x16"], "9x16_leve": urls["corte_9x16_leve"]}
-    longo = {"9x16": urls["longo_9x16"], "9x16_leve": urls["longo_9x16_leve"]}
-    passo("site", lambda c: robo.edge("site", tema=ep["tema"], titulo=ep["titulo"], descricao=tx["site_desc"], youtube_id=yt_id,
-                                      video_url=urls["longo_16x9_leve"], capa_url=urls["capa_site"], duracao=ep["duracao_longo"],
-                                      tags=ep["tags_site"]))
-    passo("telegram", lambda c: robo.edge("telegram", para="canal", video_url=cort["9x16_leve"], capa_url=urls["capa_site"],
-                                          texto=tx["telegram"], silencioso=not com_som))
-    passo("app", lambda c: redes.app(c, cort, tx, bool(com_som)))  # grupo Debate + diretas (motion_dm_ligado)
-    esperar_janela()
-    passo("instagram", lambda c: redes.instagram(c, cort, tx))
-    passo("threads", lambda c: redes.threads(robo.edge, cort, tx))
-    passo("linkedin", lambda c: redes.linkedin(robo.edge, {"16x9": loc["longo_16x9_redes"]}, tx, SITE))
-    esperar_janela()
-    passo("facebook", lambda c: redes.facebook(c, longo, tx))
-    dest["pacote"] = dest.get("tiktok") or {"ativo": True}
-    passo("pacote", lambda c: robo.edge("telegram", para="edson", video_url=longo["9x16_leve"], silencioso=True,
-                                        texto=f"📦 {ep['ep'].upper()} O que não te contaram: pacote TikTok, Kwai e seu perfil do Facebook",
-                                        texto_extra=tx["pacote"]))
+    estado = {"yt_id": None, "quando": None}
 
-    Path(f"serietom_{ep['ep']}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-    linhas = [f"{ep['titulo']}", f"Matéria: {SITE}/jornal/{ep['artigo_slug']}", ""]
-    for h, v in (res.get("youtube") or {}).items():
-        linhas.append(f"YouTube {h}: " + (" | ".join(x for x in (v.get("video"), v.get("short")) if x) or "FALHOU " + v.get("erro", "")[:120]))
-    for k, v in res.items():
-        if k in ("arquivos", "youtube"):
-            continue
-        det = v.get("link") or v.get("slug") or v.get("post") or v.get("id") or v.get("message_id") or \
-            ", ".join(p["pagina"] + " " + str(p.get("video_id")) for p in v.get("paginas", [])) or v.get("pulado", "")
-        linhas.append(f"{k}: " + (f"ok {det}" if v.get("ok") else ("pulado " + det if "pulado" in v else "FALHOU " + v.get("erro", "")[:150])))
+    def yt_longo(c):
+        h = ep["canal_youtube"] if lg == "pt" else (os.environ.get(f"CANAL_{lg.upper()}") or ep.get("canal_youtube") or "").strip().lower()
+        if not h:
+            raise RuntimeError(f"CANAL_{lg.upper()} vazio")
+        yt = robo.youtube(h)
+        quando = None if lg == "pt" else robo.hora_nobre(lg, datetime.now(timezone.utc))
+        iso = (lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")) if quando else (lambda t: None)
+        lingua = "pt-BR" if lg == "pt" else robo.VERSAO_TXT[lg]["lingua"]
+        v = robo.subir(yt, m["master_longo_16x9"], ep["titulo"], tx["yt_desc"], ep["tags_yt"], iso(quando) if quando else None,
+                       loc["capa_site"], None, lingua)
+        estado.update(yt_id=v, quando=quando, yt=yt, iso=iso, lingua=lingua, canal=h)
+        return {"canal": h, "video": f"https://youtu.be/{v}", "video_id": v, "publica_em": iso(quando) if quando else "agora"}
+
+    def yt_short(c):
+        if not estado.get("yt"):
+            raise RuntimeError("o longo nao subiu nesta rodada; Short espera o longo")
+        q = estado["quando"] + timedelta(minutes=40) if estado["quando"] else None
+        s = robo.subir(estado["yt"], m["master_corte_9x16"], ep["titulo_curto"][:88] + " #shorts", tx["yt_short"], ep["tags_yt"],
+                       estado["iso"](q) if q else None, None, None, estado["lingua"])
+        return {"canal": estado["canal"], "link": f"https://youtube.com/shorts/{s}", "short_id": s}
+
+    passo("youtube", yt_longo)
+    if quer("short") and not estado.get("yt") and f"{lg}_youtube" in feitos:
+        log("short: o longo saiu numa rodada anterior; Short fica para refazer manual (precisa do canal aberto)")
+    passo("short", yt_short)
+
+    if lg == "pt":
+        passo("site", lambda c: robo.edge("site", tema=ep["tema"], titulo=ep["titulo"], descricao=tx["site_desc"], youtube_id=estado["yt_id"],
+                                          video_url=urls["longo_16x9_leve"], capa_url=urls["capa_site"], duracao=ep["duracao_longo"],
+                                          tags=ep["tags_site"]))
+        passo("telegram", lambda c: robo.edge("telegram", para="canal", video_url=cort["9x16_leve"], capa_url=urls["capa_site"],
+                                              texto=tx["telegram"], silencioso=not com_som))
+        passo("app", lambda c: redes.app(c, cort, tx, bool(com_som)))  # grupo Debate + diretas (motion_dm_ligado)
+        esperar_janela()
+        passo("instagram", lambda c: redes.instagram(c, cort, tx))
+        passo("threads", lambda c: redes.threads(robo.edge, cort, tx))
+        passo("linkedin", lambda c: redes.linkedin(robo.edge, {"16x9": loc["longo_16x9_redes"]}, tx, SITE))
+        esperar_janela()
+        passo("facebook", lambda c: redes.facebook(c, longo, tx))
+        dest["pacote"] = dest.get("tiktok") or {"ativo": True}
+        if (not so or "pacote" in so) and "pt_pacote" not in feitos:
+            passo("pacote", lambda c: robo.edge("telegram", para="edson", video_url=longo["9x16_leve"], silencioso=True,
+                                                texto=f"📦 {ep['ep'].upper()} O que não te contaram: pacote TikTok, Kwai e seu perfil do Facebook",
+                                                texto_extra=tx["pacote"]), forcar=True)  # manual no roteiro: o robo entrega, o Edson posta
+    else:
+        quando = estado["quando"] or robo.hora_nobre(lg, datetime.now(timezone.utc))
+        passo("facebook", lambda c: robo.facebook_versao(lg, cort["9x16"], tx["facebook"], quando))
+        passo("site", lambda c: {"id": robo.edge_i18n(
+            "site", idioma=lg, artigo_id=ep.get("artigo_id"), titulo=ep["titulo"], descricao=tx["site_desc"], youtube_id=estado["yt_id"],
+            video_mp4_url=urls["longo_16x9_leve"], thumbnail_url=urls["capa_site"], duracao=ep["duracao_longo"], short=False,
+            publicado_em=quando.strftime("%Y-%m-%dT%H:%M:%SZ"), pt_youtube_id=ep.get("pt_youtube_id")).get("id")})
+
+    # CONFERENCIA: compara com o roteiro e refaz UMA vez so o que falhou (nunca o que ja saiu)
+    refeitos = []
+    if rot is not None:
+        try:
+            pend = edge_pub("conferir", peca=ep["peca"], idioma=lg, tipo="serie")["pendentes"]
+            alvo = [p["canal"] for p in pend if p["status"] == "falhou" and (not so or p["canal"] in so) and p["canal"] != "short"]
+            if alvo:
+                log("conferencia: refazendo uma vez", alvo, "em 90 s")
+                time.sleep(90)
+                refeitos.extend(alvo)
+                if lg == "pt":
+                    mapa = {"site": lambda: passo("site", lambda c: robo.edge("site", tema=ep["tema"], titulo=ep["titulo"], descricao=tx["site_desc"],
+                                                                              youtube_id=estado["yt_id"], video_url=urls["longo_16x9_leve"],
+                                                                              capa_url=urls["capa_site"], duracao=ep["duracao_longo"], tags=ep["tags_site"])),
+                            "telegram": lambda: passo("telegram", lambda c: robo.edge("telegram", para="canal", video_url=cort["9x16_leve"],
+                                                                                      capa_url=urls["capa_site"], texto=tx["telegram"], silencioso=True)),
+                            "app": lambda: passo("app", lambda c: redes.app(c, cort, tx, False)),
+                            "instagram": lambda: (esperar_janela(), passo("instagram", lambda c: redes.instagram(c, cort, tx))),
+                            "threads": lambda: (esperar_janela(), passo("threads", lambda c: redes.threads(robo.edge, cort, tx))),
+                            "linkedin": lambda: passo("linkedin", lambda c: redes.linkedin(robo.edge, {"16x9": loc["longo_16x9_redes"]}, tx, SITE)),
+                            "facebook": lambda: (esperar_janela(), passo("facebook", lambda c: redes.facebook(c, longo, tx))),
+                            "youtube": lambda: passo("youtube", yt_longo)}
+                else:
+                    q2 = estado["quando"] or robo.hora_nobre(lg, datetime.now(timezone.utc))
+                    mapa = {"facebook": lambda: passo("facebook", lambda c: robo.facebook_versao(lg, cort["9x16"], tx["facebook"], q2)),
+                            "youtube": lambda: passo("youtube", yt_longo)}
+                for canal in alvo:
+                    if canal in mapa:
+                        mapa[canal]()
+            pend = edge_pub("conferir", peca=ep["peca"], idioma=lg, tipo="serie")["pendentes"]
+        except Exception as e:
+            log("conferencia falhou:", e)
+            pend = None
+    else:
+        pend = None
+
+    Path(f"serietom_{ep['peca']}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    # MENSAGEM CURTA ao Edson: placar, o que foi refeito, o que ainda falta e o porque, e os links
+    ok = [k for k, v in res.items() if k != "arquivos" and isinstance(v, dict) and v.get("ok")]
+    linhas = [f"{ep['peca'].upper()} {lg.upper()}: {len(ok)} canais ok" + (f", refeito {', '.join(refeitos)}" if refeitos else "") + "."]
+    if pend:
+        linhas.append("Falta: " + "; ".join(f"{p['canal']} ({(p.get('erro') or p['status'])[:80]})" for p in pend))
+    elif pend is not None:
+        linhas.append("Conferido com o roteiro: tudo o que é automático saiu.")
+    for k in ok:
+        lk = link_de(res[k])
+        if lk:
+            linhas.append(f"{k}: {lk}")
     try:
-        robo.edge("avisar", titulo=f"Motion {ep['ep'].upper()} publicado: todos os links", texto="\n".join(linhas)[:3500])
+        robo.edge("avisar", titulo=f"Motion {ep['peca'].upper()}: conferido com o roteiro", texto="\n".join(linhas)[:3500])
     except Exception as e:
         log("aviso falhou:", e)
+    print("\n".join(linhas))
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 

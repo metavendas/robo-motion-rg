@@ -1,6 +1,7 @@
 # Publicacao dos motions da serie "O que nao te contaram" (24/12/2026).
 # Dispara sozinho quando um episodio NOVO (serietom/epNN.json) entra no main: so entra episodio aprovado pelo Edson.
-# Editar um json que ja existe NAO republica. Refazer canal que falhou: Actions > serietom > Run workflow (ep + so).
+# Editar um json que ja existe NAO republica. Os canais vem do roteiro no banco (publicacao_roteiro); o resultado de cada canal
+# fica em publicacao_resultado e o que ja saiu nunca repete. Refazer: Actions > serietom > Run workflow (ep; so e opcional).
 name: serietom
 on:
   push:
@@ -9,11 +10,12 @@ on:
   workflow_dispatch:
     inputs:
       ep:
-        description: "Episodio (ex.: ep03)"
+        description: "Episodio (ex.: ep03, ep03_en, ep03_es)"
         required: true
       so:
-        description: "Refazer so estes canais (ex.: instagram,threads). Nunca repetir o que ja saiu."
-        required: true
+        description: "Refazer so estes canais (ex.: instagram,threads). Vazio = conferir com o roteiro e fazer so o que falta (o que ja saiu ok nunca repete)."
+        required: false
+        default: ""
 concurrency:
   group: serietom
   cancel-in-progress: false
@@ -55,6 +57,11 @@ jobs:
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
           ESTREIA_DESLIGADA: "sim"
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          FB_VERSOES: ${{ vars.FB_VERSOES }}
         run: |
           for f in ${{ steps.eps.outputs.lista }}; do python serietom/publicar.py "$f" --so "${{ inputs.so }}"; done
       - name: Guardar resultado
