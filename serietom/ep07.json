@@ -1,0 +1,45 @@
+{
+ "ep": "ep07",
+ "dia": "2026-12-24",
+ "tema": "economia",
+ "artigo_slug": "73-4-milhoes-de-mwh-desperdicados-o-que-acontece-com-a-energia-que-o-nordeste-deixa-de-gerar",
+ "artigo_id": "cc62733e-6de3-4d7a-b544-c0592ae5ef17",
+ "aprovado": "7 motions da série com publicação direta, sem OK um a um (Edson 24/12/2026 18h34 UTC, cartão 'Publicar direto' + 'pode publicar os 9 motions em todos os canais'); conferido imagem, som e fatos",
+ "bucket": "2026-12-24/serietom",
+ "canal_youtube": "@redeglobaleconomia",
+ "titulo": "O Brasil cortou 73,4 milhões de MWh de vento e sol: quem paga essa conta? | O que não te contaram EP. 7",
+ "titulo_curto": "73,4 milhões de MWh de vento e sol cortados. Quem paga?",
+ "gancho": "De outubro de 2021 a agosto de 2026, o Brasil cortou 73,4 milhões de MWh de energia eólica e solar. Daria para abastecer São Paulo, Rio e Fortaleza.",
+ "corpo": "Te contaram que o Brasil é líder em energia limpa. Não te contaram que mais de 95% dos cortes ocorrem no Nordeste e que a perda estimada vai de R$ 8,6 bi a R$ 13,1 bi.\nA Justiça negou R$ 6 bi de ressarcimento. O governo ofereceu até R$ 3,3 bi, desde que as empresas desistam das ações. Quem paga essa conta no fim?",
+ "fonte": "Fonte: Volt Robotics, via O Povo (17/09/2026); Abeeólica, via O Povo (07/04/2026); Portaria MME 140/2026.",
+ "hashtags": "#OQueNaoTeContaram #RedeGlobal #Energia #EnergiaLimpa #Nordeste",
+ "tags_yt": [
+  "O que não te contaram",
+  "Rede Global",
+  "energia",
+  "energia limpa",
+  "energia eólica",
+  "energia solar",
+  "curtailment",
+  "Nordeste",
+  "cortes de energia",
+  "Portaria MME 140",
+  "Abeeólica",
+  "transição energética"
+ ],
+ "tags_site": [
+  "serie-o-que-nao-te-contaram",
+  "energia",
+  "energia-limpa",
+  "nordeste"
+ ],
+ "threads_extra": "A fonte não diz quem paga essa conta. Os dados mostram o corte e a perda, mas não mostram quem paga. Você sabia?",
+ "md5": {
+  "ep07_master_longo_16x9.mp4": "f28841df75dadd2c3958cc66f57cc581",
+  "ep07_master_longo_9x16.mp4": "48017f01ebcceef1e3b9c35823387aa3",
+  "ep07_master_corte_16x9.mp4": "3596db3a4976a9ea198c6d98b7f07743",
+  "ep07_master_corte_9x16.mp4": "9ad2d69731fce227845455c9ea968bf6",
+  "ep07_capa_16x9.jpg": "49ca97facb0982fc176d4d28d7255281"
+ },
+ "duracao_longo": 86
+}
