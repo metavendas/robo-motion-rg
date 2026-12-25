@@ -96,6 +96,44 @@ def ffmpeg(orig, dest, esc, crf, extra, ab):
 ROTULO = {"pt": "O que não te contaram", "en": "What they didn't tell you", "es": "Lo que no te contaron"}
 
 
+CRED_FOTO = {"pt": "Foto da capa: {autor} / {origem}, {licenca}.", "en": "Cover photo: {autor} / {origem}, {licenca}.",
+             "es": "Foto de portada: {autor} / {origem}, {licenca}."}
+
+
+def foto_capa(ep, pasta):
+    """25/12/2026: foto real do assunto no fundo da capa. O json do episodio traz
+    "capa_foto": {"url": <imagem 1280 px>, "autor": ..., "licenca": "CC BY 2.0", "origem": "Wikimedia Commons", "foco": [x, y]}
+    (foto livre, escolhida para o assunto, sem marca de terceiros nem pessoa reconhecivel). Regra 17: a mesma foto nao pode
+    estar em outro episodio (outro numero); a versao EN/ES do mesmo episodio repete a foto. Qualquer falha = None e a capa
+    sai sem foto, sem atrasar a publicacao. O credito vai para a linha da fonte (todas as descricoes) quando ha autor."""
+    cf = ep.get("capa_foto") or {}
+    if not cf.get("url"):
+        return None, (0.5, 0.5)
+    try:
+        for outro in Path(__file__).parent.glob("ep*.json"):
+            o = json.loads(outro.read_text(encoding="utf-8"))
+            if o.get("ep") != ep["ep"] and (o.get("capa_foto") or {}).get("url") == cf["url"]:
+                log("foto da capa REPETIDA em", outro.name, "- capa sai sem foto")
+                return None, (0.5, 0.5)
+        arq = pasta / "foto_capa.jpg"
+        req = urllib.request.Request(cf["url"], headers={"User-Agent": "RedeGlobalRoboMotion/1.0 (capa de video)"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            arq.write_bytes(r.read())
+        ok, mot = capa.foto_ok(arq)
+        if not ok:
+            log("foto da capa nao serve:", mot, "- capa sai sem foto")
+            return None, (0.5, 0.5)
+        if cf.get("autor"):
+            cred = CRED_FOTO.get(ep.get("idioma", "pt"), CRED_FOTO["pt"]).format(
+                autor=cf["autor"], origem=cf.get("origem", "Wikimedia Commons"), licenca=cf.get("licenca", ""))
+            if cred not in ep["fonte"]:
+                ep["fonte"] = f"{ep['fonte']}\n{cred}"
+        return arq, tuple(cf.get("foco") or (0.5, 0.5))
+    except Exception as e:
+        log("foto da capa falhou (segue sem foto):", str(e)[:150])
+        return None, (0.5, 0.5)
+
+
 def capas(ep, m, pasta):
     """25/12/2026 (Edson: "todo motion deve sair com capa correta e adequada e profissional"): capa PROPRIA 9:16 e 16:9.
     Texto: ep["capa"] = {antes, numero, depois, pergunta} quando o json traz; senao sai do titulo_curto.
@@ -106,14 +144,24 @@ def capas(ep, m, pasta):
     num = int(re.sub(r"\D", "", ep["ep"]) or 0)
     rot = f"{ROTULO.get(lg, ROTULO['pt'])} · EP. {num}"
     saida = {}
+    foto, foco = foto_capa(ep, pasta)
     for fmt, master in (("9x16", m["master_longo_9x16"]), ("16x9", m["master_longo_16x9"])):
         fundo = pasta / f"fundo_{fmt}.jpg"
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(master)],
                                    capture_output=True, text=True, check=True).stdout.strip() or 60)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.35:.2f}", "-i", str(master), "-frames:v", "1",
                         str(fundo)], check=True)
-        saida[fmt] = capa.gerar(pasta / f"capa_{fmt}.jpg", fmt, fundo, rot, t.get("antes", ""), t.get("numero", ""),
-                                t.get("depois", ""), t.get("pergunta", ""))
+        args = (rot, t.get("antes", ""), t.get("numero", ""), t.get("depois", ""), t.get("pergunta", ""))
+        if foto:  # com foto primeiro; se a trava reprovar (ou der erro), a capa de sempre (quadro do video)
+            try:
+                saida[fmt] = capa.gerar(pasta / f"capa_{fmt}.jpg", fmt, None, *args, foto=foto, foco=foco)
+                ok, motivos, _ = capa.conferir(saida[fmt], fmt, quadro0=master)
+            except Exception as e:
+                ok, motivos = False, [f"erro: {str(e)[:100]}"]
+            log(f"capa {fmt} com foto", "aprovada" if ok else "reprovada: " + "; ".join(motivos))
+            if ok:
+                continue
+        saida[fmt] = capa.gerar(pasta / f"capa_{fmt}.jpg", fmt, fundo, *args)
         med = capa.exigir(saida[fmt], fmt, quadro0=master)  # levanta erro = nada publica
         log(f"capa {fmt} aprovada na trava:", med)
     return saida
