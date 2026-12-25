@@ -1,0 +1,29 @@
+# Movimento dos canais quase ao vivo (25/12/2026): a cada 30 min le as views das publicacoes dos
+# ultimos 3 dias e manda o ganho por canal para o admin (voz e painel ao lado do mapa). So le numeros.
+name: pulso-canais
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: pulso-canais
+  cancel-in-progress: false
+jobs:
+  pulso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth
+      - name: Ler o movimento
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python pulso.py
