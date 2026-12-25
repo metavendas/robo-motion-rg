@@ -167,10 +167,26 @@ def capa_diaria(pasta: Path, video_9x16):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.35:.2f}", "-i", str(video_9x16), "-frames:v", "1",
                     str(fundo)], check=True)
     saida = pasta / "capa_9x16.jpg"
-    for f in (fundo, None):
-        _capa.gerar(saida, "9x16", f, rot, t["antes"], t["numero"], t["depois"], t["pergunta"])
-        ok, motivos, med = _capa.conferir(saida, "9x16", quadro0=video_9x16)
-        _log("capa 9:16", "aprovada" if ok else "reprovada", med, "; ".join(motivos))
+    # 25/12/2026 (Edson: "faca a capa bonita"): 1a opcao = foto real da propria materia (foto_capa.jpg, baixada em
+    # robo.montar, 1280 px, ja conferida contra o assunto e com credito na descricao). Sem foto boa, segue como antes.
+    tentativas = [(fundo, None), (None, None)]
+    foto = pasta / "foto_capa.jpg"
+    try:
+        okf, mot = _capa.foto_ok(foto) if foto.exists() else (False, "materia sem foto propria")
+    except Exception as e:
+        okf, mot = False, str(e)[:100]
+    _log("capa 9:16: foto da materia", "serve" if okf else "nao serve: " + mot)
+    if okf:
+        tentativas.insert(0, (None, foto))
+    for f, ft in tentativas:
+        try:
+            _capa.gerar(saida, "9x16", f, rot, t["antes"], t["numero"], t["depois"], t["pergunta"], foto=ft)
+            ok, motivos, med = _capa.conferir(saida, "9x16", quadro0=video_9x16)
+        except Exception as e:
+            if not ft:
+                raise
+            ok, motivos, med = False, [f"erro com foto: {str(e)[:100]}"], {}
+        _log("capa 9:16", "com foto" if ft else "sem foto", "aprovada" if ok else "reprovada", med, "; ".join(motivos))
         if ok:
             return saida
     raise RuntimeError("TRAVA DA CAPA reprovou a capa 9:16 do motion: " + "; ".join(motivos))

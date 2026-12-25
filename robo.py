@@ -148,6 +148,22 @@ def mixar(pasta: Path, cenas, duracao, bpm, semente):
          "-ar", "48000", str(pasta / "mix.wav")])
 
 
+def foto_da_materia(art, pasta: Path):
+    """25/12/2026: foto grande (1280 px) da propria materia para a capa do motion. Regra 17: cada materia tem a sua foto,
+    entao a capa do motion repete so a foto da mesma materia, nunca a de outra. Fica de fora a capa da SECAO e a NEUTRA
+    (iguais em varias materias) e capa sem credito. Falhou = sem foto_capa.jpg, a capa sai sem foto como antes."""
+    u = str(art.get("thumbnail_url") or "")
+    if not art.get("capa_credito") or "/secao/" in u or "/neutra/" in u:
+        return None
+    for url in dict.fromkeys([re.sub(r"_640(\.jpe?g)$", r"\1", u), u]):
+        try:
+            urllib.request.urlretrieve(url, pasta / "foto_capa.jpg")
+            return pasta / "foto_capa.jpg"
+        except Exception as e:
+            log("foto da materia indisponivel:", url[-60:], str(e)[:80])
+    return None
+
+
 def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
     """lg (21/12/2026): "pt" = motion de sempre; "en"/"es" = versao narrada no idioma (canal proprio, sem estreia nem preco em reais).
     formatos (22/12/2026): a abertura B do teste A/B renderiza so o que vai usar (9:16, e o 16:9 nos dias B)."""
@@ -159,6 +175,7 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
     if not str(art.get("thumbnail_url") or "").startswith("http"):  # 24/12/2026: log 17 caiu com "unknown url type: ''"
         raise RuntimeError("materia ainda sem capa (o cron de capas grava em ate 10 min); fica para a proxima rodada")
     urllib.request.urlretrieve(art["thumbnail_url"], pasta / "capa.jpg")
+    foto_da_materia(art, pasta)
 
     falas = [{"id": "gancho", "tipo": "gancho", "fala": limpa(rot["gancho"]["fala"]), "tela": limpa(rot["gancho"]["tela"])}]
     n = len(rot["pontos"])

@@ -44,8 +44,8 @@ def fonte(peso, px):
 
 
 # ------------------------------------------------------------------ texto da capa a partir do titulo curto
-NUM = re.compile(r"((?:US\$|R\$|\$)\s?\d[\d.,]*\s?(?:mil millones|milh(?:ões|ão)|millones|bilh(?:ões|ão)|billion|million|bi|mi|M|B)?"
-                 r"|\d[\d.,]*\s?(?:milh(?:ões|ão)|millones|bilh(?:ões|ão)|billion|million|mi|bi|M|%))", re.I)
+NUM = re.compile(r"((?:US\$|R\$|\$)\s?\d[\d.,]*\s?(?:mil millones|milh(?:ões|ão)|millones|bilh(?:ões|ão)|billion|million|mil|bi|mi|M|B)?(?![A-Za-zÀ-ÿ])"
+                 r"|\d[\d.,]*\s?(?:milh(?:ões|ão)|millones|bilh(?:ões|ão)|billion|million|mil|mi|bi|M|%)(?![A-Za-zÀ-ÿ]))", re.I)  # 25/12: "7 mil" saia "7 mi" + "l"
 
 
 def partes_do_titulo(titulo_curto):
@@ -109,9 +109,59 @@ def _fundo(fundo, w, h):
     return im
 
 
-def gerar(saida, formato="9x16", fundo=None, rotulo="", antes="", numero="", depois="", pergunta="", marca="REDE GLOBAL"):
+def _fundo_foto(foto, w, h, foco=(0.5, 0.5)):
+    """25/12/2026: foto real do assunto (uso livre, sem pessoa reconhecivel), visivel na grade e escurecida so o
+    necessario: a foto fica a ~72%, com uma faixa mais escura atras do bloco de texto e vinheta nas bordas."""
+    im = ImageOps.fit(ImageOps.exif_transpose(Image.open(foto)).convert("RGB"), (w, h), Image.LANCZOS, centering=foco)
+    im = im.filter(ImageFilter.GaussianBlur(radius=1.2))
+    im = Image.blend(Image.new("RGB", (w, h), TINTA), im, 0.72)
+    if h > w:  # 9:16: faixa escura no centro da grade, onde fica o texto
+        g = Image.linear_gradient("L").resize((1, h))
+        m = g.point(lambda v: int(130 * max(0.0, 1 - abs(v - 128) / 120)))
+    else:  # 16:9: mais escuro a esquerda, onde fica o texto
+        g = Image.linear_gradient("L").rotate(90, expand=True).resize((w, 1))
+        m = g.point(lambda v: int(60 + 130 * (1 - v / 255)))
+    im.paste(Image.new("RGB", (w, h), TINTA), (0, 0), m.resize((w, h)))
+    v = Image.new("L", (w // 4, h // 4), 0)
+    ImageDraw.Draw(v).ellipse([-w // 10, -h // 10, w // 4 + w // 10, h // 4 + h // 10], fill=255)
+    v = v.filter(ImageFilter.GaussianBlur(radius=w // 30)).resize((w, h)).point(lambda x: int((255 - x) * 0.55))
+    im.paste(Image.new("RGB", (w, h), TINTA), (0, 0), v)
+    return im
+
+
+def foto_ok(caminho, min_larg=1000, min_alt=560):
+    """25/12/2026: a foto serve de fundo de capa? Reprova arquivo ruim, pequena demais (fica borrada no 9:16), escura ou
+    lisa demais, e com rosto grande (pessoa reconhecivel). O rosto e procurado com o OpenCV quando ele esta instalado.
+    Devolve (ok, motivo). Quem chama cai na capa sem foto quando ok=False: a publicacao nunca espera por foto."""
+    try:
+        im = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
+    except Exception as e:
+        return False, f"arquivo ilegivel ({str(e)[:60]})"
+    w, h = im.size
+    if w < min_larg or h < min_alt:
+        return False, f"pequena ({w}x{h})"
+    from PIL import ImageStat
+    st = ImageStat.Stat(im.convert("L").resize((320, max(1, 320 * h // w))))
+    if not 30 <= st.mean[0] <= 235 or st.stddev[0] < 22:
+        return False, f"escura ou lisa (media {st.mean[0]:.0f}, contraste {st.stddev[0]:.0f})"
+    try:
+        import cv2
+        import numpy as np
+        g = cv2.cvtColor(np.asarray(im.resize((960, max(1, 960 * h // w)))), cv2.COLOR_RGB2GRAY)
+        for nome in ("haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml"):  # alt2: menos alarme falso
+            cc = cv2.CascadeClassifier(cv2.data.haarcascades + nome)
+            rostos = cc.detectMultiScale(g, scaleFactor=1.1, minNeighbors=6, minSize=(40, 40))
+            if len(rostos):
+                return False, f"rosto na foto ({len(rostos)}, {nome.split('_')[1]})"
+    except Exception:  # sem OpenCV 4 (o 5 tirou o Haar) ou erro dele: confia
+        pass  # na conferencia da origem (matéria sem pessoa / foto escolhida a mao)
+    return True, "ok"
+
+
+def gerar(saida, formato="9x16", fundo=None, rotulo="", antes="", numero="", depois="", pergunta="", marca="REDE GLOBAL",
+          foto=None, foco=(0.5, 0.5)):
     w, h = TAM[formato]
-    im = _fundo(fundo, w, h)
+    im = _fundo_foto(foto, w, h, foco) if foto and Path(foto).exists() else _fundo(fundo, w, h)
     camada = Image.new("RGBA", (w, h * 2), (0, 0, 0, 0))  # o bloco de texto nasce aqui e depois e centralizado
     d = ImageDraw.Draw(camada)
     vertical = formato == "9x16"
