@@ -1,0 +1,49 @@
+# Troca a capa dos motions ja publicados (YouTube de tema/EN/ES e Reels do Facebook), 25/12/2026.
+# Actions > capas-trocar > Run workflow: aplicar vazio = so guarda a capa antiga e confere a nova; aplicar = sim troca.
+# Nunca toca o canal principal do YouTube. Capas antigas e descricoes antigas ficam no artefato (e as capas no bucket).
+name: capas-trocar
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "sim = troca de verdade; vazio = so guarda a antiga e confere a nova"
+        required: false
+        default: ""
+      so:
+        description: "filtro opcional: youtube, facebook, ep09, ep01_en... (vazio = todos)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth pillow
+      - name: Trocar capas
+        env:
+          APLICAR: ${{ inputs.aplicar }}
+          SO: ${{ inputs.so }}
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+        run: python serietom/capas_trocar.py
+      - name: Guardar capas e descricoes antigas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capas-antigas-${{ github.run_id }}
+          path: |
+            capas_antigas/
+            capas_trocar_relato.json
+          if-no-files-found: ignore
+          retention-days: 90
