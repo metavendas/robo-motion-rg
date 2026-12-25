@@ -1,0 +1,40 @@
+# Publico por pais do YouTube (25/12/2026): todo dia 06h40 de Brasilia, views por pais (28 dias) de cada canal
+# para a camada "Publico por pais" do mapa da Audiencia ao Vivo. So le o YouTube Analytics; nao publica nada.
+# Roda tambem quando este arquivo ou o publico_pais.py chegam no main (primeira carga sem esperar o dia seguinte).
+name: publico-pais-youtube
+on:
+  schedule:
+    - cron: "40 9 * * *"
+  push:
+    branches: [main]
+    paths:
+      - publico_pais.py
+      - .github/workflows/publico-pais-youtube.yml
+  workflow_dispatch:
+concurrency:
+  group: publico-pais-youtube
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth
+      - name: Coletar views por pais
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+        run: python publico_pais.py
+      - name: Guardar o resultado (14 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publico-pais-${{ github.run_id }}
+          path: publico/publico_pais.json
+          retention-days: 14
