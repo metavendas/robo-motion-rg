@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import redes
+import podcast_yt  # 25/12/2026: o Short do dia aponta para o episodio do podcast do mesmo dia (link na descricao)
 
 AQUI = Path(__file__).resolve().parent
 RENDER = AQUI / "render"
@@ -495,14 +496,17 @@ def publicar(item, saidas, dados, pasta):
         ver = (f"▶ Vídeo completo da semana: {longo['titulo']}\nhttps://youtu.be/{longo['id']}\n\n") if longo else ""
         ver_lg = (f"https://youtu.be/{longo['id']}\n\n") if longo else ""
         i16, i9 = idiomas(handle, "video", ver_lg), idiomas(handle, "short", ver_lg)
-        v1 = subir(yt, saidas["16x9"], tit, abre + ver + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg", i16)
+        pod = podcast_yt.episodio_recente(yt, "pt", log)  # episodio das 7h BRT: o Short abre com o link dele
+        # 16:9: o link da descricao e clicavel (no Short o YouTube nao deixa clicar desde 08/2023; la ele e so texto)
+        v1 = subir(yt, saidas["16x9"], tit, podcast_yt.linha_short("pt", pod) + abre + ver + base(handle, "video"), tags, iso(t16), pasta / "thumb_16x9.jpg", i16)
         l1 = bool(srt) and leg in ("16x9", "todos", "sim") and legenda(yt, v1, srt)
         feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16),
                        **({"idiomas": sorted(i16), "legenda_en": l1} if i16 else {})})
-        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), abre + ver + base(handle, "short") + " #shorts", tags, iso(t9), None, i9)
+        v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), podcast_yt.linha_short("pt", pod) + abre + ver + base(handle, "short") + " #shorts", tags, iso(t9), None, i9)
         l2 = bool(srt) and leg == "todos" and legenda(yt, v2, srt)
         feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9),
-                       **({"relacionado": longo} if longo else {}), **({"idiomas": sorted(i9), "legenda_en": l2} if i9 else {})})
+                       **({"relacionado": longo} if longo else {}), **({"podcast": pod} if pod else {}),
+                       **({"idiomas": sorted(i9), "legenda_en": l2} if i9 else {})})
         log(tema, handle, "enviado", v1, v2)
     return feitos
 
@@ -807,8 +811,9 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
             t16 = hora_nobre(lg, agora)
             t9 = t16 + timedelta(minutes=40)
-            v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], re.sub(r"\n{3,}", "\n\n", desc("video")), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
-            v2 = subir(yt, saidas["9x16"], rot["titulo_youtube"][:88] + " #shorts", re.sub(r"\n{3,}", "\n\n", desc("short")) + " #shorts", tags, iso(t9), None, None, vt["lingua"])
+            pod = podcast_yt.episodio_recente(yt, lg, log)  # episodio semanal EN/ES (domingo): 16:9 com link clicavel
+            v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], podcast_yt.linha_short(lg, pod) + re.sub(r"\n{3,}", "\n\n", desc("video")), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
+            v2 = subir(yt, saidas["9x16"], rot["titulo_youtube"][:88] + " #shorts", podcast_yt.linha_short(lg, pod) + re.sub(r"\n{3,}", "\n\n", desc("short")) + " #shorts", tags, iso(t9), None, None, vt["lingua"])
             log(tema, lg, handle, "agendado", v1, iso(t16), v2, iso(t9))
             site = {}
             for vid, fmt, quando, mp4 in ((v1, "16x9", t16, arq.get(f"{lg}_16x9_leve.mp4")), (v2, "9x16", t9, arq.get(f"{lg}_9x16.mp4"))):
@@ -821,7 +826,7 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
                     site[fmt] = "erro: " + str(e)[:150]
             out.append({**item, "status": "publicado", "site": site,
                         "youtube": [{"formato": "16x9", "video_id": v1, "publica_em": iso(t16)},
-                                    {"formato": "9x16", "video_id": v2, "publica_em": iso(t9)}]})
+                                    {"formato": "9x16", "video_id": v2, "publica_em": iso(t9), **({"podcast": pod} if pod else {})}]})
         except Exception as e:  # nunca derruba o motion em portugues
             log(tema, "versao", lg, "FALHOU:", str(e)[:300])
             out.append({"idioma": lg, "canal": handle, "status": "falhou", "erro": str(e)[:400]})

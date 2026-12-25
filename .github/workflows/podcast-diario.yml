@@ -2,6 +2,8 @@
 # Estreia 29/12/2026: antes disso as rodadas agendadas nao fazem nada (variavel PODCAST_INICIO muda a data).
 # Publicacao direta (regra 4, excecao do ciclo diario). O podcast.py confere volume, silencio e pronuncia (Whisper)
 # e NAO publica se reprovar: avisa o Edson. Segredo: ROBO_MOTION_KEY (o mesmo do robo de motions).
+# YouTube (25/12/2026): episodio no canal RG do idioma + playlist "Podcast" (podcast_yt.py). Canais nas variaveis
+# PODCAST_CANAL_PT, CANAL_EN e CANAL_ES; vazia = aquele idioma nao vai ao YouTube. O principal fica travado no codigo.
 name: podcast-diario
 on:
   schedule:
@@ -17,7 +19,7 @@ on:
         description: "Dia (AAAA-MM-DD). Vazio = hoje em Brasilia"
         required: false
       publicar:
-        description: "Publicar (feed, aba e diretorios)?"
+        description: "Publicar (feed, aba, diretorios e YouTube)?"
         type: boolean
         default: true
       refazer:
@@ -53,7 +55,7 @@ jobs:
           # man-db reindexa o manual a cada apt no ubuntu 24.04 e prendeu este passo 23 min (24/12): desligado.
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          pip install -q numpy scipy pillow requests "faster-whisper==1.1.1" "huggingface_hub<1.0"
+          pip install -q numpy scipy pillow requests "faster-whisper==1.1.1" "huggingface_hub<1.0" google-api-python-client google-auth
       - uses: actions/cache@v4
         if: steps.lg.outputs.pular != '1'
         with:
@@ -63,6 +65,11 @@ jobs:
         if: steps.lg.outputs.pular != '1'
         env:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          PODCAST_CANAL_PT: ${{ vars.PODCAST_CANAL_PT }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
         run: |
           ARGS="--idioma ${{ steps.lg.outputs.lg }} --saida saida_podcast"
           [ -n "${{ inputs.dia }}" ] && ARGS="$ARGS --dia ${{ inputs.dia }}"

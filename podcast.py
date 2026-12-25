@@ -11,6 +11,10 @@ upload no bucket robo-motion (arquivos *_leve e capa_*, que a limpeza de 3 dias 
 (linha em podcasts com audio_url, video_url, capa e guid; entra na aba Podcasts e nos feeds /pt /en /es, que Spotify,
 Apple e Amazon leem sozinhos).
 
+YouTube (25/12/2026, podcast_yt.py): depois do site e dos feeds, o episodio vai ao canal RG do idioma (PODCAST_CANAL_PT,
+CANAL_EN, CANAL_ES) e entra na playlist "Podcast"; o motion do mesmo dia aponta para ele. Falha no YouTube nunca desfaz
+o episodio do site/feeds: so avisa. Segredos opcionais: YT_CLIENT_SECRET e YT_TOKENS (os mesmos do robo de motions).
+
 Uso: python podcast.py --idioma pt|en|es [--dia AAAA-MM-DD] [--sem-publicar] [--refazer] [--saida pasta]
 Segredo: ROBO_MOTION_KEY (o mesmo do robo de motions).
 """
@@ -326,6 +330,20 @@ def avisar(titulo, texto):
         log("aviso falhou:", e)
 
 
+def youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta):
+    """Episodio no canal RG do idioma + playlist Podcast (podcast_yt.py). Nunca levanta erro."""
+    try:
+        import podcast_yt
+        thumb = pasta / "thumb_16x9.jpg"  # o YouTube aceita capa de ate 2 MB: o quadro PNG passa disso
+        from PIL import Image
+        Image.open(quadro).convert("RGB").resize((1280, 720), Image.LANCZOS).save(thumb, quality=88)
+        tags = ["Rede Global", "podcast", "Brazil" if lg == "en" else "Brasil", art.get("categoria") or "notícias"]
+        return podcast_yt.publicar_episodio(lg, mp4, thumb, rot["titulo"], desc, tags, log)
+    except Exception as e:
+        log("youtube: FALHOU antes do envio:", e)
+        return {"status": "falhou", "erro": str(e)[:400]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--idioma", default="pt", choices=list(CFG))
@@ -402,6 +420,10 @@ def main():
                    episodio=numero, artigo_id=art["id"], tags=["rede global", "podcast", art.get("categoria") or "noticias"])
         rel.update(publicado=True, registro=reg, audio_url=audio_url, video_url=video_url)
         log("publicado:", reg)
+        rel["youtube"] = youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta)
+        if rel["youtube"].get("status") == "falhou":
+            avisar(f"Podcast {lg.upper()} de {dia}: YouTube nao recebeu",
+                   f"O episodio ja esta no site e nos feeds. No YouTube ({rel['youtube'].get('canal')}) falhou: {rel['youtube'].get('erro', '')[:400]}")
         return 0
     except Exception as e:
         rel["erro"] = str(e)[:1500]
