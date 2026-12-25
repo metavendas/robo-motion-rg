@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import capa  # noqa: E402
 import redes  # noqa: E402
 import robo  # noqa: E402
 
@@ -92,8 +93,40 @@ def ffmpeg(orig, dest, esc, crf, extra, ab):
                    ["-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", str(dest)], check=True)
 
 
+ROTULO = {"pt": "O que não te contaram", "en": "What they didn't tell you", "es": "Lo que no te contaron"}
+
+
+def capas(ep, m, pasta):
+    """25/12/2026 (Edson: "todo motion deve sair com capa correta e adequada e profissional"): capa PROPRIA 9:16 e 16:9.
+    Texto: ep["capa"] = {antes, numero, depois, pergunta} quando o json traz; senao sai do titulo_curto.
+    Fundo: quadro da cena principal do video (35% do longo), escurecido. A TRAVA reprova capa vazia/escura/sem texto
+    grande/igual ao 1o quadro e PARA a publicacao antes de qualquer canal."""
+    lg = ep.get("idioma", "pt")
+    t = ep.get("capa") or capa.partes_do_titulo(ep["titulo_curto"])
+    num = int(re.sub(r"\D", "", ep["ep"]) or 0)
+    rot = f"{ROTULO.get(lg, ROTULO['pt'])} · EP. {num}"
+    saida = {}
+    for fmt, master in (("9x16", m["master_longo_9x16"]), ("16x9", m["master_longo_16x9"])):
+        fundo = pasta / f"fundo_{fmt}.jpg"
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(master)],
+                                   capture_output=True, text=True, check=True).stdout.strip() or 60)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.35:.2f}", "-i", str(master), "-frames:v", "1",
+                        str(fundo)], check=True)
+        saida[fmt] = capa.gerar(pasta / f"capa_{fmt}.jpg", fmt, fundo, rot, t.get("antes", ""), t.get("numero", ""),
+                                t.get("depois", ""), t.get("pergunta", ""))
+        med = capa.exigir(saida[fmt], fmt, quadro0=master)  # levanta erro = nada publica
+        log(f"capa {fmt} aprovada na trava:", med)
+    return saida
+
+
 def arquivos(ep, m, pasta):
     """Versoes do robo (redes ~4,5 Mbps, sob o limite de 50 MB; leves 720p) no bucket, com nome do episodio."""
+    cp = capas(ep, m, pasta)
+    # 25/12/2026: os 9:16 abrem com a capa nos 2 primeiros quadros (TikTok/Buffer, Facebook e players que usam o quadro 0)
+    for k in ("master_corte_9x16", "master_longo_9x16"):
+        novo = pasta / f"{k}_com_capa.mp4"
+        capa.capa_no_inicio(m[k], cp["9x16"], novo, crf="18", maxrate=None)
+        m[k] = novo
     rede = ["-maxrate", "4500k", "-bufsize", "9000k"]
     perf = {"corte_9x16": (m["master_corte_9x16"], None, "23", rede, "160k"),
             "longo_9x16": (m["master_longo_9x16"], None, "23", rede, "160k"),
@@ -105,9 +138,8 @@ def arquivos(ep, m, pasta):
     for nome, (o, esc, crf, ex, ab) in perf.items():
         loc[nome] = pasta / f"{nome}.mp4"
         ffmpeg(o, loc[nome], esc, crf, ex, ab)
-    loc["capa_site"] = pasta / "capa_site.jpg"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(m["capa_16x9"]), "-vf", "scale=1280:720", "-q:v", "3",
-                    str(loc["capa_site"])], check=True)
+    loc["capa_site"] = cp["16x9"]  # 1280x720, a mesma capa vai ao YouTube, site e Telegram
+    loc["capa_9x16"] = cp["9x16"]  # cover_url do Reel do Instagram
     for nome, arq in loc.items():
         ext = arq.suffix[1:]
         r = robo.edge("upload_url", caminho=f"{ep['dia']}/serietom/{ep['peca']}_{nome}.{ext}")
@@ -200,8 +232,8 @@ def main():
     m = baixar(ep, pasta)
     loc, urls = arquivos(ep, m, pasta)
     res = {"arquivos": urls}
-    cort = {"9x16": urls["corte_9x16"], "9x16_leve": urls["corte_9x16_leve"]}
-    longo = {"9x16": urls["longo_9x16"], "9x16_leve": urls["longo_9x16_leve"]}
+    cort = {"9x16": urls["corte_9x16"], "9x16_leve": urls["corte_9x16_leve"], "capa_9x16": urls["capa_9x16"]}
+    longo = {"9x16": urls["longo_9x16"], "9x16_leve": urls["longo_9x16_leve"], "capa_9x16": urls["capa_9x16"]}
 
     def gravar(nome, v):
         if rot is None or not isinstance(v, dict):
