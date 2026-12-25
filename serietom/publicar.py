@@ -140,6 +140,12 @@ def capas(ep, m, pasta):
     Fundo: quadro da cena principal do video (35% do longo), escurecido. A TRAVA reprova capa vazia/escura/sem texto
     grande/igual ao 1o quadro e PARA a publicacao antes de qualquer canal."""
     lg = ep.get("idioma", "pt")
+    if ep.get("capa_pronta") and "capa_9x16" in m and "capa_16x9" in m:
+        # 25/12/2026 (motion "Rede Global no Mundo", fora da serie): capas feitas na producao, sem "EP. N", vem do bucket
+        # pelo md5. Passam pela MESMA trava; o 9:16 ja abre o video, por isso a comparacao com o quadro 0 so vale no 16:9.
+        for fmt, q0 in (("9x16", None), ("16x9", m["master_longo_16x9"])):
+            log(f"capa pronta {fmt} aprovada na trava:", capa.exigir(m[f"capa_{fmt}"], fmt, quadro0=q0))
+        return {"9x16": m["capa_9x16"], "16x9": m["capa_16x9"]}
     t = ep.get("capa") or capa.partes_do_titulo(ep["titulo_curto"])
     num = int(re.sub(r"\D", "", ep["ep"]) or 0)
     rot = f"{ROTULO.get(lg, ROTULO['pt'])} · EP. {num}"
@@ -202,7 +208,8 @@ def arquivos(ep, m, pasta):
 
 def textos(ep):
     dia, tema = ep["dia"], ep["tema"]
-    mat = f"{SITE}/jornal/{ep['artigo_slug']}"
+    mat = ep.get("materia_url") or f"{SITE}/jornal/{ep['artigo_slug']}"  # peca fora da serie aponta para a pagina dela
+    rotulo = ep.get("rotulo", "O que não te contaram")
     u = lambda rede, extra="": redes.utm(mat, rede, tema, dia, f"{ep['ep']}_{extra}" if extra else ep["ep"])
     g, c, f, hs = ep["gancho"], ep["corpo"], ep["fonte"], ep["hashtags"]
     tit, tc = ep["titulo"], ep["titulo_curto"]
@@ -210,7 +217,7 @@ def textos(ep):
         "yt_desc": f"📰 Matéria completa, com as fontes: {u('youtube', 'video')}\n\n{g}\n{c}\n\n{f}\n\n{hs}",
         "yt_short": f"📰 Matéria completa: {u('youtube', 'short')}\n\n{g}\n{c}\n\n{f}\n\n{hs} #shorts",
         "reel": f"{g}\n{c}\n\nMatéria completa, com as fontes, no Jornal Rede Global: link na bio.\n{f}\n\n{hs}",
-        "facebook": lambda i: (f"{[g, 'O que não te contaram: ' + tc][i % 2]}\n\n"
+        "facebook": lambda i: (f"{[g, rotulo + ': ' + tc][i % 2]}\n\n"
                                f"{c if i % 2 == 0 else g + chr(10) + c}\n\n📰 Matéria completa: {u('facebook', f'pagina{i + 1}')}\n{f}\n\n{hs}"),
         "threads": f"{g}\n\n{ep.get('threads_extra', '')}\n\n📰 {u('threads')}".replace("\n\n\n\n", "\n\n")[:500],
         "titulo": tit,  # redes.linkedin usa txt["titulo"] como titulo do video (KeyError no EP. 3, 24/12)
@@ -221,7 +228,7 @@ def textos(ep):
         "site_desc": f"{g}\n{c}\n\n📰 Matéria completa: {u('site')}\n{f}",
         "pacote": (f"PACOTE DO {ep['ep'].upper()} (TikTok e Kwai). Vídeo acima = versão longa 9:16 ({ep['duracao_longo']} s; "
                    f"passa de 1 min, conta para o programa de recompensas do TikTok). Qualidade máxima no seu PC: "
-                   f"Downloads\\Motion Canais RG\\O que nao te contaram\\{ep['ep'].upper()}\n\n"
+                   f"Downloads\\Motion Canais RG\\{ep.get('pasta_pc') or 'O que nao te contaram' + chr(92) + ep['ep'].upper()}\n\n"
                    f"— TIKTOK —\n{tc} {g} {hs} #fyp #noticias\nLink da bio: {u('tiktok', 'bio')}\n\n"
                    f"— KWAI —\n{tc}\n{g}\n{hs} #kwai\n\n"
                    f"— FACEBOOK, SEU PERFIL —\n{g}\n{c}\n1º comentário: {u('facebook', 'fb_perfil')}"),
@@ -360,7 +367,7 @@ def main():
         dest["pacote"] = dest.get("tiktok") or {"ativo": True}
         if (not so or "pacote" in so) and "pt_pacote" not in feitos:
             passo("pacote", lambda c: robo.edge("telegram", para="edson", video_url=longo["9x16_leve"], silencioso=True,
-                                                texto=f"📦 {ep['ep'].upper()} O que não te contaram: pacote TikTok, Kwai e seu perfil do Facebook",
+                                                texto=f"📦 {ep['ep'].upper()} {ep.get('rotulo', 'O que não te contaram')}: pacote TikTok, Kwai e seu perfil do Facebook",
                                                 texto_extra=tx["pacote"]), forcar=True)  # manual no roteiro: o robo entrega, o Edson posta
     else:
         quando = estado["quando"] or robo.hora_nobre(lg, datetime.now(timezone.utc))
