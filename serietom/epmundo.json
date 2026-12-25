@@ -1,0 +1,46 @@
+{
+ "ep": "epmundo",
+ "dia": "2026-12-25",
+ "tema": "geopolitica",
+ "artigo_slug": "mundo",
+ "aprovado": "Edson 25/12/2026 19h43 UTC: 'ok pode soltar em todos os canais este video (site, app e demais canais - todos)'; EN/ES pelo OK do PT (regra 12). YouTube principal fora (pausado ate a monetizacao).",
+ "bucket": "2026-12-25/serietom",
+ "capa_pronta": true,
+ "rotulo": "Novo no Jornal da Rede Global",
+ "pasta_pc": "POR SEGMENTO\\5-Rede Global no Mundo",
+ "canal_youtube": "@jornalredeglobaldecomunicacao",
+ "materia_url": "https://www.redeglobaldecomunicacao.com.br/mundo",
+ "titulo": "50 países, 5 continentes: quem explica o que a manchete não conta? | Rede Global no Mundo",
+ "titulo_curto": "50 países. Quem explica o seu? Rede Global no Mundo",
+ "gancho": "Cinquenta países. Cinco continentes. E você só fica sabendo o que cabe numa manchete.",
+ "corpo": "A Rede Global no Mundo cobre cada um dos 50 países no nosso tom: o que te contaram, o que não te contaram e o que ainda não se sabe. Cada matéria mostra de onde veio a informação, com o link, e quem assina é o país. Filtre por continente ou assunto e leia em português, inglês ou espanhol.\nQual país a mídia nunca te explica?",
+ "fonte": "Fonte: Rede Global no Mundo (redeglobaldecomunicacao.com.br/mundo). Texto produzido com apoio de inteligência artificial, como a página informa.",
+ "hashtags": "#RedeGlobalNoMundo #RedeGlobal #Geopolítica #Economia #Mundo",
+ "tags_yt": [
+  "Rede Global no Mundo",
+  "Rede Global",
+  "notícias do mundo",
+  "geopolítica",
+  "economia mundial",
+  "50 países",
+  "energia",
+  "tecnologia",
+  "jornalismo",
+  "fonte com link"
+ ],
+ "tags_site": [
+  "rede-global-no-mundo",
+  "mundo",
+  "geopolitica",
+  "economia"
+ ],
+ "threads_extra": "Fonte à vista, com o link. Quem assina é o país. Seu continente, seu assunto, seu idioma, e o botão de ouvir.",
+ "md5": {
+  "epmundo_capa_16x9.jpg": "342b5a7bf12909eca4625fcd58a0f69c",
+  "epmundo_capa_9x16.jpg": "b769af087df064a946667ffb561fd9bf",
+  "epmundo_master_corte_9x16.mp4": "2c0aa5be6dcb24ec6b8ff4b73ddfc6c7",
+  "epmundo_master_longo_16x9.mp4": "d73b3bf02e3ba9e268fb7f721d9169da",
+  "epmundo_master_longo_9x16.mp4": "1ff375416154f4138207b42b6df48f7d"
+ },
+ "duracao_longo": 75
+}

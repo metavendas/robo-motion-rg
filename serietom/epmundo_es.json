@@ -1,0 +1,47 @@
+{
+ "ep": "epmundo",
+ "dia": "2026-12-25",
+ "tema": "geopolitica",
+ "artigo_slug": "mundo",
+ "aprovado": "Edson 25/12/2026 19h43 UTC: 'ok pode soltar em todos os canais este video (site, app e demais canais - todos)'; EN/ES pelo OK do PT (regra 12). YouTube principal fora (pausado ate a monetizacao).",
+ "bucket": "2026-12-25/serietom",
+ "capa_pronta": true,
+ "rotulo": "Novo no Jornal da Rede Global",
+ "pasta_pc": "POR SEGMENTO\\5-Rede Global no Mundo",
+ "idioma": "es",
+ "canal_youtube": "@RedeGlobalNoticiasBrasil",
+ "materia_url": "https://www.redeglobaldecomunicacao.com.br/es/mundo",
+ "pt_youtube_id": null,
+ "titulo": "50 países, 5 continentes: ¿quién explica lo que el titular no cuenta? | Rede Global en el Mundo",
+ "titulo_curto": "50 países. ¿Quién explica el tuyo? Rede Global en el Mundo",
+ "gancho": "Cincuenta países. Cinco continentes. Y solo te enteras de lo que cabe en un titular.",
+ "corpo": "Rede Global en el Mundo cubre cada uno de los 50 países con nuestro tono: lo que te contaron, lo que no te contaron y lo que todavía no se sabe. Cada nota muestra de dónde vino la información, con el enlace, y la firma el país. Filtra por continente o tema y lee en español, inglés o portugués.\n¿Qué país nunca te explican los medios?",
+ "fonte": "Fuente: Rede Global en el Mundo (redeglobaldecomunicacao.com.br/es/mundo). Texto producido con apoyo de inteligencia artificial, como indica la página.",
+ "hashtags": "#RedeGlobal #NoticiasDelMundo #Geopolítica #Economía #Brasil",
+ "tags_yt": [
+  "Rede Global",
+  "noticias del mundo",
+  "geopolítica",
+  "economía mundial",
+  "50 países",
+  "energía",
+  "tecnología",
+  "periodismo",
+  "fuentes"
+ ],
+ "tags_site": [
+  "rede-global-mundo",
+  "mundo",
+  "geopolitica",
+  "economia"
+ ],
+ "threads_extra": "Fuentes a la vista, con el enlace. La firma el país.",
+ "md5": {
+  "epmundo_es_capa_16x9.jpg": "03261035046532d2d2a627cd6ff14f16",
+  "epmundo_es_capa_9x16.jpg": "74fcbad533e1fe569fbb5e7a04334f15",
+  "epmundo_es_master_corte_9x16.mp4": "46c130d8c52980e9f9cb12919cd63ebb",
+  "epmundo_es_master_longo_16x9.mp4": "45be375123327ff6c8796b417e667a69",
+  "epmundo_es_master_longo_9x16.mp4": "69b5b4cd0c3088e5d5e8d66e1cba4a6d"
+ },
+ "duracao_longo": 81
+}
