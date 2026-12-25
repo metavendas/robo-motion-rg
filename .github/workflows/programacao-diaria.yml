@@ -1,0 +1,25 @@
+name: programacao-diaria
+# Programação diária (25/12/2026). Disparado pelo banco (cron programacao-* via robo_wf_disparar), porque o schedule do GitHub falha.
+# Sem publicar=sim, ou com a trava do banco desligada, só manda a PRÉVIA ao Telegram do Edson.
+on:
+  workflow_dispatch:
+    inputs:
+      idiomas: { description: "pt | en,es | pt,en,es", default: "pt", required: false }
+      publicar: { description: "sim publica (se a trava do banco estiver ligada); nao = só prévia", default: "nao", required: false }
+      dia: { description: "AAAA-MM-DD (vazio = hoje)", default: "", required: false }
+jobs:
+  programacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow==11.0.0
+      - run: python programacao.py
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IDIOMAS: ${{ inputs.idiomas }}
+          PUBLICAR: ${{ inputs.publicar }}
+          DIA: ${{ inputs.dia }}
