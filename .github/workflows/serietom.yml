@@ -45,7 +45,7 @@ jobs:
         if: steps.eps.outputs.lista != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q google-api-python-client google-auth
+          pip install -q google-api-python-client google-auth "opencv-python-headless<5"
       - name: Publicar
         if: steps.eps.outputs.lista != ''
         env:
