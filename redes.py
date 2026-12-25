@@ -154,9 +154,44 @@ def _sem_token(url):
 
 
 # ------------------------------------------------------------------ arquivos
+def capa_diaria(pasta: Path, video_9x16):
+    """Capa 9:16 do motion diario (25/12/2026): titulo do dados.json em letra grande no padrao da serie, fundo = quadro
+    do proprio video. Passa pela trava; se o fundo atrapalhar a leitura, refaz em fundo liso; se ainda reprovar, PARA."""
+    import capa as _capa
+    d = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
+    t = _capa.partes_do_titulo(d.get("titulo", ""))
+    rot = f"Rede Global · {d.get('tema', {}).get('nome', '')}".strip(" ·")
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video_9x16)],
+                               capture_output=True, text=True, check=True).stdout.strip() or 30)
+    fundo = pasta / "fundo_capa_9x16.jpg"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.35:.2f}", "-i", str(video_9x16), "-frames:v", "1",
+                    str(fundo)], check=True)
+    saida = pasta / "capa_9x16.jpg"
+    for f in (fundo, None):
+        _capa.gerar(saida, "9x16", f, rot, t["antes"], t["numero"], t["depois"], t["pergunta"])
+        ok, motivos, med = _capa.conferir(saida, "9x16", quadro0=video_9x16)
+        _log("capa 9:16", "aprovada" if ok else "reprovada", med, "; ".join(motivos))
+        if ok:
+            return saida
+    raise RuntimeError("TRAVA DA CAPA reprovou a capa 9:16 do motion: " + "; ".join(motivos))
+
+
 def preparar_arquivos(edge, saidas, pasta: Path, dia, tema, saidas_b=None):
     """Gera as versoes leves e sobe tudo ao bucket publico. Devolve {nome: url_publica}.
     saidas_b (22/12/2026, teste A/B): 9:16 com a abertura B vira 9x16_b e 9x16_b_leve. Se falhar, segue sem a B."""
+    # 25/12/2026: capa propria 9:16 (cover do Reel) + capa nos 2 primeiros quadros do 9:16 (TikTok/Buffer usa o quadro 0)
+    capa9 = capa_diaria(pasta, saidas["9x16"])
+    com_capa = pasta / "9x16_com_capa.mp4"
+    import capa as _capa
+    _capa.capa_no_inicio(saidas["9x16"], capa9, com_capa, crf="18", maxrate=None)
+    saidas = {**saidas, "9x16": com_capa}
+    if saidas_b and saidas_b.get("9x16"):  # a abertura B (teste A/B, vai ao TikTok em alguns dias) tambem abre com a capa
+        try:
+            b_capa = pasta / "9x16_b_com_capa.mp4"
+            _capa.capa_no_inicio(saidas_b["9x16"], capa9, b_capa, crf="18", maxrate=None)
+            saidas_b = {**saidas_b, "9x16": b_capa}
+        except Exception as e:
+            _log("abertura B: capa no inicio falhou (segue sem):", str(e)[:150])
     # versao "redes" do 9:16 (1080x1920, ate ~4,5 Mbps = ~35 MB por minuto): cabe no limite de upload do Supabase
     # e e o que Instagram/Threads/Facebook recomendam. Versoes leves (720p, ~5 MB): Telegram, app e site.
     perfis = {"9x16": (saidas["9x16"], None, "23", "-maxrate", "4500k", "-bufsize", "9000k", "160k"),
@@ -181,6 +216,7 @@ def preparar_arquivos(edge, saidas, pasta: Path, dia, tema, saidas_b=None):
         except Exception as e:
             _log("abertura B: copia leve falhou (segue so com A):", str(e)[:150])
     arquivos["capa_16x9"] = pasta / "thumb_16x9.jpg"
+    arquivos["capa_9x16"] = capa9
     if (pasta / "foto_4x5.jpg").exists():
         arquivos["capa_foto"] = pasta / "foto_4x5.jpg"
     urls = {}
@@ -274,8 +310,11 @@ def _tg_legenda(titulo, desc, meio, tags, limite=1000):
 # ------------------------------------------------------------------ redes
 def instagram(cfg, urls, txt):
     tok, ig = os.environ["META_TOKEN"].strip(), cfg.get("ig_id", "17841404618162610")
+    # 25/12/2026: sem cover_url o Instagram usa o 1o quadro como capa (os Reels da serie sairam pretos, so com o rotulo).
+    # Regra do Edson: todo motion sai com capa propria. Sem capa_9x16 aprovada, o Reel NAO sai (a trava esta em capa.py).
+    garantir_capa(urls, txt.get("reel", ""))
     c, _ = _http(f"{GRAPH}/{ig}/media", {"media_type": "REELS", "video_url": urls["9x16"], "caption": txt["reel"][:2200],
-                                         "share_to_feed": "true", "access_token": tok}, form=True)
+                                         "cover_url": urls["capa_9x16"], "share_to_feed": "true", "access_token": tok}, form=True)
     cid = c["id"]
     for _ in range(60):
         st, _ = _http(f"{GRAPH}/{cid}?fields=status_code,status&access_token={tok}")
@@ -293,6 +332,71 @@ def instagram(cfg, urls, txt):
     except Exception:
         pass
     return {"id": p["id"], "link": link}
+
+
+def garantir_capa(urls, texto):
+    """Todo Reel sai com capa propria (25/12/2026). Quem chama sem capa_9x16 (gastro, assinar, comunicado) ganha uma capa
+    automatica: 1a linha do texto em letra grande sobre um quadro do proprio video, conferida pela trava e enviada ao
+    bucket. Se a trava reprovar, levanta erro e o Reel NAO sai com o quadro 0."""
+    if urls.get("capa_9x16"):
+        return urls["capa_9x16"]
+    import tempfile, hashlib
+    import capa as _capa
+    titulo = next((l.strip() for l in str(texto).splitlines() if l.strip()), "Rede Global")
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        video = t / "v.mp4"
+        urllib.request.urlretrieve(urls["9x16"], video)
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                   capture_output=True, text=True, check=True).stdout.strip() or 20)
+        fundo = t / "f.jpg"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dur * 0.35:.2f}", "-i", str(video), "-frames:v", "1", str(fundo)], check=True)
+        p = _capa.partes_do_titulo(titulo)
+        saida, motivos = t / "capa_9x16.jpg", []
+        for f in (fundo, None):
+            _capa.gerar(saida, "9x16", f, "Rede Global", p["antes"], p["numero"], p["depois"], p["pergunta"])
+            ok, motivos, _ = _capa.conferir(saida, "9x16", quadro0=video)
+            if ok:
+                break
+        else:
+            raise RuntimeError("TRAVA DA CAPA reprovou a capa automatica: " + "; ".join(motivos))
+        dados = saida.read_bytes()
+        nome = f"{datetime.now(timezone.utc):%Y-%m-%d}/capas/capa_{hashlib.md5(dados).hexdigest()[:12]}.jpg"
+        import robo as _robo  # import tardio: robo importa redes
+        u = _robo.edge("upload_url", caminho=nome)
+        req = urllib.request.Request(u["upload"], data=dados, method="PUT", headers={"Content-Type": "image/jpeg", "x-upsert": "true"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            r.read()
+    urls["capa_9x16"] = u["publico"]
+    _log("capa automatica:", titulo[:60], "->", nome)
+    return urls["capa_9x16"]
+
+
+def fb_capa(video_id, page_token, capa_url):
+    """25/12/2026: capa propria no Reel da Pagina (POST /{video}/thumbnails, is_preferred). Nunca derruba a publicacao:
+    o video ja abre com a capa nos 2 primeiros quadros, entao sem isto o Facebook ainda mostra a capa certa."""
+    if not capa_url:
+        return "sem_capa"
+    try:
+        img = urllib.request.urlopen(capa_url, timeout=60).read()
+        lim = "----rgcapa" + str(int(time.time()))
+        corpo = (f"--{lim}\r\nContent-Disposition: form-data; name=\"is_preferred\"\r\n\r\ntrue\r\n"
+                 f"--{lim}\r\nContent-Disposition: form-data; name=\"access_token\"\r\n\r\n{page_token}\r\n"
+                 f"--{lim}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"capa.jpg\"\r\n"
+                 f"Content-Type: image/jpeg\r\n\r\n").encode() + img + f"\r\n--{lim}--\r\n".encode()
+        for tentativa in range(3):  # o video recem-publicado pode ainda estar processando
+            try:
+                req = urllib.request.Request(f"{GRAPH}/{video_id}/thumbnails", data=corpo, method="POST",
+                                             headers={"Content-Type": f"multipart/form-data; boundary={lim}"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return "ok" if json.loads(r.read()).get("success") else "recusada"
+            except Exception as e:
+                if tentativa == 2:
+                    raise
+                time.sleep(20)
+    except Exception as e:
+        _log("facebook: capa nao aplicada (o video ja abre com a capa):", str(e)[:160])
+        return "falhou"
 
 
 def facebook(cfg, urls, txt, pagina_b=None):
@@ -319,7 +423,12 @@ def facebook(cfg, urls, txt, pagina_b=None):
                                                              "description": txt["facebook"](i)[:2200], "access_token": pt}, form=True)
             if not fim.get("success", True):
                 raise RuntimeError(str(fim)[:200])
-            feitos.append({"pagina": pg["name"], "video_id": vid, **({"variante": var} if pagina_b is not None else {})})
+            try:
+                garantir_capa(urls, txt["facebook"](i) if callable(txt.get("facebook")) else txt.get("facebook", ""))
+            except Exception as e:
+                _log("facebook: sem capa propria:", str(e)[:160])
+            capa_ok = fb_capa(vid, pt, urls.get("capa_9x16"))
+            feitos.append({"pagina": pg["name"], "video_id": vid, "capa": capa_ok, **({"variante": var} if pagina_b is not None else {})})
             _log("facebook ok:", pg["name"])
         except Exception as e:
             erros.append(f"{pg.get('name')}: {str(e)[:160]}")
