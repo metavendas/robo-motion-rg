@@ -1,0 +1,69 @@
+# Publicacao UNICA do motion "Representante Nacional e Internacional" v2 (aprovado pelo Edson em 26/12/2026). PT agora; EN e ES
+# agendados no horario nobre. Videos e capas: bucket publico robo-motion/2026-12-26/recrutamento/ (md5 conferido). Segredos do robo.
+name: recrutamento
+on:
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Refazer so estes passos (ex.: pt_instagram,en_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+      idiomas:
+        description: "pt,en,es"
+        required: false
+        default: "pt,en,es"
+concurrency:
+  group: recrutamento
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+          mkdir -p entrada && cd entrada
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/recrutamento
+          for f in master_pt_9x16.mp4 master_pt_16x9.mp4 master_en_9x16.mp4 master_en_16x9.mp4 master_es_9x16.mp4 master_es_16x9.mp4 capa_pt_9x16.jpg capa_pt_16x9.jpg capa_en_9x16.jpg capa_en_16x9.jpg capa_es_9x16.jpg capa_es_16x9.jpg; do curl -sSf -o $f $B/$f; done
+          printf '%s\n' \
+            "39030fb3ab0dff8f2fd0042316ce723f  master_pt_9x16.mp4" \
+            "1a00207b56324ec6684a1c8c7d65bb2d  master_pt_16x9.mp4" \
+            "4200205b64dd3f7bc20c20903f4407e5  master_en_9x16.mp4" \
+            "3de55da1371d909c317613fc36329fb5  master_en_16x9.mp4" \
+            "ec18575765c59ea4bbe1d08656115b1e  master_es_9x16.mp4" \
+            "0c6bdf5b201361775d5fbde4503cd456  master_es_16x9.mp4" \
+            "9ae8680addeeb9ef06444d6e6f21e658  capa_pt_9x16.jpg" \
+            "85e73788cab2698ffdc219f6d8eaebf3  capa_pt_16x9.jpg" \
+            "aef1ac9871d165ada0ff0adbee3e0e88  capa_en_9x16.jpg" \
+            "a17d38609ff733eacc4c820b872a1af3  capa_en_16x9.jpg" \
+            "07a5aec33bc04d723c0044ebf63baff7  capa_es_9x16.jpg" \
+            "599809062198dfa248169610f9c65ee6  capa_es_16x9.jpg" | md5sum -c
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python recrutamento.py --so "${{ inputs.so }}" --idiomas "${{ inputs.idiomas || 'pt,en,es' }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recrutamento-${{ github.run_id }}
+          path: recrutamento*.json
+          retention-days: 30
