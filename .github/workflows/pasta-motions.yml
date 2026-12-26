@@ -1,0 +1,42 @@
+# Pasta "Motion Canais RG" na nuvem (26/12/2026).
+# A Edge motions-pasta (Supabase, cron motions-pasta-nuvem, minuto 7 de 2 em 2 h) monta o
+# índice em Markdown no bucket público motions-pasta. Este job só copia os .md para o
+# branch "pasta" deste repo, onde o GitHub mostra a pasta com capas e links de download.
+# Não usa segredo nenhum e não copia vídeo (os links apontam para o bucket robo-motion).
+name: pasta-motions
+on:
+  schedule:
+    - cron: "25 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pasta-motions
+  cancel-in-progress: false
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o índice da nuvem
+        run: |
+          set -e
+          mkdir pasta && cd pasta
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/motions-pasta
+          for f in README.md SEGMENTOS.md ANTIGOS.md indice.json; do
+            curl -fsS --retry 3 -o "$f" "$B/$f?t=$(date +%s)"
+          done
+          # trava: README pequeno demais = rodada quebrada, não sobrescrever a pasta boa
+          test "$(wc -c < README.md)" -gt 2000
+      - name: Gravar no branch pasta
+        run: |
+          set -e
+          cd pasta
+          git init -q -b pasta
+          git config user.name "pasta-motions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A
+          git commit -qm "Pasta dos motions atualizada $(date -u +%FT%H:%MZ)"
+          # branch só com a última versão (sem histórico pesado)
+          git push -qf origin pasta
