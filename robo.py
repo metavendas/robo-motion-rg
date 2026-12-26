@@ -20,6 +20,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import redes
+# 25/12/2026: canal do Telegram de cada idioma, logo depois do link da materia (o clique e contado em /tg/<lg>/?o=youtube)
+TG_CONVITE = {"en": "📲 Telegram: https://www.redeglobaldecomunicacao.com.br/tg/en/?o=youtube",
+              "es": "📲 Telegram: https://www.redeglobaldecomunicacao.com.br/tg/es/?o=youtube"}
 import podcast_yt  # 25/12/2026: o Short do dia aponta para o episodio do podcast do mesmo dia (link na descricao)
 
 AQUI = Path(__file__).resolve().parent
@@ -815,8 +818,9 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             credito = f"{f['imagem']} {art.get('capa_credito')}." if art.get("capa_credito") else ""
             mat = (ctx.get("materia") or {}).get(lg)
             home = (ctx.get("home") or {}).get(lg)
-            linha_mat = lambda fmt: (f"{f['materia_lg']}\n{redes.utm(mat, 'youtube', tema, dia, ex + '_' + fmt)}" if mat else
-                                     f"{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}")
+            linha_mat = lambda fmt: ((f"{f['materia_lg']}\n{redes.utm(mat, 'youtube', tema, dia, ex + '_' + fmt)}" if mat else
+                                      f"{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dia, ex + '_' + fmt)}")
+                                     + "\n" + TG_CONVITE[lg])  # 25/12/2026: convite do Telegram do idioma, contado na porta youtube
             # sem convite de assinatura paga fora do Brasil ate o teste do PayPal em US$ (agenda, passo 8)
             # 24/12/2026 (plano YouTube, acao 1): o link da casa EN/ES tambem leva UTM, para contar as visitas vindas dos canais do idioma
             linha_mais = f"{f['mais']} {redes.utm(home, 'youtube', tema, dia, ex + '_home')}" if home else ""
