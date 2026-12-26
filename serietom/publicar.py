@@ -250,8 +250,9 @@ def textos_lg(ep, lg):
     u = lambda rede, extra: redes.utm(mat, rede, tema, dia, f"{ep['peca']}_{extra}")
     g, c, fo, hs = ep["gancho"], ep["corpo"], ep["fonte"], ep["hashtags"]
     base = f"{g}\n{c}\n\n{fo}\n{f['sintetica']}\n\n{hs} {f['tag']}"
-    return {"yt_desc": f"📰 {f['materia']} {u('youtube', 'video')}\n\n{base}",
-            "yt_short": f"📰 {f['materia']} {u('youtube', 'short')}\n\n{base} #shorts",
+    tg = robo.TG_CONVITE[lg]  # 25/12/2026: convite do Telegram do idioma logo depois do link da materia
+    return {"yt_desc": f"📰 {f['materia']} {u('youtube', 'video')}\n{tg}\n\n{base}",
+            "yt_short": f"📰 {f['materia']} {u('youtube', 'short')}\n{tg}\n\n{base} #shorts",
             "facebook": f"{ep['titulo']}\n\n{g}\n{c}\n\n📰 {f['materia']} {u('facebook', f'pagina_{lg}')}\n{fo}\n\n{hs} {f['tag']}",
             "site_desc": f"{g}\n{c}\n\n{fo}"}
 
