@@ -1,0 +1,72 @@
+# Publicacao UNICA do motion "Rede Global App chegou ao Google Play" (aprovado pelo Edson em 26/12/2026). PT agora; EN e ES
+# agendados no horario nobre. Videos e capas: bucket publico robo-motion/2026-12-26/lancamento/ (md5 conferido). Segredos do robo.
+name: lancamento-app
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/lancamento-app.yml"]   # roda UMA vez quando este arquivo entra no main
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Refazer so estes passos (ex.: pt_instagram,en_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+      idiomas:
+        description: "pt,en,es"
+        required: false
+        default: "pt,en,es"
+concurrency:
+  group: lancamento-app
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+          mkdir -p entrada && cd entrada
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/lancamento
+          for f in master_pt_9x16.mp4 master_pt_16x9.mp4 master_en_9x16.mp4 master_en_16x9.mp4 master_es_9x16.mp4 master_es_16x9.mp4 capa_pt_9x16.jpg capa_pt_16x9.jpg capa_en_9x16.jpg capa_en_16x9.jpg capa_es_9x16.jpg capa_es_16x9.jpg; do curl -sSf -o $f $B/$f; done
+          printf '%s\n' \
+            "45fda3494af3ced55a0bd463563bd8c9  master_pt_9x16.mp4" \
+            "839dcb7053adab3871b07a29504bf74e  capa_pt_9x16.jpg" \
+            "b5410d50674cb51574057270449cbce9  master_pt_16x9.mp4" \
+            "a2f9968fb89e9f9ef12719724efeabb6  capa_pt_16x9.jpg" \
+            "e153ff3c56abd4b734b9c4acebc8a6a4  master_en_9x16.mp4" \
+            "a2da0d76a1ec6edc4878933f1e4a284f  capa_en_9x16.jpg" \
+            "4f2406a7a3f3c30ccd9b922c910d5833  master_en_16x9.mp4" \
+            "0387667ba94e0a08782587474f34519e  capa_en_16x9.jpg" \
+            "7c3f92ee53bf781b57c0a794037e286c  master_es_9x16.mp4" \
+            "0ed424b9211c63abb1600d1cb7a2cb9e  capa_es_9x16.jpg" \
+            "579aa6b53d31933c213e54f691473b44  master_es_16x9.mp4" \
+            "2ea95e44e0048fa9c0f7b02c4159239d  capa_es_16x9.jpg" | md5sum -c
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python lancamento_app.py --so "${{ inputs.so }}" --idiomas "${{ inputs.idiomas || 'pt,en,es' }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lancamento-app-${{ github.run_id }}
+          path: lancamento-app*.json
+          retention-days: 30
