@@ -1,0 +1,50 @@
+{
+ "ep": "epwsv01",
+ "dia": "2026-12-26",
+ "tema": "ia",
+ "artigo_slug": "cinco-gigantes-da-ia-pedem-regras-a-washington-por-que-justamente-agora",
+ "artigo_id": "23765eb0-a3eb-457d-88f4-f00493bfb10e",
+ "aprovado": "Edson 2026-12-26 16:31 UTC (\"perfeito aprovado\")",
+ "bucket": "2026-12-26/serietom",
+ "rotulo": "Washington vs. Silicon Valley",
+ "pasta_pc": "Washington vs Silicon Valley\\EP01",
+ "capa_pronta": true,
+ "canal_youtube": "@RedeGlobalNewsBrazil",
+ "materia_url": "https://redeglobaldecomunicacao.com.br/en/news/five-ai-giants-are-asking-washington-for-rules-why-now",
+ "titulo": "Five AI giants are asking Washington for rules. Why now? | Washington vs. Silicon Valley EP. 1",
+ "titulo_curto": "5 AI giants are asking Washington for rules. Why now?",
+ "gancho": "Microsoft, Anthropic, OpenAI, Meta and Google all have AI regulation proposals on the table in Washington, weeks before Democrats take control of Congress.",
+ "corpo": "They told you it's a safety debate. They didn't tell you about the timing: bills to test models and report incidents are on the table, none is law, and whoever brings the first draft sets the limits and the exemptions.\nMicrosoft's Brad Smith: \"We should not wait.\" Trump has rejected new AI rules; his deal with six companies is voluntary. When the regulated write the first draft of the rule, who protects the public?",
+ "fonte": "Source: Reuters factbox (Dec 22, 2026); Nextgov (Dec 8, 2026).\nCover photo: cookieone / Pixabay, Pixabay License.",
+ "hashtags": "#AI #AIRegulation #BigTech #Congress #WashingtonVsSiliconValley",
+ "tags_yt": [
+  "AI regulation",
+  "AI policy",
+  "Big Tech",
+  "Microsoft",
+  "Anthropic",
+  "OpenAI",
+  "Congress",
+  "Washington",
+  "Silicon Valley",
+  "Rede Global"
+ ],
+ "tags_site": [
+  "serie-washington-vs-silicon-valley",
+  "regulacao-ia",
+  "ai-regulation",
+  "technology"
+ ],
+ "threads_extra": "No document shows the companies' motives, and we claim none. What can be measured: federal rules cost money and weigh more on whoever has less of it. Who protects the public?",
+ "idioma": "en",
+ "pt_youtube_id": null,
+ "md5": {
+  "epwsv01_en_capa_16x9.jpg": "39b85d746326fa37baadb6260245efb7",
+  "epwsv01_en_capa_9x16.jpg": "34e57175630ba43983438e4502a8a95f",
+  "epwsv01_en_master_corte_16x9.mp4": "b4a71dffc585e0223509df11ad820728",
+  "epwsv01_en_master_corte_9x16.mp4": "aeecbefadd153f73749afcf7a90a0b22",
+  "epwsv01_en_master_longo_16x9.mp4": "90e5f666add1c54076d67e509308f37e",
+  "epwsv01_en_master_longo_9x16.mp4": "08f472f78e24332518d7e6a5387ac659"
+ },
+ "duracao_longo": 95
+}
