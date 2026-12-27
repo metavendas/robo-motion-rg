@@ -36,6 +36,8 @@ TEMPORADA, EP = 1, 1
 TEMA = "livroaberto"
 SITE = "https://www.redeglobaldecomunicacao.com.br"
 EP_URL = SITE + "/video/livro-aberto-t1-ep1-a-vaga-que-nunca-foi-aberta"
+# materia de lancamento no Jornal: converte melhor que a pagina do episodio, e o link da legenda do TikTok (vazio = EP_URL)
+LANC_URL = SITE + "/jornal/lancamento-livro-aberto-ep-1-a-vaga-que-nunca-foi-aberta"
 PLAY = "https://play.google.com/store/apps/details?id=br.com.redeglobal.app"
 ESCOLA = "@escolaredeglobalai"
 ESTREIA_ESCOLA = "2027-01-06T22:00:00Z"   # 19h de Brasilia, 10 dias depois da estreia no site (27/12)
@@ -251,8 +253,10 @@ def textos(n):
                      f"🎬 <a href=\"{redes._esc(u(EP_URL, 'telegram'))}\">Episódio completo no site (assinantes)</a>\n"
                      f"📲 <a href=\"{redes._esc(PLAY)}\">Siga pelo app (Google Play)</a>"),
         "app": f"🎬 {tit}\n\n{res}\n\n{chamada} {u(EP_URL, 'app')}",
-        "tiktok": (f"{tit}\n\nLivro Aberto, EP. {EP}, recorte {n}/{len(CORTES)}. {res}\n\n{chamada}\n"
-                   f"{EP_URL.split('://', 1)[1].replace('www.', '')}\n\n📲 Siga pelo app da Rede Global: Google Play "
+        "tiktok": (f"{tit}\n\nLivro Aberto, EP. {EP}, recorte {n}/{len(CORTES)}. {res}\n\n"
+                   + (f"O que está por trás do episódio, na matéria de lançamento:\n{u(LANC_URL, 'tiktok', f'corte{n}')}"
+                      if LANC_URL else f"{chamada}\n{u(EP_URL, 'tiktok', f'corte{n}')}") + "\n\n"
+                   f"📲 Siga pelo app da Rede Global: Google Play "
                    f"{PLAY.split('://', 1)[1]} ou pelo site. Link no perfil.\n\n"
                    "#livroaberto #inteligenciaartificial #primeiroemprego #mercadodetrabalho #oquenaotecontaram")[:2100],
     }
