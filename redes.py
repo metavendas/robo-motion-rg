@@ -324,6 +324,31 @@ def _tg_legenda(titulo, desc, meio, tags, limite=1000):
 
 
 # ------------------------------------------------------------------ redes
+IG_PRIORIDADE = ("geopolitica", "economia")
+IG_OUTROS = ("saude", "ia", "trabalho")
+
+
+def ig_tema_hoje(cfg, tema, dia):
+    """27/12/2026, ordem do Edson: no Instagram geopolitica e economia tem mais audiencia (medido: alcance medio
+    85 da geopolitica contra 45 dos outros temas desde 13/12). Os temas de prioridade saem todo dia; os outros
+    continuam saindo (nao parar, so diminuir), em rodizio: cada um a cada N dias, com deslocamento por tema
+    para que saia ~1 por dia. Trocar sem codigo: config do destino instagram no banco,
+    {"prioridade": [...], "outros": [...], "outros_cada_n_dias": 3}; 1 = volta a postar todos todo dia."""
+    prio = cfg.get("prioridade") or IG_PRIORIDADE
+    if tema in prio:
+        return True, "prioridade"
+    n = int(cfg.get("outros_cada_n_dias", 3) or 1)
+    if n <= 1:
+        return True, "todos"
+    outros = list(cfg.get("outros") or IG_OUTROS)
+    desloc = outros.index(tema) if tema in outros else 0
+    try:
+        k = datetime.fromisoformat(str(dia)[:10]).toordinal()
+    except Exception:
+        k = datetime.now(timezone.utc).toordinal()
+    return (k + desloc) % n == 0, f"rodizio 1 a cada {n} dias"
+
+
 def instagram(cfg, urls, txt):
     tok, ig = os.environ["META_TOKEN"].strip(), cfg.get("ig_id", "17841404618162610")
     # 25/12/2026: sem cover_url o Instagram usa o 1o quadro como capa (os Reels da serie sairam pretos, so com o rotulo).
@@ -648,6 +673,11 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos, ab=None):
         if segredo and not os.environ.get(segredo, "").strip():
             res[nome] = {"pulado": f"sem segredo {segredo}"}
             continue
+        if nome == "instagram":
+            vai, motivo = ig_tema_hoje(info.get("config") or {}, item["tema"], dia)
+            if not vai:
+                res[nome] = {"pulado": f"tema fora da prioridade do Instagram hoje ({motivo})"}
+                continue
         try:
             r = fn(info.get("config") or {})
             res[nome] = {"ok": True, **(r if isinstance(r, dict) else {})}
