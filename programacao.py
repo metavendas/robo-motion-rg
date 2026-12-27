@@ -106,23 +106,38 @@ def desenhar(g, formato, saida):
     y += 16
     d.text((m, y), g["dia_rotulo"], font=fonte(600, 46), fill=CINZA)
     y += 150 if formato == "9x16" else 120
-    itens = g["itens"]
     story = formato == "9x16"
     topo_lista, limite = y, h - 240
-    for reduz in range(0, 24, 3):  # diminui a letra até a grade caber (nunca corta item)
-        fh, fx = fonte(800, (52 if story else 42) - reduz), fonte(600, (48 if story else 40) - reduz)
-        gap, sep = (62 if story else 44) - reduz, (34 if story else 24)
-        col_h = min(max((d.textlength(i["hora"], font=fh) for i in itens), default=0), 300 if story else 280)
-        blocos, yy = [], topo_lista
-        for it in itens:
-            hl = _quebra(d, it["hora"], fh, col_h + 2)
-            tl = _quebra(d, it["texto"], fx, w - 2 * m - col_h - 40)
-            alt = max(len(hl) * int(fh.size * 1.2), len(tl) * int(fx.size * 1.25))
-            blocos.append((yy, hl, tl)); yy += alt + gap
-        if yy <= limite:
-            break
-    else:
+
+    def _montar(itens):
+        for reduz in range(0, 24, 3):  # diminui a letra até a grade caber
+            fh, fx = fonte(800, (52 if story else 42) - reduz), fonte(600, (48 if story else 40) - reduz)
+            gap, sep = (62 if story else 44) - reduz, (34 if story else 24)
+            col_h = min(max((d.textlength(i["hora"], font=fh) for i in itens), default=0), 300 if story else 280)
+            blocos, yy = [], topo_lista
+            for it in itens:
+                hl = _quebra(d, it["hora"], fh, col_h + 2)
+                tl = _quebra(d, it["texto"], fx, w - 2 * m - col_h - 40)
+                alt = max(len(hl) * int(fh.size * 1.2), len(tl) * int(fx.size * 1.25))
+                blocos.append((yy, hl, tl)); yy += alt + gap
+            if yy <= limite:
+                return fh, fx, sep, col_h, blocos
+        return None
+
+    # 27/12: a grade cresceu (podcast, Livro Aberto, Caderno, vídeos extras) e o EN caiu com "grade nao coube".
+    # Agora a arte NUNCA derruba o robô: 1) tudo; 2) sem os itens de outros dias da semana; 3) os primeiros
+    # itens do dia + uma linha "+N na página". O texto do post e a página continuam com a grade inteira.
+    todos = g["itens"]
+    hoje = [i for i in todos if not i.get("semanal")]
+    mais = {"en": "more on the full schedule", "es": "más en la programación completa"}.get(g.get("idioma"), "na programação completa")
+    r = _montar(todos) or _montar(hoje)
+    k = len(hoje)
+    while r is None and k > 1:
+        k -= 1
+        r = _montar(hoje[:k] + [{"hora": "+" + str(len(hoje) - k), "texto": mais}])
+    if r is None:
         raise RuntimeError(f"grade nao coube no {formato}")
+    fh, fx, sep, col_h, blocos = r
     for (y0, hl, tl) in blocos:
         d.line([m, y0 - sep, w - m, y0 - sep], fill=(38, 50, 74), width=2)
         for k, ln in enumerate(hl):
@@ -214,10 +229,13 @@ def main():
             passos += [("telegram", lambda: edge("programacao-dia", "telegram_foto", para="canal", foto_url=cartao, texto=texto)),
                        ("threads", lambda: threads_foto(cartao, texto)),
                        ("instagram_story", lambda: instagram_story(story))]
+        else:  # 27/12: canais Telegram EN/ES também recebem a programação do idioma
+            passos += [("telegram", lambda: edge("programacao-dia", "telegram_foto", para="canal_" + lg, foto_url=cartao, texto=texto))]
         ja = g.get("publicado") or {}
+        ok_canais = []
         for canal, fn in passos:
             if (ja.get(canal) or {}).get("ok"):
-                _log(lg, canal, "ja publicado hoje, pulado"); continue
+                _log(lg, canal, "ja publicado hoje, pulado"); ok_canais.append(canal); continue
             try:
                 res = fn()
                 if res.get("ok") is False:
@@ -227,6 +245,17 @@ def main():
                 falhas.append(f"{lg}/{canal}: {res['erro']}")
             edge("programacao-dia", "registrar", dia=dia, idioma=lg, canal=canal, resultado=res)
             _log(lg, canal, res)
+            if res.get("ok") is not False:
+                ok_canais.append(canal)
+        # 27/12 (Edson: "sempre que iniciar o dia informe para mim a programação do dia"): a programação do
+        # idioma chega ao Telegram privado dele, com som, junto com onde ela foi publicada.
+        nomes = {"facebook": "Facebook", "telegram": "Telegram", "threads": "Threads", "instagram_story": "Story do Instagram"}
+        onde = ", ".join(nomes.get(c, c) for c in ok_canais) or "nenhum canal (ver falhas)"
+        try:
+            edge("programacao-dia", "telegram_foto", para="edson", foto_url=cartao,
+                 texto=("Bom dia, Edson. " if lg == "pt" else "") + f"Programação de hoje em {lg.upper()}, publicada em: {onde}.\n\n" + g["cartao"])
+        except Exception as e:
+            _log(lg, "aviso ao Edson falhou", e)
     if falhas:
         edge("programacao-dia", "telegram_foto", para="edson", foto_url=story, texto="Programação: falhas\n" + "\n".join(falhas)[:900])
         sys.exit(1)
