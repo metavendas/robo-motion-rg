@@ -18,6 +18,9 @@ com acesso gratuito.. e o botao - assista o video completo - assine 9,99... pode
   - sai ANTES do recorte 1 (regra 28 conferida na Edge) e os recortes passam a levar a ela (ART_URL);
   - podcast do episodio: workflow podcast-diario com artigo = id da materia (podcast.py --artigo);
   - proximo episodio: trocar DIA/EP/EP_URL/BUCKET/CORTES/EP_TITULO e o bloco LANC (sinopse nova, slug novo).
+  - PROTECAO do completo (27/12): o MP4 completo PT vai para o bucket PRIVADO serie-completa/<PRIV> (nunca o publico;
+    se subiu no publico, mover com a Edge serie-protegida acao "mover") e a linha do site leva video_privado = caminho,
+    video_mp4_url NULL, gratuito false. Conferir: o link publico antigo responde 400 e o assinante assiste.
 
 Uso: python livroaberto/publicar.py --modo lancamento    (materia de lancamento no Jornal; idempotente)
      python livroaberto/publicar.py --modo episodio      (sobe o completo agendado na Escola AI)
@@ -42,6 +45,11 @@ PLAY = "https://play.google.com/store/apps/details?id=br.com.redeglobal.app"
 ESCOLA = "@escolaredeglobalai"
 ESTREIA_ESCOLA = "2027-01-06T22:00:00Z"   # 19h de Brasilia, 10 dias depois da estreia no site (27/12)
 BUCKET = "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-27/livroaberto/"
+# PROTECAO (27/12, Edson: "Sim faca"): o episodio COMPLETO em PT nunca fica no bucket publico. Mora no bucket PRIVADO
+# serie-completa/<PRIV>; o site toca por URL assinada (Edge serie-video-token, coluna videos.video_privado, video_mp4_url NULL)
+# e este script baixa por link assinado da Edge serie-protegida (acao link_privado). Recortes e capas seguem no BUCKET publico.
+# Masters EN/ES (ep1_en_*, ep1_es_*) ficam publicos DE PROPOSITO: la o completo e gratis no YouTube.
+PRIV = "livroaberto/t1e01/"
 TAGS = ["Livro Aberto", "Rede Global", "inteligência artificial", "primeiro emprego", "IA e emprego", "mercado de trabalho",
         "jovens", "FGV Ibre", "Pnad", "vaga de emprego", "estágio", "carreira"]
 HS = "#LivroAberto #InteligenciaArtificial #PrimeiroEmprego #RedeGlobal"
@@ -156,9 +164,31 @@ def baixar(nome, pasta):
     return p
 
 
+def link_privado(nome):
+    """URL assinada (1 h) de um arquivo do bucket privado serie-completa/<PRIV>; None se nao existir."""
+    base = robo.EDGE.rsplit("/", 1)[0] + "/serie-protegida"
+    req = urllib.request.Request(base, data=json.dumps({"acao": "link_privado", "caminho": PRIV + nome}).encode(), headers={
+        "Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r).get("url")
+    except urllib.error.HTTPError:
+        return None
+
+
+def baixar_privado(nome, pasta):
+    p = pasta / nome
+    if not p.exists():
+        url = link_privado(nome)
+        if not url:
+            return None
+        urllib.request.urlretrieve(url, p)
+    return p
+
+
 def episodio(pasta, so):
-    """Episodio completo na Escola AI, privado e agendado para 06/01 (a regra dos 10 dias)."""
-    partes = [baixar(f"ep1_pt_1080_p{i}.mp4", pasta) for i in range(1, 9) if _existe(f"ep1_pt_1080_p{i}.mp4")]
+    """Episodio completo na Escola AI, privado e agendado para 06/01 (a regra dos 10 dias). Partes no bucket PRIVADO."""
+    partes = [p for p in (baixar_privado(f"ep1_pt_1080_p{i}.mp4", pasta) for i in range(1, 9)) if p]
     mp4 = pasta / "ep1_pt_1080.mp4"
     with open(mp4, "wb") as out:
         for p in partes:
