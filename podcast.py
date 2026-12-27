@@ -344,6 +344,28 @@ def youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta):
         return {"status": "falhou", "erro": str(e)[:400]}
 
 
+ANON = os.environ.get("RG_ANON_KEY", "").strip() or "sb_publishable_QcHlRRukCScLdSmokCg1DQ_bmxV1zw6"
+
+
+def pauta_escolhida(a, lg):
+    """Materia escolhida (ex.: lancamento de episodio da serie Livro Aberto) no lugar da pauta automatica do dia.
+    Le a materia publica pela chave publica do site e confere se o guid ja existe no feed (nao repete)."""
+    if not re.fullmatch(r"[0-9a-f-]{36}", a.artigo) or not re.fullmatch(r"rg-podcast-[a-z0-9-]{6,80}", a.guid or ""):
+        raise RuntimeError("--artigo precisa de uuid e --guid no formato rg-podcast-...")
+    base = EDGE.split("/functions/")[0] + "/rest/v1/"
+    hd = {"apikey": ANON, "Authorization": f"Bearer {ANON}"}
+    def get(q):
+        with urllib.request.urlopen(urllib.request.Request(base + q, headers=hd), timeout=30) as r:
+            return json.load(r)
+    arts = get(f"artigos?id=eq.{a.artigo}&ativo=eq.true&select=id,titulo,slug,thumbnail_url,categoria")
+    if not arts:
+        raise RuntimeError("materia nao encontrada ou inativa: " + a.artigo)
+    ja = get(f"podcasts?guid=eq.{a.guid}&select=id")
+    if ja and not a.refazer:
+        return {"ja_feito": True, "guid": a.guid}
+    return {"artigo": arts[0], "guid": a.guid, "episodio_numero": a.numero or None}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--idioma", default="pt", choices=list(CFG))
@@ -352,13 +374,18 @@ def main():
     ap.add_argument("--sem-publicar", action="store_true")
     ap.add_argument("--refazer", action="store_true")
     ap.add_argument("--sem-whisper", action="store_true", help="so para teste local; o workflow sempre confere")
+    # Episodio de podcast de uma materia escolhida (27/12, serie Livro Aberto): pula a pauta automatica.
+    ap.add_argument("--artigo", default="", help="id (uuid) da materia; vazio = pauta automatica do dia")
+    ap.add_argument("--guid", default="", help="guid do episodio quando --artigo (ex.: rg-podcast-pt-livro-aberto-t1e01)")
+    ap.add_argument("--numero", type=int, default=0, help="numero do episodio no feed quando --artigo")
+    ap.add_argument("--extra", default="", help="linha a mais na descricao (ex.: link do episodio completo da serie)")
     a = ap.parse_args()
     lg, dia = a.idioma, a.dia or dia_brt()
     pasta = Path(a.saida) / lg
     pasta.mkdir(parents=True, exist_ok=True)
     rel = {"idioma": lg, "dia": dia, "publicado": False}
     try:
-        p = edge("podcast_pauta", idioma=lg, dia=dia, refazer=a.refazer)
+        p = pauta_escolhida(a, lg) if a.artigo else edge("podcast_pauta", idioma=lg, dia=dia, refazer=a.refazer)
         rel["pauta"] = p
         if p.get("ja_feito"):
             log("episodio ja existe:", p["guid"])
@@ -415,6 +442,8 @@ def main():
         link = f"{SITE}/jornal/{art['slug']}?utm_source=podcast&utm_medium=audio&utm_campaign=podcast_{lg}"
         planos = f"{SITE}/planos?utm_source=podcast&utm_medium=audio&utm_campaign=podcast_{lg}"
         desc = f"{rot['descricao']}\n\n{CFG[lg]['leia']} {link}\n{CFG[lg]['assine']} {planos}"
+        if a.extra:
+            desc += "\n" + a.extra
         reg = edge("podcast_registrar", guid=p["guid"], idioma=lg, titulo=rot["titulo"], descricao=desc, audio_url=audio_url,
                    video_url=video_url, capa_url=capa_url, audio_bytes=mp3.stat().st_size, duracao=som["duracao"],
                    episodio=numero, artigo_id=art["id"], tags=["rede global", "podcast", art.get("categoria") or "noticias"])

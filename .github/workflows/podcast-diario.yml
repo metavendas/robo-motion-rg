@@ -26,6 +26,18 @@ on:
         description: "Refazer o episodio do dia/semana se ja existir"
         type: boolean
         default: false
+      artigo:
+        description: "Materia escolhida (id uuid). Vazio = pauta automatica. Usado na serie Livro Aberto."
+        required: false
+      guid:
+        description: "guid do episodio quando ha materia escolhida (ex.: rg-podcast-pt-livro-aberto-t1e01)"
+        required: false
+      numero:
+        description: "numero do episodio no feed (quando ha materia escolhida)"
+        required: false
+      extra:
+        description: "linha extra na descricao (ex.: link do episodio completo)"
+        required: false
 concurrency:
   group: podcast-diario
   cancel-in-progress: false
@@ -75,7 +87,11 @@ jobs:
           [ -n "${{ inputs.dia }}" ] && ARGS="$ARGS --dia ${{ inputs.dia }}"
           [ "${{ inputs.publicar }}" = "false" ] && ARGS="$ARGS --sem-publicar"
           [ "${{ inputs.refazer }}" = "true" ] && ARGS="$ARGS --refazer"
-          python podcast.py $ARGS
+          if [ -n "${{ inputs.artigo }}" ]; then
+            python podcast.py $ARGS --artigo "${{ inputs.artigo }}" --guid "${{ inputs.guid }}" --numero "${{ inputs.numero || 0 }}" --extra "${{ inputs.extra }}"
+          else
+            python podcast.py $ARGS
+          fi
       - name: Guardar episodio e relatorio (7 dias)
         if: always() && steps.lg.outputs.pular != '1'
         uses: actions/upload-artifact@v4

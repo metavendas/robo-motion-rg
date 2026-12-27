@@ -1,0 +1,31 @@
+# Livro Aberto: materia de LANCAMENTO de cada episodio no Jornal (molde de 27/12/2026, pedido do Edson 18h53 UTC).
+# So roda a mao (Actions > livro-aberto-lancamento > Run workflow) ou por chamada de dispatch. Idempotente: se a materia
+# ja existe, nao mexe. Fica separado do livro-aberto.yml porque um push naquele arquivo republica o episodio e o recorte 1.
+name: livro-aberto-lancamento
+on:
+  workflow_dispatch:
+concurrency:
+  group: livro-aberto
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  lancamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Materia de lancamento no Jornal
+        run: python livroaberto/publicar.py --modo lancamento
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livro-aberto-lancamento-${{ github.run_id }}
+          path: livroaberto.json
+          retention-days: 30

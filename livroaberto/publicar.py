@@ -10,7 +10,17 @@ Regra da serie (vale para todo episodio):
   - recortes 9:16: 1 por dia em todas as redes (Short na Escola AI, Instagram, Paginas do Facebook, Threads, LinkedIn, TikTok pela fila do Buffer,
     Telegram e app), sempre levando ao episodio no site e ao app.
 
-Uso: python livroaberto/publicar.py --modo episodio      (sobe o completo agendado na Escola AI)
+MOLDE DO LANCAMENTO (Edson 27/12 18h53 UTC: "um artigo no jornal 'lancamento - Serie tal e faz uma sinopse' e coloca o corte
+com acesso gratuito.. e o botao - assista o video completo - assine 9,99... pode servir de modelo para todos os episodios"):
+  - materia "Lancamento: Livro Aberto, EP. N" no Jornal (LANC abaixo): sinopse no nosso tom (regra 15), recorte 1 GRATIS
+    embutido (video proprio; o completo segue exclusivo em EP_URL), botao "Assista ao episodio completo" com UTM e precos
+    lidos da tabela planos pela Edge livro-aberto-lancamento (nunca escrever preco aqui), app (regra 26), livro, fontes;
+  - sai ANTES do recorte 1 (regra 28 conferida na Edge) e os recortes passam a levar a ela (ART_URL);
+  - podcast do episodio: workflow podcast-diario com artigo = id da materia (podcast.py --artigo);
+  - proximo episodio: trocar DIA/EP/EP_URL/BUCKET/CORTES/EP_TITULO e o bloco LANC (sinopse nova, slug novo).
+
+Uso: python livroaberto/publicar.py --modo lancamento    (materia de lancamento no Jornal; idempotente)
+     python livroaberto/publicar.py --modo episodio      (sobe o completo agendado na Escola AI)
      python livroaberto/publicar.py --modo corte --n 1   (publica o recorte n)
      --so pt_youtube,pt_instagram,...  refaz so os passos listados (nunca repetir o que ja saiu).
 """
@@ -51,6 +61,59 @@ CORTES = {
         "resumo": "Demissão em massa tem número, foto e entrevista com o sindicato. A vaga que não foi aberta não tem rosto, "
                   "não tem data, não tem culpado. E o efeito da IA sobre o emprego não se mede pelo que foi cortado: mede-se "
                   "pelo que deixou de ser criado.", "dur": 50},
+}
+
+# ---- Materia de lancamento no Jornal (molde de todo episodio) ----
+LANC_SLUG = "lancamento-livro-aberto-ep-1-a-vaga-que-nunca-foi-aberta"
+ART_URL = SITE + "/jornal/" + LANC_SLUG
+EP_DUR = 533
+LANC = {
+    "titulo": "Lançamento: Livro Aberto, EP. 1, “A vaga que nunca foi aberta”",
+    "subtitulo": "A nova série da Rede Global abre, em dez episódios, o livro “O Primeiro Emprego na Era da IA”. O primeiro "
+                 "mostra por que a inteligência artificial quase não demite e, mesmo assim, fecha a porta de quem está chegando.",
+    "resumo": "Estreia de Livro Aberto: a IA não demite, ela deixa de abrir a vaga de entrada. Veja o recorte grátis e o que o "
+              "dado da FGV sobre jovens de 18 a 29 anos mostra.",
+    "categoria": "mercado-de-trabalho",
+    "tags": ["serie-livro-aberto", "livro-aberto-t1e01", "lancamento", "tom-investigativo", "primeiro-emprego",
+             "inteligencia-artificial", "mercado-de-trabalho"],
+    "livro_url": SITE + "/livros",
+    "fontes": "FGV Ibre (Pnad Contínua/IBGE, 2022-2025); Stanford Digital Economy Lab, “Canaries in the Coal Mine”. "
+              "Cenas marcadas como “Ilustração” no vídeo não são dados.",
+    "proximo": "Por que a IA atinge primeiro justamente quem está começando, e o que um laboratório da Universidade Stanford "
+               "descobriu com a ideia dos canários na mina de carvão. Livro Aberto tem episódio novo toda semana.",
+    "blocos": [
+        {"p": "Ninguém foi demitido. Não houve anúncio, não houve sindicato na porta, não houve manchete. E mesmo assim uma "
+              "porta inteira do mercado de trabalho está se fechando, em silêncio. É com essa cena que estreia Livro Aberto, a "
+              "nova série da Rede Global: dez episódios para abrir, capítulo por capítulo, o livro “O Primeiro Emprego na Era da IA”."},
+        {"p": "No episódio 1, “A vaga que nunca foi aberta”, a pergunta é direta: como uma empresa corta custo com inteligência "
+              "artificial sem demitir ninguém? A resposta é tão simples quanto incômoda. Ela não abre a próxima vaga."},
+        {"h": "O que te contaram",
+         "p": "O debate que chega pela televisão e pelas manchetes briga em cima de uma única imagem: o trabalhador experiente que "
+              "chega na segunda-feira e encontra um robô sentado na cadeira dele. De um lado, quem promete milhões de empregos "
+              "destruídos. Do outro, quem garante que é exagero e que toda tecnologia cria mais vagas do que destrói. Essa imagem "
+              "rende clique e rende debate. Só tem um problema: não é assim que está acontecendo."},
+        {"h": "O que não te contaram",
+         "p": "A vaga que desaparece não é a de quem tem dez anos de casa. É a de quem ainda nem entrou: o estágio que não foi "
+              "aberto, o assistente que ninguém repôs, o júnior que a empresa decidiu não contratar porque um software faz o que "
+              "ele faria no primeiro ano. O episódio mostra isso num escritório de contabilidade com cinco assistentes: um sai, o "
+              "dono faz a conta e decide não repor. Ninguém foi demitido. E um jovem, em algum lugar, mandou um currículo que "
+              "nunca teve resposta."},
+        {"h": "O dado brasileiro",
+         "p": "O episódio não fica na impressão. O pesquisador Daniel Duque, do FGV Ibre, cruzou a Pnad Contínua do IBGE de 2022 "
+              "a 2025 e olhou para os jovens de 18 a 29 anos nas ocupações mais expostas à IA. Eles têm cerca de 5% menos chance "
+              "de estar empregados e renda aproximadamente 7% menor do que teriam sem essa exposição. O mesmo levantamento estima "
+              "que perto de 30 milhões de brasileiros, quase 30% de quem está ocupado, já trabalham em funções com algum grau de "
+              "exposição à IA generativa. A conta da eficiência não é paga por quem já está dentro. É paga por quem está na fila."},
+        {"h": "Por que isso não vira manchete",
+         "p": "Demissão em massa tem número, foto de crachá na caixa de papelão e entrevista com o sindicato. A vaga que não foi "
+              "aberta não tem rosto, não tem data, não tem culpado. E cada versão da história serve a alguém: a do robô que "
+              "demite espalha medo, e medo dá audiência; a do “é só exagero” tranquiliza quem investe e quem vende a ferramenta. "
+              "A versão da vaga que não abriu só interessa a quem está procurando emprego. Por isso a pergunta certa não é "
+              "quantos foram demitidos. É quantas portas deixaram de abrir, e para quem."},
+        {"p": "No episódio completo, de quase nove minutos, você vê a conta do escritório até o fim, por que 5% é muito mais do "
+              "que parece num país com dezenas de milhões de jovens na força de trabalho, e como os 7% de renda a menos se "
+              "acumulam pelo resto da carreira."},
+    ],
 }
 
 EP_TITULO = "A IA não demite: ela fecha a porta de entrada | Livro Aberto EP. 1"
@@ -146,10 +209,32 @@ def tiktok(n, url, tx):
     return {"fila": j.get("log_id"), "ja_estava": j.get("ja_estava"), "quando": j.get("aviso")}
 
 
+def lancamento():
+    """Materia de lancamento no Jornal (Edge livro-aberto-lancamento). Idempotente: se ja existe, nao mexe."""
+    base = robo.EDGE.rsplit("/", 1)[0] + "/livro-aberto-lancamento"
+    corpo = {**LANC, "temporada": TEMPORADA, "ep": EP, "ep_url": EP_URL, "slug": LANC_SLUG, "ep_dur": EP_DUR,
+             "capa_url": BUCKET + "ep1_capa_16x9.jpg", "capa_credito": "Rede Global · Livro Aberto",
+             "recorte": {"n": 1, "video_url": BUCKET + "corte1_9x16_leve.mp4", "capa_url": BUCKET + "corte1_capa_9x16.jpg",
+                         "titulo": CORTES[1]["titulo"], "dur": CORTES[1]["dur"]}}
+    req = urllib.request.Request(base, data=json.dumps(corpo).encode(), headers={
+        "Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            j = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode("utf-8", "ignore")[:300])
+    if not j.get("ok"):
+        raise RuntimeError(j.get("erro"))
+    return j
+
+
 def textos(n):
     c = CORTES[n]
     tit, res = c["titulo"], c["resumo"]
-    chamada = "Episódio completo (8 min) no site da Rede Global, para assinantes:"
+    # Desde 27/12 os recortes levam a materia de lancamento (sinopse + recorte gratis + botao do completo). EP_URL continua
+    # sendo a pagina conferida pela regra 28.
+    EP_URL = ART_URL
+    chamada = "Sinopse, recorte grátis e o episódio completo (8 min) no Jornal da Rede Global:"
     app_txt = "📲 Siga pelo app: Google Play"
     return {
         "titulo": f"{tit} | Livro Aberto EP. 1",
@@ -210,7 +295,7 @@ def corte(n, pasta, quer, res):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--modo", choices=["episodio", "corte"], required=True)
+    ap.add_argument("--modo", choices=["lancamento", "episodio", "corte"], required=True)
     ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--so", default="")
     a = ap.parse_args()
@@ -218,7 +303,15 @@ def main():
     quer = lambda k: not so or k in so
     pasta = Path("entrada"); pasta.mkdir(exist_ok=True)
     res = {}
-    if a.modo == "episodio":
+    if a.modo == "lancamento":
+        if not episodio_no_site():
+            sys.exit(f"Regra 28: o episodio completo nao esta no ar ({EP_URL}); lancamento segurado.")
+        try:
+            res["jornal_lancamento"] = {"ok": True, **lancamento()}
+        except Exception as e:
+            res["jornal_lancamento"] = {"ok": False, "erro": redes._sem_token(str(e))[:400]}
+        titulo = f"Livro Aberto EP.{EP}: matéria de lançamento no Jornal"
+    elif a.modo == "episodio":
         try:
             res["escola_episodio"] = {"ok": True, **episodio(pasta, so)}
         except Exception as e:
