@@ -1,0 +1,91 @@
+# Livro Aberto T1 EP.1 em ingles (Open Book) e espanhol (Libro Abierto). Edson 27/12/2026 17h12 UTC: "No canal em ingles e
+# espanhol pode enviar o video de imediato para todas as redes. Coloque tambem nas paginas em ingles e espanhol".
+# REGRA 28: nenhum recorte sai antes do episodio completo estar no site /en ou /es (o script confere).
+# push deste arquivo = episodio completo PUBLICO agora no YouTube EN e ES + site /en e /es + recorte 1 (Short, Reel na
+# Pagina FB do idioma, site). Recortes 2, 3 e 4: um por dia no horario nobre (EN 22h UTC = 17h Nova York, dias 28-30;
+# ES 00h UTC = 18h Cidade do Mexico, dias 29-31). Telegram EN/ES sai sozinho pela Edge telegram-intl (le videos_i18n).
+# Arquivos: bucket robo-motion/2026-12-27/livroaberto/ (ep1_<lg>_*, corte<n>_<lg>_*).
+name: livro-aberto-i18n
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/livro-aberto-i18n.yml"]
+  schedule:
+    - cron: "0 22 28-30 12 *"
+    - cron: "0 0 29-31 12 *"
+  workflow_dispatch:
+    inputs:
+      lg:
+        description: "en ou es"
+        required: true
+        default: "en"
+      modo:
+        description: "episodio ou corte"
+        required: true
+        default: "corte"
+      n:
+        description: "numero do recorte (1 a 4)"
+        required: false
+        default: "1"
+      so:
+        description: "refazer so estes passos (youtube,site | short,facebook,site). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: livro-aberto-i18n
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_TOKENS: ${{ secrets.YT_TOKENS }}
+  META_TOKEN: ${{ secrets.META_TOKEN }}
+  CANAL_EN: ${{ vars.CANAL_EN }}
+  CANAL_ES: ${{ vars.CANAL_ES }}
+  FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+  FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+  FB_VERSOES: ${{ vars.FB_VERSOES }}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: pip install -q google-api-python-client google-auth pillow numpy
+      - name: Estreia EN episodio completo
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python livroaberto/publicar_i18n.py --lg en --modo episodio
+      - name: Estreia EN recorte 1
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python livroaberto/publicar_i18n.py --lg en --modo corte --n 1
+      - name: Estreia ES episodio completo
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python livroaberto/publicar_i18n.py --lg es --modo episodio
+      - name: Estreia ES recorte 1
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python livroaberto/publicar_i18n.py --lg es --modo corte --n 1
+      - name: Recorte do dia (cron)
+        if: github.event_name == 'schedule'
+        run: |
+          H=$(date -u +%H); D=$((10#$(date -u +%d)))
+          if [ "$H" = "22" ]; then LG=en; N=$((D - 26)); else LG=es; N=$((D - 27)); fi
+          echo "recorte $N $LG"
+          python livroaberto/publicar_i18n.py --lg "$LG" --modo corte --n "$N"
+      - name: Manual
+        if: github.event_name == 'workflow_dispatch'
+        run: python livroaberto/publicar_i18n.py --lg "${{ inputs.lg }}" --modo "${{ inputs.modo }}" --n "${{ inputs.n }}" --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livro-aberto-i18n-${{ github.run_id }}
+          path: livroaberto_*.json
+          retention-days: 30
