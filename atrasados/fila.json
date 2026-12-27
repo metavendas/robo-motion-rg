@@ -1,0 +1,2447 @@
+{
+ "criado": "2026-12-27",
+ "ritmo": "4 motions por dia em cada idioma (16:9 + Short 40 min depois); EN 13h00/15h30/18h00/20h00 UTC, ES 14h00/16h30/19h00/21h15 UTC",
+ "fila": [
+  {
+   "log_id": 40,
+   "dia": "2026-12-26",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "Finlândia",
+     "avião russo",
+     "USS Hershel",
+     "Cuba",
+     "preço do petróleo",
+     "tensão regional",
+     "vigilância aérea",
+     "marinha dos EUA"
+    ],
+    "fecho": {
+     "fala": "A Finlândia reforça a vigilância aérea e os EUA mantêm presença naval, enquanto o mundo acompanha possíveis desdobramentos na região.",
+     "tela": "Situação monitorada por finlandeses e EUA"
+    },
+    "gancho": {
+     "fala": "Um avião militar russo foi detectado sobre o Golfo da Finlândia, perto de Porvoo, levantando suspeita de violação do espaço aéreo.",
+     "tela": "Incidente aéreo russo na Finlândia"
+    },
+    "pontos": [
+     {
+      "fala": "O Ministério da Defesa finlandês informou que um avião militar russo sobrevoou a região de Porvoo, suscitando alerta de possível invasão do espaço aéreo nacional.",
+      "tela": "Avião russo monitorado sobre o Golfo da Finlândia",
+      "destaque": "Rússia"
+     },
+     {
+      "fala": "A Marinha dos EUA deslocou o encouraçado USS Hershel Woody Williams nas proximidades da costa cubana, em meio a tensões regionais e para proteger rotas marítimas estratégicas.",
+      "tela": "Encouraçado americano próximo a Cuba",
+      "destaque": "USS Hershel"
+     },
+     {
+      "fala": "Analistas apontam que o episódio pode influenciar o preço do petróleo e do diesel, já que o estreito de Cuba está próximo das rotas de transporte de energia.",
+      "tela": "Impacto nos preços de energia",
+      "destaque": "Petróleo"
+     }
+    ],
+    "descricao": "Um avião militar russo foi monitorado sobre o Golfo da Finlândia, perto de Porvoo. A Marinha dos EUA deslocou o encouraçado USS Hershel Woody Williams próximo à costa cubana. Analistas alertam para possíveis impactos nos preços de petróleo e diesel devido à proximidade do estreito de Cuba. A situação está sendo acompanhada por autoridades finlandesas e americanas.",
+    "titulo_youtube": "Finlândia detecta avião russo e EUA posicionam encouraçado próximo a Cuba"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "74f8f8a0-4eba-416c-b54e-ae8a4d58e135",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/finlandia-registra-violacao-russa-do-espaco-aereo-enquanto-eua-posicionam-navio--5c8nl",
+    "slug": "finlandia-registra-violacao-russa-do-espaco-aereo-enquanto-eua-posicionam-navio--5c8nl",
+    "tags": [
+     "geo-do-dia",
+     "cat-defesa-militar",
+     "tema-otan",
+     "geo",
+     "mundo-conflito"
+    ],
+    "resumo": "Ministério da Defesa da Finlândia monitorou avião russo e Marinha dos EUA posicionou embarcação próxima a Cuba.",
+    "titulo": "Finlândia registra incidente aéreo com aeronave russa",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / ArtTower",
+    "publicado_em": "2026-12-26T15:30:07.536761+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798283225169_qjf3se_640.jpg",
+    "visualizacoes": 15
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "BUFcxEm8io0",
+     "legenda_en": true,
+     "publica_em": "2026-12-26T18:19:07.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "bi3FoY_t9Dw",
+     "legenda_en": false,
+     "publica_em": "2026-12-26T18:59:07.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-27T13:00:00Z",
+    "es": "2026-12-27T14:00:00Z"
+   }
+  },
+  {
+   "log_id": 38,
+   "dia": "2026-12-26",
+   "tema": "trabalho",
+   "roteiro": {
+    "tags": [
+     "teto MEI 2027",
+     "R$ 81 mil",
+     "Projeto 186/2026",
+     "contratação dois funcionários",
+     "DAS guia única"
+    ],
+    "fecho": {
+     "fala": "Use o teto de R$ 81 mil para planejar 2027, siga o PL 186/2026 e aproveite a contratação de dois funcionários sem risco de desenquadramento.",
+     "tela": "Planeje com o teto real"
+    },
+    "gancho": {
+     "fala": "Há rumores de que o limite suba para R$ 110 mil em 2027, mas a regra oficial ainda fixa o teto em R$ 81 mil.",
+     "tela": "Teto do MEI ainda é R$ 81 mil"
+    },
+    "pontos": [
+     {
+      "fala": "O Ministério confirma que o teto anual segue em R$ 81 mil, equivalente a R$ 6.750 mensais para quem começa no meio do ano.",
+      "tela": "Limite atual do MEI permanece em R$ 81 mil",
+      "destaque": "R$ 81 mil"
+     },
+     {
+      "fala": "O aumento para R$ 110 mil em 2027 e R$ 140 mil em 2028 está no PL 186/2026, ainda em tramitação e pode ser alterado ou não aprovado.",
+      "tela": "Aumento para R$ 110 mil está em projeto de lei",
+      "destaque": "Projeto 186"
+     },
+     {
+      "fala": "A regra já vale: o MEI pode contratar até dois empregados, inclusive cônjuge, filhos ou parentes, com carteira assinada.",
+      "tela": "MEI já pode contratar até dois funcionários",
+      "destaque": "2 funcionários"
+     },
+     {
+      "fala": "Mesmo com mudança de limite, a guia única do DAS segue baseada no salário mínimo, não subindo automaticamente.",
+      "tela": "Guia única mensal não aumenta com o teto",
+      "destaque": "DAS"
+     }
+    ],
+    "descricao": "O teto do MEI continua em R$ 81 mil. O aumento para R$ 110 mil está no Projeto de Lei 186/2026, ainda em tramitação. MEI já pode contratar até dois funcionários. O DAS não sobe só por mudança de limite.",
+    "titulo_youtube": "Teto do MEI 2027: o que vale hoje e o que ainda é proposta"
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "232eabeb-d703-4dd6-96fd-846d4e90ecb7",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/teto-mei-2027-promessa-ou-fato-20261226-emp",
+    "slug": "teto-mei-2027-promessa-ou-fato-20261226-emp",
+    "tags": [],
+    "resumo": "O aumento do teto do MEI para R$ 110 mil em 2027 ainda depende de um projeto em tramitação. Entenda o que já mudou de fato, o que segue valendo e como se preparar sem cair em informação errada.",
+    "titulo": "Teto do MEI em 2027: o que já valeu e o que ainda é promessa",
+    "categoria": "empreendedorismo",
+    "subtitulo": "Sites repetem que você já pode faturar R$ 110 mil. A fonte oficial diz outra coisa - e quem entende a diferença decide melhor.",
+    "capa_credito": "Pixabay / Edar",
+    "publicado_em": "2026-12-26T14:00:00.949036+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798261627876_ss902p_640.jpg",
+    "visualizacoes": 9
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "16x9",
+     "video_id": "BlQO4goF4XI",
+     "publica_em": "2026-12-26T15:29:35.000Z"
+    },
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "9x16",
+     "video_id": "1LW49cUAFbg",
+     "publica_em": "2026-12-26T16:09:35.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-27T15:30:00Z",
+    "es": "2026-12-27T16:30:00Z"
+   }
+  },
+  {
+   "log_id": 37,
+   "dia": "2026-12-26",
+   "tema": "economia",
+   "roteiro": {
+    "tags": [
+     "câmbio",
+     "remessa ao exterior",
+     "taxa PTAX",
+     "dólar R$5,6779",
+     "comparar tarifas",
+     "preço médio",
+     "envio de dinheiro",
+     "custo da transferência"
+    ],
+    "fecho": {
+     "fala": "Monitorar a cotação, comparar tarifas e usar o preço médio são passos simples para garantir que seu dinheiro chegue ao exterior com o menor custo possível.",
+     "tela": "Planeje e economize na remessa"
+    },
+    "gancho": {
+     "fala": "A cotação do dólar está em R$ 5,6779 e pode comer grande parte do seu orçamento ao enviar dinheiro ao exterior.",
+     "tela": "Câmbio alto pesa na sua remessa"
+    },
+    "pontos": [
+     {
+      "fala": "A taxa oficial de câmbio registrada pelo Banco Central foi de R$ 5,6779 por dólar, o que impacta diretamente o custo da sua transferência.",
+      "tela": "Taxa PTAX de venda em 24/12/2026",
+      "destaque": "R$5,6779"
+     },
+     {
+      "fala": "Além da cotação, cada banco ou plataforma cobra taxas de serviço e IOF diferentes, alterando o valor final que chega ao destinatário.",
+      "tela": "Compare custos das instituições",
+      "destaque": "Tarifas"
+     },
+     {
+      "fala": "Se puder esperar, envie o dinheiro em parcelas menores para aproveitar variações favoráveis e reduzir o risco de converter tudo na cotação mais alta.",
+      "tela": "Divida o valor em remessas menores",
+      "destaque": "Preço médio"
+     }
+    ],
+    "descricao": "A taxa oficial de venda do dólar em 24/12/2026 foi de R$ 5,6779. Essa cotação pode reduzir o poder de compra ao enviar recursos ao exterior. Compare as tarifas de bancos e plataformas, pois o IOF e as taxas variam. Divida o valor em remessas menores para usar a estratégia de preço médio e minimizar custos.",
+    "titulo_youtube": "Como o câmbio atual afeta suas remessas ao exterior e 3 dicas para economizar"
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "8d341d17-55de-43bc-993e-634cff81584d",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/remessas-ao-exterior-como-o-cambio-atual-altera-o-envio-de-dinheiro",
+    "slug": "remessas-ao-exterior-como-o-cambio-atual-altera-o-envio-de-dinheiro",
+    "tags": [
+     "tema-extra",
+     "tema-economia"
+    ],
+    "resumo": "Entenda como a cotação oficial da moeda norte-americana impacta o envio de recursos para fora do país e veja três passos para otimizar suas transferências.",
+    "titulo": "Remessas ao exterior: como o câmbio atual altera o envio de dinheiro",
+    "categoria": "dolar-cambio",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / PublicDomainPictures",
+    "publicado_em": "2026-12-26T12:00:00.76118+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798261630228_wv6aa3_640.jpg",
+    "visualizacoes": 11
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "xZ1nUCvJ01A",
+     "legenda_en": true,
+     "publica_em": "2026-12-26T13:23:42.000Z"
+    },
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "7HGm-fvY7Ms",
+     "legenda_en": false,
+     "publica_em": "2026-12-26T14:03:42.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-27T18:00:00Z",
+    "es": "2026-12-27T19:00:00Z"
+   }
+  },
+  {
+   "log_id": 36,
+   "dia": "2026-12-26",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "sono profundo",
+     "como dormir melhor",
+     "insônia",
+     "relaxamento",
+     "saúde",
+     "dormir bem"
+    ],
+    "fecho": {
+     "fala": "O segredo para descansar melhor está em construir pequenas pausas relaxantes ao longo de toda a noite para recuperar noites tranquilas.",
+     "tela": "Pequenas pausas relaxantes garantem um repouso tranquilo"
+    },
+    "gancho": {
+     "fala": "Você fecha os olhos mas a mente continua a mil por hora e o sono simplesmente não vem?",
+     "tela": "Mente a mil na hora de dormir"
+    },
+    "pontos": [
+     {
+      "fala": "Desconecte de telas luminosas pelo menos uma hora antes de deitar. A luz azul dos dispositivos engana o cérebro e bloqueia a sonolência.",
+      "tela": "Desconecte de telas luminosas antes de deitar",
+      "destaque": "Telas"
+     },
+     {
+      "fala": "Crie um ritual de transição com luzes mais baixas e leitura leve no papel para sinalizar que o ritmo externo diminuiu.",
+      "tela": "Crie um ritual de transição com leitura",
+      "destaque": "Ritual"
+     },
+     {
+      "fala": "Pratique respirações lentas e profundas por alguns minutos deitado na cama para diminuir os batimentos cardíacos e afastar preocupações.",
+      "tela": "Pratique respirações lentas na hora de deitar",
+      "destaque": "Respiração"
+     }
+    ],
+    "descricao": "Descubra passos práticos para desacelerar a mente no fim do dia e melhorar a qualidade do repouso. Saiba como evitar a luz azul e criar um ritual de transição. Conteúdo informativo baseado em 3 ações simples para o sono.",
+    "titulo_youtube": "Como resgatar o sono profundo com rotinas simples de relaxamento"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "a2f3f922-cab7-4b32-ae1b-1a952212fde5",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/como-resgatar-o-sono-profundo-com-rotinas-simples-de-relaxamento",
+    "slug": "como-resgatar-o-sono-profundo-com-rotinas-simples-de-relaxamento",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "Descubra passos práticos para desacelerar a mente no fim do dia e melhorar a qualidade do seu repouso de forma natural.",
+    "titulo": "Como resgatar o sono profundo com rotinas simples de relaxamento",
+    "categoria": "medicina-natural",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / StockSnap",
+    "publicado_em": "2026-12-26T10:00:00.623411+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798085250652_ev3dqf_640.jpg",
+    "visualizacoes": 10
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "TMls4FOdzHE",
+     "legenda_en": true,
+     "publica_em": "2026-12-26T11:25:11.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "_6CG_Ysnd_w",
+     "legenda_en": false,
+     "publica_em": "2026-12-26T12:05:11.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-27T20:00:00Z",
+    "es": "2026-12-27T21:15:00Z"
+   }
+  },
+  {
+   "log_id": 34,
+   "dia": "2026-12-25",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "EUA",
+     "Cuba",
+     "Brasil",
+     "militar",
+     "tensão",
+     "crise humanitária",
+     "exercícios militares",
+     "política externa",
+     "relações internacionais",
+     "América Latina"
+    ],
+    "fecho": {
+     "fala": "A decisão americana e a reação brasileira elevam a tensão nas relações entre os países da América.",
+     "tela": "Tensão aumenta na região"
+    },
+    "gancho": {
+     "fala": "EUA podem decidir ação militar contra Cuba em duas semanas, enquanto Brasil repudia a ameaça.",
+     "tela": "EUA podem agir contra Cuba"
+    },
+    "pontos": [
+     {
+      "fala": "Donald Trump disse que vai avaliar se é necessária intervenção militar em Cuba dentro desse prazo.",
+      "tela": "Decisão nos próximos 2 semanas",
+      "destaque": "2 semanas"
+     },
+     {
+      "fala": "A população cubana já enfrenta grave crise humanitária, agravada pela pressão externa.",
+      "tela": "Cuba vive crise humanitária",
+      "destaque": "crise"
+     },
+     {
+      "fala": "Exercícios militares dos EUA nas águas cubanas alimentam especulações sobre uma possível intervenção.",
+      "tela": "Exercícios americanos perto de Cuba",
+      "destaque": "exercício"
+     },
+     {
+      "fala": "O governo brasileiro classificou as falas de Washington como incompatíveis com a diplomacia regional.",
+      "tela": "Brasil repudia declarações",
+      "destaque": "repúdio"
+     }
+    ],
+    "descricao": "Donald Trump indica que decidirá em até duas semanas sobre possível ação militar em Cuba. A população cubana enfrenta crise humanitária. Exercícios americanos nas águas cubanas aumentam as especulações. O Brasil repudia as declarações dos EUA, chamando-as de incompatíveis com a diplomacia regional.",
+    "titulo_youtube": "EUA avaliam ação militar contra Cuba; Brasil repudia declarações"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "083a0040-868e-4bea-b988-f6c5d802dde4",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/eua-avaliam-acao-militar-contra-cuba-enquanto-brasil-repudia-ameacas-679ed",
+    "slug": "eua-avaliam-acao-militar-contra-cuba-enquanto-brasil-repudia-ameacas-679ed",
+    "tags": [
+     "geo-do-dia",
+     "tema-eua",
+     "geo",
+     "mundo-conflito",
+     "cat-estados-unidos",
+     "comunicado-oficial"
+    ],
+    "resumo": "Presidentes dos EUA e Brasil trocam acusações enquanto Washington avalia possível intervenção militar em Cuba nas próximas duas semanas, segundo veículos internacionais.",
+    "titulo": "EUA ponderam ação militar contra Cuba, Brasil repudia declarações",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / Military_Material",
+    "publicado_em": "2026-12-25T15:00:06.312867+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798171632255_c05r8n_640.jpg",
+    "visualizacoes": 10
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "Ota4X555g1s",
+     "legenda_en": true,
+     "publica_em": "2026-12-25T17:23:20.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "7Ya97texy14",
+     "legenda_en": false,
+     "publica_em": "2026-12-25T18:03:20.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-28T13:00:00Z",
+    "es": "2026-12-28T14:00:00Z"
+   }
+  },
+  {
+   "log_id": 33,
+   "dia": "2026-12-25",
+   "tema": "economia",
+   "roteiro": {
+    "tags": [
+     "cafe",
+     "mercado internacional",
+     "commodities",
+     "supermercado",
+     "orcamento domestico",
+     "economia"
+    ],
+    "fecho": {
+     "fala": "Pesquise marcas alternativas e ajuste a quantidade comprada mensalmente. Conhecer a dinâmica das commodities ajuda a antecipar movimentos e protege o seu poder de compra.",
+     "tela": "Proteja seu poder de compra no dia a dia"
+    },
+    "gancho": {
+     "fala": "Você percebeu que o pacote de café subiu de preço no supermercado? Essa alta diária tem relação direta com o mercado internacional de commodities.",
+     "tela": "Preço do café no mercado internacional"
+    },
+    "pontos": [
+     {
+      "fala": "O preço do café é definido globalmente com base na oferta e na demanda, além de ser cotado em dólar, unindo a produção agrícola às variações do câmbio.",
+      "tela": "Preço definido pela oferta, demanda e dólar",
+      "destaque": "Câmbio"
+     },
+     {
+      "fala": "Quando ocorrem quebras de safra nos principais países produtores ou gargalos logísticos, a matéria-prima encarece para a indústria e chega mais cara ao consumidor.",
+      "tela": "Matéria-prima encarece para a indústria",
+      "destaque": "Indústria"
+     },
+     {
+      "fala": "Monitore os preços por quilo ou grama antes de comprar. Embalagens menores ou reduções no peso podem mascarar o aumento real do produto.",
+      "tela": "Monitore os preços por quilo ou grama",
+      "destaque": "Preços"
+     }
+    ],
+    "descricao": "Entenda como as cotações globais do café impactam o seu orçamento no supermercado. Saiba por que o preço é cotado em dólar e veja ações práticas para se planejar diante das oscilações. Proteja o seu poder de compra no dia a dia com orientações claras.",
+    "titulo_youtube": "Como o preço do café no mercado internacional afeta o seu bolso"
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "2db4b781-d76c-4bd3-903a-9b8346199e85",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/preco-do-cafe-no-mercado-internacional-afeta-o-bolso-do-consumidor",
+    "slug": "preco-do-cafe-no-mercado-internacional-afeta-o-bolso-do-consumidor",
+    "tags": [
+     "tema-extra",
+     "tema-economia"
+    ],
+    "resumo": "Entenda como as cotações globais do café impactam o seu orçamento no supermercado e saiba como se planejar diante das oscilações da commodity.",
+    "titulo": "Preço do café no mercado internacional afeta o bolso do consumidor",
+    "categoria": "commodities",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / PublicDomainPictures",
+    "publicado_em": "2026-12-25T12:00:00.755114+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798175230752_hca3uk_640.jpg",
+    "visualizacoes": 11
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "xUsmcwnX-kc",
+     "legenda_en": true,
+     "publica_em": "2026-12-25T13:30:53.000Z"
+    },
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "8RQE7pNcc9Q",
+     "legenda_en": false,
+     "publica_em": "2026-12-25T14:10:53.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-28T15:30:00Z",
+    "es": "2026-12-28T16:30:00Z"
+   }
+  },
+  {
+   "log_id": 32,
+   "dia": "2026-12-25",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "energia",
+     "foco",
+     "rotina",
+     "bem estar",
+     "trabalho",
+     "produtividade",
+     "saude"
+    ],
+    "fecho": {
+     "fala": "Com pequenos ajustes na rotina e respeito aos limites do corpo, é possível atravessar as tardes com clareza e energia equilibrada.",
+     "tela": "Atravesse as tardes com clareza e energia equilibrada"
+    },
+    "gancho": {
+     "fala": "Sua bateria acaba no meio do expediente e o cansaço toma conta do seu dia. Saiba como recuperar o foco sem soluções extremas.",
+     "tela": "Falta de energia na tarde"
+    },
+    "pontos": [
+     {
+      "fala": "Faça uma pausa visual e física de cinco minutos a cada noventa minutos trabalhados, levantando-se da cadeira e olhando para um ponto distante.",
+      "tela": "Faça uma pausa a cada noventa minutos",
+      "destaque": "Noventa"
+     },
+     {
+      "fala": "Ajuste a sua hidratação e faça um lanche leve composto por proteínas e fibras no meio da manhã, em vez de esperar a fome intensa da tarde.",
+      "tela": "Ajuste sua hidratação e faça lanche leve",
+      "destaque": "Fibras"
+     },
+     {
+      "fala": "Exponha-se à luz natural por alguns minutos logo após o almoço, fazendo uma breve caminhada ao ar livre se possível para despertar os sentidos.",
+      "tela": "Exponha-se à luz natural após o almoço",
+      "destaque": "Luz"
+     }
+    ],
+    "descricao": "Descubra ajustes simples na rotina diária para manter a clareza mental e a disposição estáveis durante o período da tarde. O conteúdo traz orientações práticas para o seu dia a dia. Material informativo produzido pela Redação da Rede Global de Comunicação.",
+    "titulo_youtube": "Como recuperar a energia e o foco nas tardes de 2026"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "7121f9d9-f8ad-4e75-892d-65549e0d846b",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/como-recuperar-a-energia-e-o-foco-nas-tardes-de-2026",
+    "slug": "como-recuperar-a-energia-e-o-foco-nas-tardes-de-2026",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "Aprenda ajustes simples na rotina diária para manter a clareza mental e a disposição estáveis durante o período da tarde, sem recorrer a soluções extremas.",
+    "titulo": "Como recuperar a energia e o foco nas tardes de 2026",
+    "categoria": "biohacking-performance",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / freephotocc",
+    "publicado_em": "2026-12-25T10:00:00.780251+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798088842834_itjxzc_640.jpg",
+    "visualizacoes": 10
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "UVM4obayKS0",
+     "legenda_en": true,
+     "publica_em": "2026-12-25T11:21:39.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "_utvvgs3HWg",
+     "legenda_en": false,
+     "publica_em": "2026-12-25T12:01:39.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-28T18:00:00Z",
+    "es": "2026-12-28T19:00:00Z"
+   }
+  },
+  {
+   "log_id": 28,
+   "dia": "2026-12-24",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "petroleiros",
+     "Estreito de Ormuz",
+     "minas marinhas",
+     "tensao regional",
+     "economia brasileira"
+    ],
+    "fecho": {
+     "fala": "Sera fundamental observar a evolucao do trafego maritimo no Golfo e novos comunicados oficiais das partes envolvidas nos proximos dias.",
+     "tela": "Vigilancia maritima e atencao aos precos"
+    },
+    "gancho": {
+     "fala": "Quatro navios petroleiros foram atingidos por minas marinhas no Estreito de Ormuz. O episodio eleva a tensao regional e preocupa mercados globais.",
+     "tela": "Petroleiros atingidos no Estreito de Ormuz"
+    },
+    "pontos": [
+     {
+      "fala": "Segundo a Al Jazeera, quatro petroleiros foram atingidos por minas marinhas no Estreito de Ormuz, intensificando as hostilidades na regiao.",
+      "tela": "Quatro petroleiros atingidos por minas marinhas",
+      "destaque": "Minas"
+     },
+     {
+      "fala": "A mesma coalizao liderada pela Arabia Saudita abatesu quatro drones lancados pelos Houthis contra Riyadh, demonstrando escalada de confrontos.",
+      "tela": "Coalizao saudita derruba quatro drones",
+      "destaque": "Drones"
+     },
+     {
+      "fala": "As interrupcoes no trafego de petroleiros podem gerar variacoes nos precos internacionais de combustiveis, afetando indiretamente a economia brasileira.",
+      "tela": "Variacoes nos precos internacionais de combustiveis",
+      "destaque": "Economia"
+     }
+    ],
+    "descricao": "Quatro petroleiros foram atingidos por minas marinhas no Estreito de Ormuz. O episodio intensifica as hostilidades regionais e pode impactar os precos de combustiveis. Acompanhe a evolucao do trafego maritimo e os desdobramentos oficiais.",
+    "titulo_youtube": "Petroleiros atingidos por minas no Estreito de Ormuz elevam tensao"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "4e70a533-5662-468d-9050-dfd8ea8242ef",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/conflito-no-estreito-de-ormuz-e-mobilizacao-regional-escalam-tensoes-no-oriente--jzdpw",
+    "slug": "conflito-no-estreito-de-ormuz-e-mobilizacao-regional-escalam-tensoes-no-oriente--jzdpw",
+    "tags": [
+     "cat-oriente-medio",
+     "geo-do-dia",
+     "geo",
+     "mundo-conflito",
+     "urgente",
+     "tema-ira"
+    ],
+    "resumo": "Al Jazeera reportou que quatro navios petroleiros foram atingidos por minas no Estreito de Ormuz, enquanto uma coalizão saudita derrubou drones houthis; o episódio pode impactar preços de energia e demanda vigilância marítima.",
+    "titulo": "Petroleiros atingidos por minas no Estreito de Ormuz elevam tensão regional",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / lvlaomi",
+    "publicado_em": "2026-12-24T12:00:19.462853+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798085266391_1ye9sx_640.jpg",
+    "visualizacoes": 20
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "6xjSsY95b1U",
+     "legenda_en": true,
+     "publica_em": "2026-12-24T17:56:39.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "GFfuS-HoPrU",
+     "legenda_en": false,
+     "publica_em": "2026-12-24T18:36:39.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-28T20:00:00Z",
+    "es": "2026-12-28T21:15:00Z"
+   }
+  },
+  {
+   "log_id": 26,
+   "dia": "2026-12-24",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "ultraprocessados",
+     "The Lancet",
+     "Carlos Monteiro",
+     "saude",
+     "alimentacao",
+     "OPAS",
+     "industria"
+    ],
+    "fecho": {
+     "fala": "Ate que ponto voce questiona quem decide que esses produtos continuam presentes e baratos no seu dia a dia.",
+     "tela": "Quem decide o que fica barato"
+    },
+    "gancho": {
+     "fala": "A culpa nao e da sua forca de vontade. A maior revista medica do mundo aponta outro culpado.",
+     "tela": "Ultraprocessados travam no seu prato"
+    },
+    "pontos": [
+     {
+      "fala": "Publicada em novembro de 2025, a serie da The Lancet liderada pelo brasileiro Carlos Monteiro liga os ultraprocessados a danos nos principais sistemas do corpo.",
+      "tela": "Serie aponta danos nos sistemas do corpo",
+      "destaque": "The Lancet"
+     },
+     {
+      "fala": "O estudo aponta o poder politico e economico da industria alimenticia como a maior barreira para mudar o cenario que chega as prateleiras.",
+      "tela": "Poder economico e a maior barreira",
+      "destaque": "Industria"
+     },
+     {
+      "fala": "A versao em portugues foi divulgada pela Organizacao Pan Americana da Saude em quatro de dezembro de dois mil e vinte e cinco.",
+      "tela": "Versao em portugues divulgada em dezembro",
+      "destaque": "OPAS"
+     }
+    ],
+    "descricao": "A revista medica The Lancet aponta que o consumo de alimentos ultraprocessados esta ligado a danos nos principais sistemas do corpo. O estudo liderado por Carlos Monteiro revela que o poder economico da industria e a maior barreira para a mudanca. A versao em portugues foi divulgada pela Organizacao Pan Americana da Saude em dezembro de 2025.",
+    "titulo_youtube": "Ultraprocessados: o poder da industria e a barreira na sua saude"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "5442b643-17b2-48c6-9527-618fda615b72",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/a-industria-alimenticia-impede-que-o-ultraprocessado-saia-do-seu-prato",
+    "slug": "a-industria-alimenticia-impede-que-o-ultraprocessado-saia-do-seu-prato",
+    "tags": [
+     "serie-o-que-nao-te-contaram",
+     "tom-investigativo",
+     "formato-ensaio",
+     "pauta-5"
+    ],
+    "resumo": "A série da The Lancet (nov/2025), liderada pelo brasileiro Carlos Monteiro, liga os ultraprocessados a danos nos principais sistemas do corpo e aponta o poder da indústria como a maior barreira para mudar.",
+    "titulo": "Ultraprocessados: se o problema não é a sua força de vontade, quem trava a mudança?",
+    "categoria": "nutricao",
+    "subtitulo": "A maior revista médica do mundo aponta o poder político e econômico da indústria como a maior barreira. O que isso quer dizer para o seu prato?",
+    "capa_credito": "Pixabay / DWilliam",
+    "publicado_em": "2026-12-24T16:44:15.853898+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798135630364_mjxxjm_640.jpg",
+    "visualizacoes": 13
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "DJbZ1bM79eA",
+     "legenda_en": true,
+     "publica_em": "2026-12-24T17:13:47.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "JS3zPI9Vqn8",
+     "legenda_en": false,
+     "publica_em": "2026-12-24T17:53:47.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-29T13:00:00Z",
+    "es": "2026-12-29T14:00:00Z"
+   }
+  },
+  {
+   "log_id": 25,
+   "dia": "2026-12-24",
+   "tema": "trabalho",
+   "roteiro": {
+    "tags": [
+     "reciclagem",
+     "cooperativas",
+     "renda",
+     "capacitação",
+     "venda direta",
+     "contratos municipais",
+     "infraestrutura",
+     "gestão financeira",
+     "qualificação profissional",
+     "sustentabilidade"
+    ],
+    "fecho": {
+     "fala": "Investimento em galpões, assessoria técnica e diálogo com empresas são os pilares para expandir esse modelo de qualificação e organização coletiva.",
+     "tela": "Modelo pode ser replicado nacionalmente"
+    },
+    "gancho": {
+     "fala": "Catadores trocam triagem manual por linhas automatizadas e veem a renda dobrar em poucos meses.",
+     "tela": "Cooperativas dobram renda"
+    },
+    "pontos": [
+     {
+      "fala": "A substituição da triagem manual por equipamentos automatizados, operados por profissionais certificados, eleva a eficiência e permite venda direta para as fábricas.",
+      "tela": "Operação de máquinas certificadas aumenta produtividade",
+      "destaque": "Renda dobrada"
+     },
+     {
+      "fala": "Com a venda coletiva e direta às indústrias, os cooperados deixam de depender de intermediários, reforçando o poder de negociação e ampliando a margem de lucro.",
+      "tela": "Eliminação dos atravessadores aumenta margem",
+      "destaque": "Venda direta"
+     },
+     {
+      "fala": "A formalização de contratos de coleta com prefeituras assegura receita fixa, permitindo acesso a direitos trabalhistas, previdência e linhas de crédito.",
+      "tela": "Contratos municipais garantem receita mensal",
+      "destaque": "Contrato fixo"
+     }
+    ],
+    "descricao": "Catadores passam de triagem manual a linhas automatizadas, dobrando a renda. A venda direta elimina intermediários e aumenta a margem de lucro. Contratos com prefeituras garantem receita fixa. Investimento em infraestrutura e assessoria técnica são essenciais para replicar o modelo.",
+    "titulo_youtube": "Cooperativas de reciclagem dobram renda com capacitação e venda direta"
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "f3d55e15-34fd-470b-a244-d9610570498a",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cooperativas-de-reciclagem-dobram-renda-com-requalificacao",
+    "slug": "cooperativas-de-reciclagem-dobram-renda-com-requalificacao",
+    "tags": [],
+    "resumo": "Modelo de capacitação técnica em parceria com universidades transforma rotina de catadores e garante estabilidade financeira no setor de materiais recicláveis.",
+    "titulo": "Cooperativas de reciclagem dobram renda com requalificação",
+    "categoria": "trabalho",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / blickpixel",
+    "publicado_em": "2026-12-24T14:00:00.295627+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798085248133_zqwfig_640.jpg",
+    "visualizacoes": 13
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "oapnyo6PjOE",
+     "legenda_en": true,
+     "publica_em": "2026-12-24T15:29:51.000Z"
+    },
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "mF7hoB1vH38",
+     "legenda_en": false,
+     "publica_em": "2026-12-24T16:09:51.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-29T15:30:00Z",
+    "es": "2026-12-29T16:30:00Z"
+   }
+  },
+  {
+   "log_id": 23,
+   "dia": "2026-12-23",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "Russia",
+     "Ucrania",
+     "Tregua",
+     "Natal",
+     "Noticias"
+    ],
+    "fecho": {
+     "fala": "A trégua de Natal mediada pelos Estados Unidos começa nesta quarta-feira conforme fontes internacionais.",
+     "tela": "Trégua inicia após mediação internacional"
+    },
+    "gancho": {
+     "fala": "Ataques russos nas primeiras horas de 23 de dezembro mataram civis incluindo vítimas em Kiev e Zaporizhzhia.",
+     "tela": "Ataques russos matam civis"
+    },
+    "pontos": [
+     {
+      "fala": "Bombardeios intensos deixaram dois mortos em Kiev, sete em Zaporizhzhia e um na região de Dnipropetrovsk.",
+      "tela": "Dez mortes confirmadas em ataques recentes",
+      "destaque": "Dez"
+     },
+     {
+      "fala": "As partes concordaram em três cessar-fogos de curta duração para Natal, Ano Novo e Natal Ortodoxo com início nesta quarta-feira após mediação dos Estados Unidos.",
+      "tela": "Mediação americana viabiliza cessar-fogo",
+      "destaque": "Estados Unidos"
+     },
+     {
+      "fala": "Especialistas alertam que a efetividade da trégua depende da disciplina das forças no terreno e violações podem comprometer as próximas pausas.",
+      "tela": "Efetividade da trégua depende das forças",
+      "destaque": "Drisciplina"
+     }
+    ],
+    "descricao": "Ataques russos matam civis em Kiev e Zaporizhzhia antes da trégua de Natal. O cessar-fogo mediado pelos Estados Unidos começa nesta quarta-feira. Especialistas alertam sobre a importância da disciplina no terreno.",
+    "titulo_youtube": "Trégua de Natal entre Rússia e Ucrânia inicia após ataques"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "dc1c8b21-ea63-4056-a6c6-feda087ac5f1",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ceasefire-de-natal-avanca-em-meio-a-ultimos-ataques-russos-na-ucrania-m61ky",
+    "slug": "ceasefire-de-natal-avanca-em-meio-a-ultimos-ataques-russos-na-ucrania-m61ky",
+    "tags": [
+     "geo-do-dia",
+     "geo",
+     "cat-diplomacia",
+     "mundo-conflito",
+     "tema-diplomacia"
+    ],
+    "resumo": "Ataques russos matam civis em Kiev e Zaporizhzhia; cessar‑fogo de Natal, mediado pelos EUA, começa nesta quarta‑feira, segundo fontes internacionais.",
+    "titulo": "Trégua de Natal entre Rússia e Ucrânia inicia após ataques que mataram civis",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / Engin_Akyurt",
+    "publicado_em": "2026-12-23T15:00:05.442015+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798024024086_pcst1v_640.jpg",
+    "visualizacoes": 8
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "-1ZneFycIMY",
+     "legenda_en": true,
+     "publica_em": "2026-12-23T17:21:19.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "vCNwJMYx7dM",
+     "legenda_en": false,
+     "publica_em": "2026-12-23T18:01:19.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-29T18:00:00Z",
+    "es": "2026-12-29T19:00:00Z"
+   }
+  },
+  {
+   "log_id": 22,
+   "dia": "2026-12-23",
+   "tema": "economia",
+   "roteiro": {
+    "tags": [
+     "dolar",
+     "economia",
+     "cambio",
+     "banco central",
+     "inflacao",
+     "ipca",
+     "mercado financeiro"
+    ],
+    "fecho": {
+     "fala": "A alta do dólar reduz o poder de compra das famílias, criando um cenário de ganhadores e perdedores na economia brasileira.",
+     "tela": "Consumidores perdem poder de compra"
+    },
+    "gancho": {
+     "fala": "O dólar comercial fechou a semana em R$ 5,6635, segundo o Banco Central, um nível que não se via desde o início de 2023.",
+     "tela": "Dólar em alta atinge R$ 5,66"
+    },
+    "pontos": [
+     {
+      "fala": "Para os exportadores brasileiros, o cenário é favorável com recebimentos mais robustos, ampliando margens e permitindo investimentos em expansão.",
+      "tela": "Exportadores brasileiros ampliam margens de lucro",
+      "destaque": "Exportadores"
+     },
+     {
+      "fala": "Importadores de bens de consumo e tecnologia enfrentam custos maiores. Pequenos varejistas sem proteção cambial repassam os aumentos ao cliente final.",
+      "tela": "Importadores e pequenos varejistas enfrentam custos altos",
+      "destaque": "Importadores"
+     },
+     {
+      "fala": "O repasse de preços eleva a inflação medida pelo IPCA, que está em 4,82% nos últimos doze meses, segundo o Banco Central.",
+      "tela": "Inflação do IPCA chega a 4,82%",
+      "destaque": "IPCA em 4,82%"
+     }
+    ],
+    "descricao": "O dólar comercial fechou a semana cotado a R$ 5,6635, o maior nível desde o início de 2023. A alta beneficia exportadores e instituições financeiras, mas pressiona custos. Consumidores e pequenos varejistas enfrentam alta nos preços e perda de poder de compra.",
+    "titulo_youtube": "Câmbio em alta: quem lucra e quem sente o aperto com o dólar a R$ 5,66"
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "6222fea6-3c18-4b38-bc0f-0e90dff6a7d4",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cambio-em-alta-quem-lucra-e-quem-sente-o-aperto-com-o-dolar-a-r-5-66",
+    "slug": "cambio-em-alta-quem-lucra-e-quem-sente-o-aperto-com-o-dolar-a-r-5-66",
+    "tags": [
+     "tema-extra",
+     "tema-economia"
+    ],
+    "resumo": "O dólar PTAX de R$ 5,6635 pressiona os preços de importados, beneficia exportadores e cria oportunidades para negócios de hedge, enquanto os consumidores e pequenos varejistas veem o custo de vida subir.",
+    "titulo": "Câmbio em alta: quem lucra e quem sente o aperto com o dólar a R$ 5,66",
+    "categoria": "economia",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / PublicDomainPNG",
+    "publicado_em": "2026-12-23T12:00:00.371317+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798157400877_jxs9jf_640.jpg",
+    "visualizacoes": 12
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "a7xNLEDVNuo",
+     "legenda_en": true,
+     "publica_em": "2026-12-23T13:24:56.000Z"
+    },
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "kpZ2pKtl4Sc",
+     "legenda_en": false,
+     "publica_em": "2026-12-23T14:04:56.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-29T20:00:00Z",
+    "es": "2026-12-29T21:15:00Z"
+   }
+  },
+  {
+   "log_id": 21,
+   "dia": "2026-12-23",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "Anvisa",
+     "Fitoterápicos",
+     "Chá medicinal",
+     "Hortelã",
+     "Espinheira santa",
+     "Guaco",
+     "Infusão",
+     "Decocção",
+     "Uso seguro",
+     "Plantas medicinais"
+    ],
+    "fecho": {
+     "fala": "Com a nova bula você conhece o método certo para cada planta, evita desperdício e reduz riscos. Consulte um profissional e aproveite o chá tradicional de forma segura no seu dia a dia.",
+     "tela": "Use a regra oficial e beba com segurança"
+    },
+    "gancho": {
+     "fala": "A Anvisa publicou a terceira edição do Formulário de Fitoterápicos, trazendo um documento público que indica como preparar cada planta medicinal para uso doméstico.",
+     "tela": "Chá caseiro tem bula oficial"
+    },
+    "pontos": [
+     {
+      "fala": "Para folhas macias, despeje água fervente, tampe e deixe de 5 a 10 minutos. É o método indicado para a hortelã‑pimenta, que auxilia na digestão.",
+      "tela": "Folhas macias como hortelã usam infusão",
+      "destaque": "Infusão"
+     },
+     {
+      "fala": "Para partes rígidas, como casca ou raiz, use decocção: ferva a planta com água. É o método recomendado para a espinheira‑santa.",
+      "tela": "Partes duras como raiz pedem decocção",
+      "destaque": "Decocção"
+     },
+     {
+      "fala": "O guaco, expectorante tradicional, pode interagir com anticoagulantes. A bula alerta para uso cuidadoso e recomenda consulta profissional antes do chá.",
+      "tela": "Guaco tem atenção especial",
+      "destaque": "Guaco"
+     }
+    ],
+    "descricao": "A Anvisa publicou a 3ª edição do Formulário de Fitoterápicos, trazendo regras oficiais para preparar chás caseiros. Descubra o método correto de infusão e decocção e veja cuidados especiais com o guaco. Saiba como usar a nova bula para beber com segurança.",
+    "titulo_youtube": "Chá caseiro tem bula oficial: como preparar hortelã, espinheira‑santa e guaco"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "97cc1b50-c49b-4bb0-936d-f8d7a39fc6ef",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cha-popular-ganhou-bula-oficial-anvisa-20261222-fito",
+    "slug": "cha-popular-ganhou-bula-oficial-anvisa-20261222-fito",
+    "tags": [],
+    "resumo": "A nova edição do Formulário de Fitoterápicos da Farmacopeia Brasileira padroniza o preparo de plantas medicinais. O que a regra oficial diz sobre a infusão, a decocção e três plantas úteis no verão.",
+    "titulo": "Seu chá caseiro ganhou uma bula oficial - e isso muda o que você bebe",
+    "categoria": "fitoterapia",
+    "subtitulo": "A Anvisa acaba de atualizar o livro que diz como preparar planta medicinal no Brasil. Entenda o que isso significa na sua cozinha - e três chás com respaldo.",
+    "capa_credito": "Pixabay / Mareefe",
+    "publicado_em": "2026-12-23T10:00:00.403442+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797944824230_xe9jvx_640.jpg",
+    "visualizacoes": 18
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "PIN6UR75MjQ",
+     "legenda_en": true,
+     "publica_em": "2026-12-23T11:33:30.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "JhwbmppNxfc",
+     "legenda_en": false,
+     "publica_em": "2026-12-23T12:13:30.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-30T13:00:00Z",
+    "es": "2026-12-30T14:00:00Z"
+   }
+  },
+  {
+   "log_id": 19,
+   "dia": "2026-12-22",
+   "tema": "economia",
+   "roteiro": {
+    "tags": [
+     "FAO",
+     "preços alimentos",
+     "fome aguda",
+     "estoques cereais",
+     "focos de fome",
+     "El Niño",
+     "fertilizantes",
+     "crise alimentar",
+     "sinal de risco",
+     "alimentação global"
+    ],
+    "fecho": {
+     "fala": "Três dos quatro sinais melhoraram – preço, fertilizante e estoques – mas a fome aguda permanece alta e o El Niño traz novo risco, exigindo vigilância constante.",
+     "tela": "Risco persiste, acompanhe os indicadores"
+    },
+    "gancho": {
+     "fala": "O índice de preços de alimentos da FAO caiu para 132 pontos, mas o número de focos de fome subiu para 16, alerta a FAO e o PMA.",
+     "tela": "Fome global: preços caem, focos aumentam"
+    },
+    "pontos": [
+     {
+      "fala": "Em novembro de 2026 o Food Price Index da FAO chegou a 132 pontos, queda de 1,3% em relação a outubro, puxada pelo açúcar e pelos cereais.",
+      "tela": "Preço de alimentos recua para 132 pontos",
+      "destaque": "132 pts"
+     },
+     {
+      "fala": "O alerta Hunger Hotspots mostrou que, de dezembro de 2026 a maio de 2027, os focos críticos de fome passaram de 13 para 16, com Sudão, Sudão do Sul, Somália, norte da Nigéria e Iêmen entre os mais graves.",
+      "tela": "Focos de fome aumentam para 16",
+      "destaque": "16 focos"
+     },
+     {
+      "fala": "A FAO elevou a previsão de estoques mundiais de cereais para 979,9 milhões de toneladas, cerca de 32,9% do consumo anual, o maior nível já registrado.",
+      "tela": "Estoques de cereais batem recorde",
+      "destaque": "979,9 Mt"
+     }
+    ],
+    "descricao": "O índice de preços de alimentos da FAO recuou para 132 pontos. Os estoques mundiais de cereais atingem recorde de 979,9 milhões de toneladas. Contudo, os focos críticos de fome aumentam para 16, impulsionados por conflitos e El Niño. Três dos quatro indicadores melhoram, mas a ameaça de fome persiste.",
+    "titulo_youtube": "Termômetro da Fome: preços caem, estoques recorde, focos de fome sobem"
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "a74be79b-63f9-4e19-9570-ce7fedfa909f",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/termometro-da-fome-2026-12",
+    "slug": "termometro-da-fome-2026-12",
+    "tags": [
+     "termometro-da-fome",
+     "fome",
+     "fao",
+     "fertilizantes",
+     "graos",
+     "seguranca-alimentar",
+     "el-nino"
+    ],
+    "resumo": "O índice de preços de alimentos da FAO caiu pelo segundo mês, para 132 pontos; os fertilizantes recuaram 5,6% e os estoques de cereais devem bater recorde de 979,9 milhões de toneladas. A fome aguda segue em 266 milhões, e o alerta da FAO e do PMA subiu de 13 para 16 os focos de fome. Uma leitura de risco, não uma previsão.",
+    "titulo": "Termômetro da Fome: preços e adubo recuam, estoques batem recorde, mas os focos de fome aumentam",
+    "categoria": "economia",
+    "subtitulo": "Edição de dezembro de 2026: três dos quatro sinais melhoraram",
+    "capa_credito": "Pixabay / KaiPilger",
+    "publicado_em": "2026-12-21T12:15:40.258846+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910931841_n66m1p_640.jpg",
+    "visualizacoes": 11
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "16x9",
+     "video_id": "bS3VBFnv_jQ",
+     "publica_em": "2026-12-23T00:07:57.000Z"
+    },
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "9x16",
+     "video_id": "25QiCCBA0DA",
+     "publica_em": "2026-12-23T00:47:57.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-30T15:30:00Z",
+    "es": "2026-12-30T16:30:00Z"
+   }
+  },
+  {
+   "log_id": 18,
+   "dia": "2026-12-22",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "Israel",
+     "Gaza",
+     "França",
+     "Líbano",
+     "ONU",
+     "ajuda humanitária",
+     "Macron",
+     "Gallant",
+     "Trump",
+     "conflito"
+    ],
+    "fecho": {
+     "fala": "Com os bombardeios em curso, a comunidade internacional discute intervenções e recursos para aliviar a crise humanitária.",
+     "tela": "Conflitos e ajuda humanitária em foco"
+    },
+    "gancho": {
+     "fala": "Israel intensifica bombardeios em Gaza, matando sete, enquanto a França propõe missão multinacional no Líbano.",
+     "tela": "Israel intensifica bombardeios e França propõe missão"
+    },
+    "pontos": [
+     {
+      "fala": "Bombardeios israelenses em Gaza deixaram sete vítimas, incluindo um menor em prédio da ONU, segundo a BBC Middle East.",
+      "tela": "Sete pessoas morreram em ataque israelense",
+      "destaque": "Sete mortos"
+     },
+     {
+      "fala": "Macron propôs missão multinacional no Líbano e pediu retirada de Israel do sul libanês durante visita às tropas da ONUIFIL.",
+      "tela": "Macron propõe missão no Líbano",
+      "destaque": "Macron"
+     },
+     {
+      "fala": "Coordenador da ONU alertou que Gaza e Cisjordânia precisam de US$ 4,6 bi em ajuda humanitária, reforçando a urgência de rotas seguras.",
+      "tela": "Necessidade de US$ 4,6 bilhões",
+      "destaque": "4,6 bilhões"
+     },
+     {
+      "fala": "Defesa israelense Yoav Gallant encontrou Trump nos EUA, fora da Casa Branca, para buscar apoio ao esforço militar.",
+      "tela": "Encontro de Gallant e Trump",
+      "destaque": "Encontro"
+     }
+    ],
+    "descricao": "Israel realizou novos bombardeios em Gaza, matando sete pessoas, inclusive um menor em prédio da ONU. O ministro da Defesa Yoav Gallant encontrou-se com Donald Trump nos EUA. Na mesma semana, o presidente francês Emmanuel Macron sugeriu uma missão multinacional no Líbano e pediu a retirada de Israel do sul libanês. A ONU alerta que Gaza e a Cisjordânia precisam de 4,6 bilhões de dólares em ajuda humanitária.",
+    "titulo_youtube": "Israel intensifica bombardeios em Gaza e França propõe missão no Líbano"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "32059f39-43f9-425b-95d5-704c76487b6c",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/israel-intensifica-ataques-em-gaza-enquanto-franca-pressiona-retirada-no-sul-do--s66o7",
+    "slug": "israel-intensifica-ataques-em-gaza-enquanto-franca-pressiona-retirada-no-sul-do--s66o7",
+    "tags": [
+     "geo-do-dia",
+     "cat-israel-palestina",
+     "geo",
+     "mundo-conflito",
+     "comunicado-oficial",
+     "tema-israel"
+    ],
+    "resumo": "Israel realizou novos bombardeios em Gaza, alegando alvo de combatentes do Hamas; ao mesmo tempo, a França sugeriu missão multinacional no Líbano. As reações dos EUA, da ONU e as implicações regionais são analisadas.",
+    "titulo": "Israel intensifica bombardeios em Gaza, enquanto França propõe missão no Líbano",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / TheDigitalArtist",
+    "publicado_em": "2026-12-22T22:10:10.844281+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797973634721_557mis_640.jpg",
+    "visualizacoes": 17
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "video_id": "yGMjsib34qA",
+     "publica_em": "2026-12-22T23:26:35.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "video_id": "KAhKNhQxPaw",
+     "publica_em": "2026-12-23T00:06:35.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-30T18:00:00Z",
+    "es": "2026-12-30T19:00:00Z"
+   }
+  },
+  {
+   "log_id": 16,
+   "dia": "2026-12-22",
+   "tema": "trabalho",
+   "roteiro": {
+    "tags": [
+     "emprestimo",
+     "portabilidade de credito",
+     "open finance",
+     "banco central",
+     "consignado inss"
+    ],
+    "fecho": {
+     "fala": "A portabilidade legítima é feita direto no aplicativo do banco, sem intermediários ou ligações pedindo senhas.",
+     "tela": "Desconfie de ligações de intermediários"
+    },
+    "gancho": {
+     "fala": "Trocar de empréstimo por um mais barato agora ficou digital e leva poucos dias pelo aplicativo.",
+     "tela": "Trocar de empréstimo ficou digital"
+    },
+    "pontos": [
+     {
+      "fala": "Desde fevereiro de 2026, a portabilidade de crédito pelo Open Finance reduziu o prazo que antes levava semanas para entre três e cinco dias úteis.",
+      "tela": "Open Finance reduziu prazo para dias",
+      "destaque": "Open Finance"
+     },
+     {
+      "fala": "A regra de ouro é comparar o Custo Efetivo Total da operação e não apenas o valor da parcela mensal, para garantir economia real.",
+      "tela": "Compare sempre o Custo Efetivo Total",
+      "destaque": "CET"
+     },
+     {
+      "fala": "Para quem tem empréstimo consignado do INSS, a troca de banco exige uma confirmação obrigatória com biometria facial pelo aplicativo Meu INSS em até cinco dias.",
+      "tela": "Consignado do INSS exige confirmação",
+      "destaque": "Meu INSS"
+     }
+    ],
+    "descricao": "Saiba como funciona a portabilidade de crédito digital pelo Open Finance. Entenda os prazos, a importância de comparar o Custo Efetivo Total e os cuidados com o consignado do INSS.",
+    "titulo_youtube": "Como trocar de empréstimo mais barato pelo Open Finance"
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "dd54b99b-a1fa-47d5-80d1-227ba853c2a9",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/trocar-emprestimo-ficou-digital-banco-nao-avisa-20261222-ofx3",
+    "slug": "trocar-emprestimo-ficou-digital-banco-nao-avisa-20261222-ofx3",
+    "tags": [],
+    "resumo": "Portar um empréstimo para um banco com juros menores agora é feito pelo app, em até três dias. Entenda o mecanismo, quem ganha com a sua acomodação e como pedir sem cair em cilada.",
+    "titulo": "Trocar de empréstimo ficou digital: por que o banco não avisa você",
+    "categoria": "financas-pessoais",
+    "subtitulo": "A portabilidade de crédito pelo Open Finance encurtou de semanas para dias a troca de um empréstimo por outro mais barato - mas a inércia do cliente ainda é o maior lucro do banco. Veja o passo a passo e o que ninguém conta.",
+    "capa_credito": "Pixabay / Pexels",
+    "publicado_em": "2026-12-22T14:00:00.329394+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797905223048_yxo8ob_640.jpg",
+    "visualizacoes": 13
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "3jdYr6so6TI",
+     "legenda_en": true,
+     "publica_em": "2026-12-22T16:13:30.000Z"
+    },
+    {
+     "canal": "@redeglobaltrabalho",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "Law-y-jzMRQ",
+     "legenda_en": false,
+     "publica_em": "2026-12-22T16:53:30.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-30T20:00:00Z",
+    "es": "2026-12-30T21:15:00Z"
+   }
+  },
+  {
+   "log_id": 15,
+   "dia": "2026-12-22",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "onda de calor",
+     "Inmet",
+     "alerta vermelho",
+     "insolação",
+     "exaustão térmica",
+     "hidratação",
+     "verão",
+     "saúde"
+    ],
+    "fecho": {
+     "fala": "Compartilhe este roteiro com quem você conhece e proteja vidas nos dias de calor extremo.",
+     "tela": "Conhecimento é proteção contra o calor"
+    },
+    "gancho": {
+     "fala": "O Instituto Nacional de Meteorologia mantém aviso vermelho de grande perigo por onda de calor com temperaturas acima da média.",
+     "tela": "Alerta vermelho de grande perigo"
+    },
+    "pontos": [
+     {
+      "fala": "A exaustão traz fraqueza e tontura com lucidez. Já a insolação causa confusão mental e desmaio, exigindo socorro imediato.",
+      "tela": "Saiba diferenciar exaustão térmica e insolação",
+      "destaque": "EXAUSTÃO"
+     },
+     {
+      "fala": "Evite o sol entre dez horas e dezesseis horas. Beba água antes de sentir sede e proteja quem corre mais risco.",
+      "tela": "Fuja do sol no horário mais perigoso",
+      "destaque": "10H ÀS 16H"
+     },
+     {
+      "fala": "Em caso de confusão, desmaio ou vômito, busque socorro. A Defesa Civil atende no número cento e noventa e nove e a urgência no cento e noventa e dois.",
+      "tela": "Saiba quando procurar ajuda médica",
+      "destaque": "192 E 199"
+     }
+    ],
+    "descricao": "O Instituto Nacional de Meteorologia emitiu alerta vermelho por onda de calor. Entenda como diferenciar exaustão térmica e insolação e saiba o passo a passo de hidratação e cuidado. Conheça os sinais do corpo e os telefones de emergência para os dias mais quentes.",
+    "titulo_youtube": "Calor de grande perigo: o que fazer antes de a sede virar risco"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "e4895997-4e5a-4c18-b3e4-4d314789bfa7",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/calor-grande-perigo-sede-tontura-risco-20261221-vrao",
+    "slug": "calor-grande-perigo-sede-tontura-risco-20261221-vrao",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "Com onda de calor confirmada e alerta vermelho do Inmet, entenda a diferença entre exaustão térmica e insolação, quem corre mais risco e um plano prático de hidratação e cuidado para os dias mais quentes.",
+    "titulo": "Calor de grande perigo: o que fazer antes de a sede e a tontura virarem risco",
+    "categoria": "saude",
+    "subtitulo": "O verão começou com alerta vermelho do Inmet. Veja como ler os sinais do próprio corpo e proteger quem está ao seu lado - com um passo a passo simples",
+    "capa_credito": "Pixabay / Efraimstochter",
+    "publicado_em": "2026-12-22T10:00:00.742195+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797862034464_77k1ej_640.jpg",
+    "visualizacoes": 6
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "zWQXa1lrZqw",
+     "legenda_en": true,
+     "publica_em": "2026-12-22T11:29:15.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "nt9nI_ibsZ0",
+     "legenda_en": false,
+     "publica_em": "2026-12-22T12:09:15.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-31T13:00:00Z",
+    "es": "2026-12-31T14:00:00Z"
+   }
+  },
+  {
+   "log_id": 13,
+   "dia": "2026-12-21",
+   "tema": "ia",
+   "roteiro": {
+    "tags": [
+     "robôs humanoides",
+     "automação industrial",
+     "investimento em robótica",
+     "robôs tradicionais",
+     "indústria 4.0"
+    ],
+    "fecho": {
+     "fala": "A automação que entrega retorno hoje são braços fixos e linhas especializadas, não os robôs que imitam o corpo humano. Avalie a tarefa, o retorno e o custo antes de comprar.",
+     "tela": "Valor real da automação"
+    },
+    "gancho": {
+     "fala": "2026 foi anunciado como o ano da produção em massa de robôs que caminham como gente, mas a realidade dos números conta outra história.",
+     "tela": "Ano do robô humanoide?"
+    },
+    "pontos": [
+     {
+      "fala": "A Federação Internacional de Robótica registrou cerca de sete mil unidades vendidas no planeta, usadas apenas em ambientes industriais e profissionais.",
+      "tela": "Apenas 7 mil humanoides foram vendidos em 2025",
+      "destaque": "7 mil"
+     },
+     {
+      "fala": "No mesmo período, mais de 600 mil robôs industriais convencionais entraram nas fábricas, elevando o estoque global para cinco milhões de unidades.",
+      "tela": "Para cada humanoide, 86 robôs tradicionais foram instalados",
+      "destaque": "86 para 1"
+     },
+     {
+      "fala": "O Bank of America projeta noventa mil humanoides em 2026 e mais de um milhão até 2030, gerando bilhões em capital antes de a produção em escala acontecer.",
+      "tela": "Investidores apostam em vendas de 90 mil em 2026",
+      "destaque": "Investimento"
+     }
+    ],
+    "descricao": "2026 foi anunciado como a virada dos robôs que andam como gente, mas a contagem oficial mostrou apenas sete mil vendas. Enquanto isso, 86 robôs industriais foram instalados para cada humanoide. Investidores já apostam em dezenas de milhares de unidades nos próximos anos. Descubra onde está o valor real da automação hoje.",
+    "titulo_youtube": "Prometeram o ano do robô humanoide e venderam 7 mil unidades"
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "3cf07436-4efc-4997-8337-eed490cb59a2",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/prometeram-ano-robo-humanoide-venderam-7-mil-20261210-rbt",
+    "slug": "prometeram-ano-robo-humanoide-venderam-7-mil-20261210-rbt",
+    "tags": [],
+    "resumo": "A indústria chamou 2026 de \"ano da produção em massa\" dos humanoides. A contagem oficial achou só 7 mil vendidos no mundo, contra 5 milhões de robôs já nas fábricas. Quem lucra com a promessa.",
+    "titulo": "Prometeram o ano do robô humanoide. Venderam 7 mil no mundo todo",
+    "categoria": "robotica",
+    "subtitulo": "O mercado tratou 2026 como a virada da máquina que anda como gente. Os números reais contam outra história - e revelam quem lucra com a promessa antes da entrega",
+    "capa_credito": "Pixabay / qimono",
+    "publicado_em": "2026-12-21T12:19:52.908498+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798157527213_ut967x_640.jpg",
+    "visualizacoes": 8
+   },
+   "pt_videos": [
+    {
+     "canal": "@escolaredeglobalai",
+     "formato": "16x9",
+     "video_id": "QWZR1fRDn80",
+     "publica_em": "2026-12-22T02:07:09.000Z"
+    },
+    {
+     "canal": "@escolaredeglobalai",
+     "formato": "9x16",
+     "video_id": "z_i-ZajCoYA",
+     "publica_em": "2026-12-22T02:47:09.000Z",
+     "relacionado": {
+      "id": "bQm23mQ_6Dg",
+      "titulo": "Siga a Rede Global Debates - https://www.redeglobaldecomunicacao.com.br/appredeglobal",
+      "segundos": 2281
+     }
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-31T15:30:00Z",
+    "es": "2026-12-31T16:30:00Z"
+   }
+  },
+  {
+   "log_id": 12,
+   "dia": "2026-12-21",
+   "tema": "geopolitica",
+   "roteiro": {
+    "tags": [
+     "Afeganistão",
+     "Paquistão",
+     "Baluchistão",
+     "Ataque aéreo",
+     "Reko Diq",
+     "Conflito regional"
+    ],
+    "fecho": {
+     "fala": "A disputa continua sem solução, mantendo alta a tensão entre Afeganistão e Paquistão e ameaçando a estabilidade regional.",
+     "tela": "Risco de escalada persiste na fronteira"
+    },
+    "gancho": {
+     "fala": "Afeganistão afirma ter atingido instalação de inteligência no Baluchistão, alegando 24 baixas, enquanto Islamabad nega vítimas.",
+     "tela": "Afeganistão atinge alvo paquistanês"
+    },
+    "pontos": [
+     {
+      "fala": "O Ministério da Defesa afegão disse que o ataque matou ou feriu 24 oficiais de inteligência e militares do Paquistão.",
+      "tela": "Afeganistão relata 24 baixas em alvo paquistanês",
+      "destaque": "24 baixas"
+     },
+     {
+      "fala": "Um oficial paquistanês contou que dois drones chegaram a Nushki, foram desativados por contramedidas eletrônicas e nenhum morto foi registrado.",
+      "tela": "Paquistão afirma que apenas dois drones foram neutralizados",
+      "destaque": "2 drones"
+     },
+     {
+      "fala": "A crise começou quando separatistas atacaram a mina de Reko Diq, no Baluchistão, provocando oito mortes e bombardeios paquistaneses contra supostos militantes afegãos.",
+      "tela": "Ataque à mina de cobre e ouro Reko Diq desencadeou a crise",
+      "destaque": "Reko Diq"
+     },
+     {
+      "fala": "O Paquistão conta com força aérea moderna, enquanto o Afeganistão depende apenas de drones de origem desconhecida, ampliando a assimetria militar.",
+      "tela": "Força aérea paquistanesa supera a ausência de aviação afegã",
+      "destaque": "Desigual"
+     }
+    ],
+    "descricao": "Afeganistão afirma ter atingido instalação de inteligência paquistanesa, alegando 24 baixas. Paquistão contesta, dizendo que apenas dois drones foram neutralizados e não houve vítimas. O conflito tem origem no ataque à mina de cobre e ouro Reko Diq. A assimetria militar aumenta o risco de escalada na região.",
+    "titulo_youtube": "Afeganistão ataca alvo paquistanês no Baluchistão; Islamabad nega baixas"
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "727e4fb6-c8e5-477f-8dbf-8ad680b2ddb3",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/afeganistao-diz-ter-atacado-alvo-de-inteligencia-paquistanesa-no-baluchistao",
+    "slug": "afeganistao-diz-ter-atacado-alvo-de-inteligencia-paquistanesa-no-baluchistao",
+    "tags": [
+     "afeganistão",
+     "paquistão",
+     "baluchistão",
+     "talibã"
+    ],
+    "resumo": "Cabul afirma ter atingido instalação ligada ao ISI e causado 24 baixas. Paquistão diz que só dois drones chegaram e não houve vítimas.",
+    "titulo": "Afeganistão diz ter atacado alvo de inteligência paquistanesa no Baluchistão; Islamabad nega baixas",
+    "categoria": "geopolitica",
+    "subtitulo": "Retaliação talibã responde a bombardeios do Paquistão após ataque a mina de cobre e ouro; versões dos dois lados não batem",
+    "capa_credito": "Pixabay / Makalu",
+    "publicado_em": "2026-12-22T00:36:56.356154+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910928303_kex3p6_640.jpg",
+    "visualizacoes": 14
+   },
+   "pt_videos": [
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "16x9",
+     "video_id": "xRhwzzYxwMU",
+     "publica_em": "2026-12-22T01:00:17.000Z"
+    },
+    {
+     "canal": "@jornalredeglobaldecomunicacao",
+     "formato": "9x16",
+     "video_id": "Y6Rq4RcsqHU",
+     "publica_em": "2026-12-22T01:40:17.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-31T18:00:00Z",
+    "es": "2026-12-31T19:00:00Z"
+   }
+  },
+  {
+   "log_id": 6,
+   "dia": "2026-12-21",
+   "tema": "saude",
+   "roteiro": {
+    "tags": [
+     "dezembrite",
+     "ansiedade",
+     "fim de ano",
+     "saúde mental",
+     "autodiscrepância",
+     "mandato de felicidade",
+     "redes sociais",
+     "metas realistas",
+     "cuidado emocional",
+     "psicologia"
+    ],
+    "fecho": {
+     "fala": "Reavalie metas, diga não quando precisar, limite o uso das redes, cuide do sono e da alimentação, reconheça emoções difíceis e busque ajuda se a angústia persistir.",
+     "tela": "7 passos para atravessar o fim de ano"
+    },
+    "gancho": {
+     "fala": "Chega dezembro e a conta emocional do ano parece fechar de golpe, trazendo ansiedade, irritabilidade e cansaço mental. Entenda por que isso acontece.",
+     "tela": "Dezembro pesa?"
+    },
+    "pontos": [
+     {
+      "fala": "Ela mostra que o desconforto surge quando o eu real, o eu ideal e o eu devido se afastam, e dezembro ilumina essa distância.",
+      "tela": "A teoria da autodiscrepância explica o mal‑estar",
+      "destaque": "Discrep"
+     },
+     {
+      "fala": "A expectativa de estar alegre nas festas cria culpa quando não sentimos essa alegria, gerando uma segunda camada de sofrimento.",
+      "tela": "O mandato cultural de felicidade aumenta a pressão",
+      "destaque": "Mandato"
+     },
+     {
+      "fala": "Enquanto sua vida tem altos e baixos, o feed mostra só conquistas, criando uma régua impossível de alcançar e ampliando a sensação de insuficiência.",
+      "tela": "Redes sociais reforçam a comparação irreal",
+      "destaque": "Rede"
+     }
+    ],
+    "descricao": "Dezembro traz ansiedade e cansaço por causa da distância entre o eu real, ideal e devido, do mandato de felicidade e das comparações nas redes. Conheça a teoria da autodiscrepância, o impacto cultural e três fatores que intensificam o peso emocional. Descubra sete passos práticos para atravessar o mês com mais leveza e saúde mental.",
+    "titulo_youtube": "Síndrome do fim de ano: por que dezembro pesa e como enfrentar"
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "69692da6-b387-4716-a6de-303a85bd5dcd",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/sindrome-do-fim-de-ano-como-atravessar-20261212-smntl",
+    "slug": "sindrome-do-fim-de-ano-como-atravessar-20261212-smntl",
+    "tags": [],
+    "resumo": "A chamada \"dezembrite\" tem explicação. O balanço de fim de ano acende a distância entre o que você é e o que achava que deveria ser - e o mandato cultural de felicidade amplia tudo. Veja o que a ciência mostra e 7 passos para proteger sua saúde mental.",
+    "titulo": "Síndrome do fim de ano: por que dezembro pesa e como atravessá-lo inteiro",
+    "categoria": "saude-mental",
+    "subtitulo": "Não é fraqueza nem drama: é o encontro de uma régua interna de cobrança com um calendário de pressão social. Entenda o mecanismo e leve 7 passos práticos para fechar o ano com mais leveza.",
+    "capa_credito": "Pixabay / alexman89",
+    "publicado_em": "2026-12-21T12:18:32.278049+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910933428_9d9zvg_640.jpg",
+    "visualizacoes": 10
+   },
+   "pt_videos": [
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "PujxtHtqPu4",
+     "legenda_en": false,
+     "publica_em": "2026-12-21T15:22:43.000Z"
+    },
+    {
+     "canal": "@sauderedeglobal",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "2Lx28Jr1WCw",
+     "legenda_en": false,
+     "publica_em": "2026-12-21T16:02:43.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2026-12-31T20:00:00Z",
+    "es": "2026-12-31T21:15:00Z"
+   }
+  },
+  {
+   "log_id": 5,
+   "dia": "2026-12-21",
+   "tema": "economia",
+   "roteiro": {
+    "tags": [
+     "Copom",
+     "Selic",
+     "Inflação",
+     "Economia",
+     "El Niño",
+     "Petróleo",
+     "Real",
+     "Juros",
+     "Crédito",
+     "Política Monetária"
+    ],
+    "fecho": {
+     "fala": "Para quem depende de crédito, a combinação de atividade fraca e juros altos traz desafios, exigindo revisão de dívidas e preços.",
+     "tela": "Impacto nas empresas e famílias"
+    },
+    "gancho": {
+     "fala": "O Banco Central mantém a Selic em 13,75% e não prevê queda, apesar da desaceleração econômica.",
+     "tela": "Selic permanece alta, sem corte"
+    },
+    "pontos": [
+     {
+      "fala": "O Copom deixou claro que a taxa permanece em 13,75% e não há data para corte.",
+      "tela": "Selic em 13,75% ao ano",
+      "destaque": "13,75%"
+     },
+     {
+      "fala": "As projeções do Copom para 2026 subiram para 5,5%, acima da meta de 3%.",
+      "tela": "Inflação 2026 prevista em 5,5%",
+      "destaque": "5,5%"
+     },
+     {
+      "fala": "Para o segundo trimestre de 2028, a estimativa é de 3,6%, ainda acima da meta.",
+      "tela": "Inflação 2028 prevista em 3,6%",
+      "destaque": "3,6%"
+     },
+     {
+      "fala": "O Copom apontou o El Niño, o petróleo caro e a depreciação do real como fatores que podem pressionar preços.",
+      "tela": "Riscos: El Niño e petróleo caro",
+      "destaque": "El Niño"
+     }
+    ],
+    "descricao": "O Banco Central manteve a Selic em 13,75% e não sinalizou corte, apesar da desaceleração econômica. As projeções de inflação subiram para 5,5% em 2026 e 3,6% em 2028. O Copom destacou riscos como El Niño, petróleo caro e depreciação do real. O cenário traz desafios para empresas e famílias que dependem de crédito.",
+    "titulo_youtube": "Copom mantém Selic em 13,75%: economia esfria, inflação sobe"
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "0571015e-af1d-49f8-851f-2fb024e9c26a",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ata-do-copom-economia-esfria-mas-bc-nao-abre-porta-para-cortar-selic",
+    "slug": "ata-do-copom-economia-esfria-mas-bc-nao-abre-porta-para-cortar-selic",
+    "tags": [
+     "inflacao",
+     "banco central",
+     "acervo-pausado-2112",
+     "selic",
+     "copom"
+    ],
+    "resumo": "Na ata de dezembro, o Copom reconhece perda de fôlego da economia, mas mantém o tom duro: inflação acima da meta e Selic em 13,75% sem data para cair.",
+    "titulo": "Ata do Copom: economia esfria, mas Banco Central não abre a porta para cortar a Selic de 13,75%",
+    "categoria": "economia",
+    "subtitulo": "Colegiado vê desaceleração mais rápida da atividade, eleva projeções de inflação e diz que expectativas desancoradas exigem juros altos por mais tempo",
+    "capa_credito": "Pixabay / evandroarquitetura",
+    "publicado_em": "2026-12-21T12:56:16.970128+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910928234_3i61jc_640.jpg",
+    "visualizacoes": 15
+   },
+   "pt_videos": [
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "16x9",
+     "video_id": "XfRrHJ_EA-4",
+     "publica_em": "2026-12-21T13:37:31.000Z"
+    },
+    {
+     "canal": "@redeglobaleconomia",
+     "formato": "9x16",
+     "video_id": "tRzimNC6YwQ",
+     "publica_em": "2026-12-21T14:17:31.000Z"
+    }
+   ],
+   "vagas": {
+    "en": "2027-01-01T13:00:00Z",
+    "es": "2027-01-01T14:00:00Z"
+   }
+  }
+ ],
+ "escola": [
+  {
+   "log_id": 13,
+   "dia": "2026-12-21",
+   "artigo_link": "https://www.redeglobaldecomunicacao.com.br/jornal/prometeram-ano-robo-humanoide-venderam-7-mil-20261210-rbt",
+   "videos": [
+    [
+     "QWZR1fRDn80",
+     "video"
+    ],
+    [
+     "z_i-ZajCoYA",
+     "short"
+    ]
+   ],
+   "roteiro": {
+    "titulo_youtube": "Prometeram o ano do robô humanoide e venderam 7 mil unidades",
+    "descricao": "2026 foi anunciado como a virada dos robôs que andam como gente, mas a contagem oficial mostrou apenas sete mil vendas. Enquanto isso, 86 robôs industriais foram instalados para cada humanoide. Investidores já apostam em dezenas de milhares de unidades nos próximos anos. Descubra onde está o valor real da automação hoje.",
+    "gancho": {
+     "fala": "2026 foi anunciado como o ano da produção em massa de robôs que caminham como gente, mas a realidade dos números conta outra história."
+    },
+    "pontos": [
+     {
+      "fala": "A Federação Internacional de Robótica registrou cerca de sete mil unidades vendidas no planeta, usadas apenas em ambientes industriais e profissionais."
+     },
+     {
+      "fala": "No mesmo período, mais de 600 mil robôs industriais convencionais entraram nas fábricas, elevando o estoque global para cinco milhões de unidades."
+     },
+     {
+      "fala": "O Bank of America projeta noventa mil humanoides em 2026 e mais de um milhão até 2030, gerando bilhões em capital antes de a produção em escala acontecer."
+     }
+    ],
+    "fecho": {
+     "fala": "A automação que entrega retorno hoje são braços fixos e linhas especializadas, não os robôs que imitam o corpo humano. Avalie a tarefa, o retorno e o custo antes de comprar."
+    }
+   }
+  },
+  {
+   "log_id": 14,
+   "dia": "2026-12-22",
+   "artigo_link": "https://www.redeglobaldecomunicacao.com.br/jornal/aparelho-barato-presente-botnet-20261208-gdg",
+   "videos": [
+    [
+     "qQpmzZNYTZ4",
+     "video"
+    ],
+    [
+     "HyJbSUSXovI",
+     "short"
+    ]
+   ],
+   "roteiro": {
+    "titulo_youtube": "O perigo oculto da TV box e de aparelhos baratos na sua rede",
+    "descricao": "Operação internacional revela como eletrônicos baratos e sem suporte, como TV boxes e câmeras, são usados por redes criminosas. Veja como proteger sua rede doméstica com dicas práticas de segurança digital baseadas em dados oficiais.",
+    "gancho": {
+     "fala": "Sabe aquela TV box ou câmera barata que você comprou? Ela pode estar trabalhando para criminosos agora mesmo."
+    },
+    "pontos": [
+     {
+      "fala": "Em março de 2026, uma operação internacional desarticulou quatro redes que haviam infectado mais de três milhões de aparelhos pelo mundo."
+     },
+     {
+      "fala": "A rede Kimwolf mirou cerca de dois milhões de caixas de TV Android de marca paralela, transformando esses aparelhos em um exército sequestrado."
+     },
+     {
+      "fala": "Para se defender, troque a senha de fábrica do seu roteador, ligue a atualização automática e separe os aparelhos inteligentes do seu computador."
+     }
+    ],
+    "fecho": {
+     "fala": "O aparelho barato não é o problema, mas o aparelho barato e esquecido. Fabricante sem suporte significa risco para a sua casa inteira."
+    }
+   }
+  },
+  {
+   "log_id": 31,
+   "dia": "2026-12-25",
+   "artigo_link": "https://www.redeglobaldecomunicacao.com.br/jornal/matricula-2027-reajuste-inflacao-custos-lei-proibe-20261212-edu",
+   "videos": [
+    [
+     "3pOo4fNRprg",
+     "video"
+    ],
+    [
+     "9ETZOADX_Bo",
+     "short"
+    ]
+   ],
+   "roteiro": {
+    "titulo_youtube": "Matrícula 2027: reajuste escolar e custos proibidos por lei",
+    "descricao": "O calendário de rematrícula para dois mil e vinte e sete traz reajustes previstos de sete a onze por cento. Saiba quais são os prazos legais, a obrigatoriedade da planilha de custos e os materiais que a escola não pode cobrar.",
+    "gancho": {
+     "fala": "As escolas particulares sinalizam aumentos de sete a onze por cento para dois mil e vinte e sete, superando a inflação esperada."
+    },
+    "pontos": [
+     {
+      "fala": "A lei nove mil oitocentos e setenta de mil novecentos e noventa e nove exige que o reajuste reflita custos reais. Pedir a planilha de custos é um direito da família."
+     },
+     {
+      "fala": "A instituição deve informar o novo valor e as vagas com antecedência mínima de quarenta e cinco dias da data final da matrícula."
+     },
+     {
+      "fala": "Conforme a lei doze mil oitocentos e oitenta e seis de dois mil e treze, itens de limpeza e uso coletivo não podem constar na lista escolar."
+     }
+    ],
+    "fecho": {
+     "fala": "Em caso de dúvidas sobre valores abusivos, procure o Procon local ou a plataforma Consumidor ponto gov ponto br."
+    }
+   }
+  },
+  {
+   "log_id": 35,
+   "dia": "2026-12-26",
+   "artigo_link": "https://www.redeglobaldecomunicacao.com.br/jornal/modelos-abertos-de-ia-a-regra-que-ninguem-quer-escrever",
+   "videos": [
+    [
+     "fVR8Tl0_mtY",
+     "video"
+    ],
+    [
+     "IZeMpWXCeVw",
+     "short"
+    ]
+   ],
+   "roteiro": {
+    "titulo_youtube": "Modelos abertos de IA: China lidera, EUA sem regras claras",
+    "descricao": "A Reuters revelou, em 22/12/2026, que a China está à frente nos modelos de pesos abertos. Mark Zuckerberg defendeu que os EUA não restrinjam seu uso. A senadora Maria Cantwell quer padrões especializados. Ainda se discute exigir que empresas revelem uso de IA chinesa, sobretudo antes da tomada de Congresso em 2027.",
+    "gancho": {
+     "fala": "A China lidera os modelos de IA de pesos abertos, enquanto EUA ficam atrás e ainda não têm regras claras."
+    },
+    "pontos": [
+     {
+      "fala": "A Reuters apontou que a DeepSeek, da China, está à frente nos modelos de IA de pesos abertos, disponíveis para download e modificação."
+     },
+     {
+      "fala": "Em agosto, Mark Zuckerberg escreveu que os EUA não deveriam restringir o uso desses modelos, independentemente de onde sejam desenvolvidos."
+     },
+     {
+      "fala": "A senadora Maria Cantwell, que presidirá a Comissão de Comércio, quer criar padrões para reduzir o mau uso dos modelos abertos."
+     }
+    ],
+    "fecho": {
+     "fala": "Com testes voluntários e isenções em debate, ainda não se sabe se novas leis vão exigir transparência sobre uso de IA chinesa."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+# Pôr em dia os canais EN, ES e Escola AI (27/12/2026). Uma rodada por dia sobe as versoes cuja vaga cai no dia
+# (atrasados/fila.json: 4 motions por dia em cada idioma) e agenda cada uma para a sua hora. Estado no branch
+# atrasados-estado (feito.json): o que ja saiu nunca repete. Disparo diario: cron do Supabase (robo_wf_disparar),
+# porque o schedule do GitHub nao vinha disparando; o schedule abaixo fica como reserva.
+name: atrasados
+on:
+  schedule:
+    - cron: "20 9 * * *"
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "So um idioma (en ou es). Vazio = os dois"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: atrasados
+  cancel-in-progress: false
+jobs:
+  atrasados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy google-api-python-client google-auth "opencv-python-headless<5"
+          npm install --no-save playwright@1
+      - name: Estado
+        run: |
+          if git fetch -q origin atrasados-estado 2>/dev/null; then git show origin/atrasados-estado:feito.json > feito.json; else echo '{}' > feito.json; fi
+          python -c "import json;d=json.load(open('feito.json'));print('ja feitos:', sum(1 for v in (d.get('versoes') or {}).values() if v.get('status')=='publicado'))"
+      - name: Versoes atrasadas
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          ASSINATURA_MOEDAS: ${{ vars.ASSINATURA_MOEDAS }}
+          ASSINATURA_ACERVO: ${{ vars.ASSINATURA_ACERVO }}
+          ASSINATURA_PRECO: ${{ vars.ASSINATURA_PRECO }}
+          ASSINATURA_PRECO_FALA: ${{ vars.ASSINATURA_PRECO_FALA }}
+          ESTREIA_DESLIGADA: ${{ vars.ESTREIA_DESLIGADA }}
+          MOLDES: ${{ vars.MOLDES }}
+          IDIOMAS: ${{ vars.IDIOMAS }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          LEGENDA_EN: ${{ vars.LEGENDA_EN }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python atrasados/atrasados.py --estado feito.json --limite-min 160 --so "${{ inputs.so }}"
+      - name: Gravar estado
+        if: always()
+        run: |
+          mkdir -p /tmp/est && cp feito.json /tmp/est/feito.json
+          cd /tmp/est && git init -q -b atrasados-estado && git config user.name "robo-motion" && git config user.email "robo@redeglobaldecomunicacao.com.br"
+          git add feito.json && git commit -qm "estado das versoes atrasadas $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atrasados-estado
+      - name: Guardar videos (3 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atrasados-${{ github.run_id }}
+          path: |
+            feito.json
+            saida_atrasados/*/*/*.mp4
+            saida_atrasados/*/*/roteiro_versao.json
+          retention-days: 3
