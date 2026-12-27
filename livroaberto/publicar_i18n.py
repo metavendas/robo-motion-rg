@@ -36,7 +36,7 @@ LIVRO = {"en": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/publi
          "es": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/ebooks/mapa-de-agendas/el-primer-empleo-en-la-era-de-la-ia.pdf"}
 DUR = {"en": 487, "es": 571}
 # episodio completo ja publicado em cada idioma (preenchido depois da 1a rodada; os recortes 2-4 apontam para ele)
-EP_YT = {"en": "", "es": ""}
+EP_YT = {"en": "eTNFProNS3g", "es": "l4OV5Mq8u3E"}  # publicados 27/12 19h10-19h12 UTC (run 52157230144)
 
 T = {
     "en": {
