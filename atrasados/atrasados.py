@@ -100,8 +100,9 @@ def fazer_escola(escola, est, caminho_est):
     feitos = 0
     for e in escola:
         chave = str(e["log_id"])
-        if (est["escola"].get(chave) or {}).get("status") == "ok":
-            continue
+        ant = est["escola"].get(chave) or {}
+        if ant.get("status") == "ok" or int(ant.get("tentativas") or 0) >= 2:
+            continue  # 2 reprovas da traducao = desiste (numero por extenso no roteiro nao passa na trava)
         try:
             if yt is None:
                 yt = robo.youtube(handle)
@@ -139,7 +140,8 @@ def fazer_escola(escola, est, caminho_est):
             log("escola", chave, "ok", ids)
             feitos += 1
         except Exception as ex_:
-            est["escola"][chave] = {"status": "falhou", "erro": str(ex_)[:300], "em": iso(datetime.now(timezone.utc))}
+            est["escola"][chave] = {"status": "falhou", "erro": str(ex_)[:300], "em": iso(datetime.now(timezone.utc)),
+                                    "tentativas": int(ant.get("tentativas") or 0) + 1}
             log("escola", chave, "FALHOU", str(ex_)[:300])
         gravar_estado(caminho_est, est)
     return feitos

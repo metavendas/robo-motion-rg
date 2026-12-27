@@ -35,8 +35,9 @@ jobs:
           npm install --no-save playwright@1
       - name: Estado
         run: |
-          if git fetch -q origin atrasados-estado 2>/dev/null; then git show origin/atrasados-estado:feito.json > feito.json; else echo '{}' > feito.json; fi
+          if git fetch -q origin atrasados-estado 2>/dev/null; then git show FETCH_HEAD:feito.json > feito.json; else echo '{}' > feito.json; fi
           python -c "import json;d=json.load(open('feito.json'));print('ja feitos:', sum(1 for v in (d.get('versoes') or {}).values() if v.get('status')=='publicado'))"
+          if git ls-remote --exit-code --heads origin atrasados-estado >/dev/null && [ "$(wc -c < feito.json)" -lt 10 ]; then echo 'estado sumiu: parando para nao repetir envio'; exit 1; fi
       - name: Versoes atrasadas
         env:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
