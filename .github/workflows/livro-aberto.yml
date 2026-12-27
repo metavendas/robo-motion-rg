@@ -1,0 +1,70 @@
+# Livro Aberto T1 EP.1 (aprovado pelo Edson em 27/12/2026 17h12 UTC). Arquivos: bucket robo-motion/2026-12-27/livroaberto/.
+# push deste arquivo = episodio completo agendado na Escola AI (06/01 19h BRT, regra dos 10 dias) + recorte 1 nas redes.
+# Recortes 2, 3 e 4: um por dia, 28, 29 e 30/12 as 18h de Brasilia. Manual: escolher modo/n e, se for refazer, "so".
+name: livro-aberto
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/livro-aberto.yml"]
+  schedule:
+    - cron: "0 21 28 12 *"
+    - cron: "0 21 29 12 *"
+    - cron: "0 21 30 12 *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "episodio ou corte"
+        required: true
+        default: "corte"
+      n:
+        description: "numero do recorte (1 a 4)"
+        required: false
+        default: "1"
+      so:
+        description: "refazer so estes passos (ex.: pt_instagram,pt_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: livro-aberto
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_TOKENS: ${{ secrets.YT_TOKENS }}
+  META_TOKEN: ${{ secrets.META_TOKEN }}
+  THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+  LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+  LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+      - name: Episodio completo agendado na Escola AI
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.modo == 'episodio')
+        continue-on-error: true
+        run: python livroaberto/publicar.py --modo episodio
+      - name: Recorte do dia
+        if: github.event_name != 'workflow_dispatch' || inputs.modo == 'corte'
+        run: |
+          N="${{ inputs.n }}"
+          if [ "${{ github.event_name }}" = "push" ]; then N=1; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then D=$(date -u +%d); N=$((10#$D - 26)); fi
+          echo "recorte $N"
+          python livroaberto/publicar.py --modo corte --n "$N" --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livro-aberto-${{ github.run_id }}
+          path: livroaberto.json
+          retention-days: 30
