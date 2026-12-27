@@ -7,14 +7,14 @@ Regra da serie (vale para todo episodio):
   - site primeiro: episodio completo so para assinantes + os recortes no canal de videos (feito por SQL, fora deste script);
   - Escola AI: o MESMO episodio completo 10 dias depois (sobe agora como privado com publishAt; monetizacao e mid-rolls
     2:38 e 5:31 se conferem no Studio antes da estreia, a API nao tem esse campo);
-  - recortes 9:16: 1 por dia em todas as redes (Short na Escola AI, Instagram, Paginas do Facebook, Threads, LinkedIn,
+  - recortes 9:16: 1 por dia em todas as redes (Short na Escola AI, Instagram, Paginas do Facebook, Threads, LinkedIn, TikTok pela fila do Buffer,
     Telegram e app), sempre levando ao episodio no site e ao app.
 
 Uso: python livroaberto/publicar.py --modo episodio      (sobe o completo agendado na Escola AI)
      python livroaberto/publicar.py --modo corte --n 1   (publica o recorte n)
      --so pt_youtube,pt_instagram,...  refaz so os passos listados (nunca repetir o que ja saiu).
 """
-import argparse, json, os, sys, time, urllib.request
+import argparse, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -22,6 +22,7 @@ import redes  # noqa: E402
 import robo   # noqa: E402
 
 DIA = "2026-12-27"
+TEMPORADA, EP = 1, 1
 TEMA = "livroaberto"
 SITE = "https://www.redeglobaldecomunicacao.com.br"
 EP_URL = SITE + "/video/livro-aberto-t1-ep1-a-vaga-que-nunca-foi-aberta"
@@ -115,6 +116,36 @@ def _existe(nome):
         return False
 
 
+def episodio_no_site():
+    """REGRA 28 (Edson 27/12): nenhum recorte sai em rede nenhuma antes do episodio completo estar no site.
+    O site responde 404 ("Conteudo nao encontrado") para video que nao existe ou esta inativo."""
+    try:
+        req = urllib.request.Request(EP_URL, headers={"User-Agent": "RG-livro-aberto/1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read(20000).decode("utf-8", "ignore")
+        return r.status == 200 and "Conteúdo não encontrado" not in html
+    except Exception as e:
+        log("episodio no site: falhou a checagem:", e)
+        return False
+
+
+def tiktok(n, url, tx):
+    """Fila do TikTok (Buffer). Quem posta e a Edge tiktok-buffer, no ritmo dela (teto 3/dia, janelas 11h/15h/21h BRT,
+    faixa 18h-20h livre para o Edson, isAiGenerated true). A Edge livro-aberto-tiktok confere de novo a regra 28."""
+    base = robo.EDGE.rsplit("/", 1)[0] + "/livro-aberto-tiktok"
+    corpo = {"temporada": TEMPORADA, "ep": EP, "n": n, "ep_url": EP_URL, "video_url": url, "texto": tx["tiktok"]}
+    req = urllib.request.Request(base, data=json.dumps(corpo).encode(), headers={
+        "Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            j = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode("utf-8", "ignore")[:300])
+    if not j.get("ok"):
+        raise RuntimeError(j.get("erro"))
+    return {"fila": j.get("log_id"), "ja_estava": j.get("ja_estava"), "quando": j.get("aviso")}
+
+
 def textos(n):
     c = CORTES[n]
     tit, res = c["titulo"], c["resumo"]
@@ -135,6 +166,10 @@ def textos(n):
                      f"🎬 <a href=\"{redes._esc(u(EP_URL, 'telegram'))}\">Episódio completo no site (assinantes)</a>\n"
                      f"📲 <a href=\"{redes._esc(PLAY)}\">Siga pelo app (Google Play)</a>"),
         "app": f"🎬 {tit}\n\n{res}\n\n{chamada} {u(EP_URL, 'app')}",
+        "tiktok": (f"{tit}\n\nLivro Aberto, EP. {EP}, recorte {n}/{len(CORTES)}. {res}\n\n{chamada}\n"
+                   f"{EP_URL.split('://', 1)[1].replace('www.', '')}\n\n📲 Siga pelo app da Rede Global: Google Play "
+                   f"{PLAY.split('://', 1)[1]} ou pelo site. Link no perfil.\n\n"
+                   "#livroaberto #inteligenciaartificial #primeiroemprego #mercadodetrabalho #oquenaotecontaram")[:2100],
     }
 
 
@@ -170,6 +205,7 @@ def corte(n, pasta, quer, res):
     passo("pt_threads", lambda: redes.threads(robo.edge, urls, tx))
     passo("pt_facebook", lambda: redes.facebook({}, urls, tx))
     passo("pt_linkedin", lambda: redes.linkedin(robo.edge, {"16x9": loc["9x16"]}, tx, SITE))
+    passo("pt_tiktok", lambda: tiktok(n, urls["9x16"], tx))
 
 
 def main():
@@ -192,6 +228,15 @@ def main():
         n = a.n
         if n not in CORTES:
             sys.exit(f"corte invalido: {n}")
+        if not episodio_no_site():
+            msg = (f"Livro Aberto EP.{EP}: recorte {n} SEGURADO. O episódio completo não está no ar no site ({EP_URL}). "
+                   "Regra 28: o recorte só sai depois do completo publicado na Rede Global.")
+            log(msg)
+            try:
+                robo.edge("avisar", titulo=f"Livro Aberto: recorte {n} segurado (regra 28)", texto=msg, urgente=True)
+            except Exception as e:
+                log("aviso falhou:", e)
+            sys.exit(1)
         corte(n, pasta, quer, res)
         titulo = f"Livro Aberto EP.1: recorte {n}/4 publicado nas redes"
     Path("livroaberto.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
