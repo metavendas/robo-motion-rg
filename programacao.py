@@ -157,7 +157,9 @@ def subir(caminho_local, dia, nome):
     with open(caminho_local, "rb") as f:
         req = urllib.request.Request(u["upload"], data=f.read(), method="PUT", headers={"Content-Type": "image/jpeg", "x-upsert": "true"})
         urllib.request.urlopen(req, timeout=60).read()
-    return u["publico"]
+    # 28/12: o arquivo e regravado com o mesmo nome (x-upsert) e o Telegram guarda a falha de busca por URL
+    # ("failed to get HTTP URL content" repetiu no PT de 28/12). Um ?v= por envio faz cada rodada ser uma URL nova.
+    return u["publico"] + f"?v={int(time.time())}"
 
 
 # ---------- publicação (só com a trava ligada) ----------
