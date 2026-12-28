@@ -1,0 +1,50 @@
+{
+ "ep": "epwsv06",
+ "dia": "2026-12-28",
+ "tema": "ia",
+ "artigo_slug": "quatro-gigantes-da-ia-pediram-regras-a-washington-quatro-estados-acabam-de-processa-las",
+ "artigo_id": "9b30fcb9-f8ce-45ce-9d23-2d68e9a2e05c",
+ "aprovado": "Edson 2026-12-28 16:03 UTC (cartão: \"Publicar\")",
+ "bucket": "2026-12-28/serietom",
+ "rotulo": "Washington vs. Silicon Valley",
+ "pasta_pc": "Washington vs Silicon Valley\\EP06",
+ "capa_pronta": true,
+ "canal_youtube": "@RedeGlobalNewsBrazil",
+ "materia_url": "https://redeglobaldecomunicacao.com.br/en/news/four-ai-giants-asked-washington-for-rules-four-states-just-sued-them",
+ "titulo": "Four AI giants asked Washington for rules. Four states just sued them | Washington vs. Silicon Valley EP. 6",
+ "titulo_curto": "4 AI giants asked Washington for rules. Now 4 states are suing them.",
+ "gancho": "Rhode Island, Kentucky, New Hampshire and New Mexico sued OpenAI, Anthropic, Meta and Google in federal court, the same companies that took AI rule proposals to Congress.",
+ "corpo": "They told you it's one more lawsuit against Big Tech. They didn't tell you that four of the defendants are the companies asking Washington for rules. With no federal rule written, the states asked a judge: independent safety checks, a halt on new high-risk models until an outside monitor approves, near-miss reporting and at least 10% of compute for safety research.\nAnthropic and OpenAI say they support regulation; Meta, Google and SpaceX did not respond to the AP. There is no ruling yet. If Congress doesn't write the rule, who decides what AI can release?\nGet the Rede Global app: https://play.google.com/store/apps/details?id=br.com.redeglobal.app",
+ "fonte": "Source: AP (Dec 16, 2026); Rhode Island Attorney General (riag.ri.gov/ai); Reuters factbox (Dec 22, 2026).\nCover photo: blickpixel / Pixabay, Pixabay License.",
+ "hashtags": "#AI #AIRegulation #BigTech #OpenAI #WashingtonVsSiliconValley",
+ "tags_yt": [
+  "AI regulation",
+  "AI lawsuit",
+  "state attorneys general",
+  "OpenAI",
+  "Anthropic",
+  "Meta",
+  "Google",
+  "Washington",
+  "Silicon Valley",
+  "Rede Global"
+ ],
+ "tags_site": [
+  "serie-washington-vs-silicon-valley",
+  "regulacao-ia",
+  "ai-regulation",
+  "technology"
+ ],
+ "threads_extra": "No ruling on the injunction yet. Would the companies asking for federal rules back what the states want? A question, not an accusation. Washington vs. Silicon Valley, every Monday.",
+ "idioma": "en",
+ "pt_youtube_id": null,
+ "md5": {
+  "epwsv06_en_capa_16x9.jpg": "4782b05f8c10cfdd60c3d5a3f0589f75",
+  "epwsv06_en_capa_9x16.jpg": "7bed8402fb9b185d2ffcf68b57d73bab",
+  "epwsv06_en_master_corte_16x9.mp4": "9f88cbd534d46c8ac3241f97ffb67a2d",
+  "epwsv06_en_master_corte_9x16.mp4": "e0ccf86a3764c0aaf4884ea22eeb74a0",
+  "epwsv06_en_master_longo_16x9.mp4": "b1927d187776b0372e56404d5add557a",
+  "epwsv06_en_master_longo_9x16.mp4": "062f101912959aee0c36f9b4a2824bf0"
+ },
+ "duracao_longo": 102
+}
