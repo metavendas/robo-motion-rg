@@ -77,7 +77,7 @@ NUNCA_GEO = {"@escolaredeglobalai", "@sauderedeglobal"}
 def canais_permitidos(tema, handle_banco):
     """Canais em que este tema pode sair nesta rodada. Erro se o banco apontar para canal de outro tema."""
     h = (handle_banco or "").lower()
-    if h not in CANAIS_DO_TEMA.get(tema, set()) or (tema == "geopolitica" and h in NUNCA_GEO):
+    if h not in CANAIS_DO_TEMA.get(tema, set()) or (tema_base(tema) == "geopolitica" and h in NUNCA_GEO):
         raise RuntimeError(f"trava de canal: tema {tema} nao pode sair em {handle_banco} (estrategia dos 7 canais)")
     return [h] if PRINCIPAL_PAUSADO else [h, PRINCIPAL]
 
@@ -617,6 +617,33 @@ VERSAO_TXT = {
 }
 
 
+# 28/12/2026 Plantao Geopolitico (aprovado pelo Edson 28/12 16h34 UTC: "so noticia forte, ate 1/h", motions 3/dia PT/EN/ES).
+# No banco, robo_motion_tema tem plantaoum/plantaodois/plantaotres (tag_obrigatoria 'plantao', mesma config da geopolitica).
+# O nome do tema so separa pasta, bucket e log (os 3 do dia nao se sobrescrevem; o caminho do bucket so aceita [a-z]+);
+# todo o resto (canal, aviso, BPM, hashtags, nome EN/ES) vem da geopolitica. EN/ES do plantao saem na hora (noticia quente)
+# e nao contam no limite de 1 versao/dia dos temas comuns.
+PLANTAO = ("plantaoum", "plantaodois", "plantaotres")
+
+
+def eh_plantao(tema):
+    return str(tema or "") in PLANTAO
+
+
+def tema_base(tema):
+    return "geopolitica" if eh_plantao(tema) else tema
+
+
+for _p in PLANTAO:
+    AVISOS[_p] = AVISOS["geopolitica"]
+    BPM[_p] = BPM["geopolitica"]
+    CANAIS_DO_TEMA[_p] = CANAIS_DO_TEMA["geopolitica"]
+    for _lg in FIXO:
+        FIXO[_lg]["aviso"][_p] = FIXO[_lg]["aviso"]["geopolitica"]
+    VERSAO_TXT["en"]["nome"][_p] = "Geopolitics Alert"
+    VERSAO_TXT["es"]["nome"][_p] = "Alerta Geopolítica"
+    redes.HASHTAGS[_p] = redes.HASHTAGS["geopolitica"]
+
+
 def versoes_ligadas():
     v = (os.environ.get("VERSOES") or "nao").strip().lower()
     return [] if v in ("nao", "não", "0", "false", "") else [x for x in re.findall(r"[a-z]{2}", v) if x in VERSAO_TXT]
@@ -767,10 +794,10 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
     for lg in lgs:
         vt = VERSAO_TXT[lg]
         handle = (os.environ.get(f"CANAL_{lg.upper()}") or "").strip().lower()
-        if publicar_agora and (ctx.get("feitos") or {}).get(lg, 0) >= maxdia:
+        if publicar_agora and not eh_plantao(tema) and (ctx.get("feitos") or {}).get(lg, 0) >= maxdia:
             log(tema, lg, f"versao do dia ja saiu ({maxdia}/dia): pulando")
             continue
-        if publicar_agora and tema not in versoes_temas() and hora < tarde:
+        if publicar_agora and not eh_plantao(tema) and tema not in versoes_temas() and hora < tarde:
             log(tema, lg, f"tema fora de VERSOES_TEMAS antes das {tarde}h: pulando (espera um tema preferido)")
             continue
         try:
@@ -800,7 +827,7 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             # Facebook do idioma: independente do YouTube (sai mesmo sem canal YT) e nunca derruba nada
             fb = {}
             try:
-                t_fb = hora_nobre(lg, datetime.now(timezone.utc))
+                t_fb = (datetime.now(timezone.utc) + timedelta(minutes=5)) if eh_plantao(tema) else hora_nobre(lg, datetime.now(timezone.utc))
                 fb = facebook_versao(lg, arq.get(f"{lg}_9x16.mp4"),
                                      texto_fb_versao(lg, rot, tema, dia, (ctx.get("materia") or {}).get(lg), (ctx.get("home") or {}).get(lg), art, cfg2),
                                      t_fb)
@@ -834,7 +861,7 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             yt = youtube(handle)
             agora = datetime.now(timezone.utc)
             iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-            t16 = hora_nobre(lg, agora)
+            t16 = (agora + timedelta(minutes=5)) if eh_plantao(tema) else hora_nobre(lg, agora)  # plantao: noticia quente sai ja
             t9 = t16 + timedelta(minutes=40)
             pod = podcast_yt.episodio_recente(yt, lg, log)  # episodio semanal EN/ES (domingo): 16:9 com link clicavel
             v1 = subir(yt, saidas["16x9"], rot["titulo_youtube"], podcast_yt.linha_short(lg, pod) + re.sub(r"\n{3,}", "\n\n", desc("video")), tags, iso(t16), pasta / lg / "thumb_16x9.jpg", None, vt["lingua"])
@@ -885,6 +912,7 @@ def main():
     hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
     feitos = 0
     tentativas = 0
+    tentados = set()  # 28/12: os 3 temas do plantao podem trazer a mesma materia na mesma rodada
     for it in esc["itens"]:
         if a.tema and it["tema"] != a.tema:
             continue
@@ -898,6 +926,9 @@ def main():
             relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": it["pulado"]})
             continue
         art = it["artigo"]
+        if art["id"] in tentados:
+            relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": "materia ja tentada nesta rodada"})
+            continue
         if not str(art.get("thumbnail_url") or "").startswith("http"):
             # 24/12/2026: materia recem-publicada ainda sem capa (o cron de capas grava em ate 10 min). Em 22/12 23h04 isso
             # derrubou o tema economia com "unknown url type: ''" (log 17). Agora pula sem registrar falha; sai na proxima rodada.
@@ -905,6 +936,7 @@ def main():
             relatorio["itens"].append({"tema": it["tema"], "status": "pulado", "motivo": "materia ainda sem capa"})
             continue
         log(it["tema"], "artigo:", art["titulo"])
+        tentados.add(art["id"])
         tentativas += 1
         try:
             r = edge("roteiro", artigo_id=art["id"])

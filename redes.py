@@ -335,7 +335,7 @@ def ig_tema_hoje(cfg, tema, dia):
     para que saia ~1 por dia. Trocar sem codigo: config do destino instagram no banco,
     {"prioridade": [...], "outros": [...], "outros_cada_n_dias": 3}; 1 = volta a postar todos todo dia."""
     prio = cfg.get("prioridade") or IG_PRIORIDADE
-    if tema in prio:
+    if tema in prio or str(tema).startswith("plantao"):  # 28/12: Plantao Geopolitico (3/dia) sai sempre, como a geopolitica
         return True, "prioridade"
     n = int(cfg.get("outros_cada_n_dias", 3) or 1)
     if n <= 1:
@@ -610,7 +610,7 @@ def pacote_edson(edge, urls, txt, relacionado=""):
 
 
 def site(edge, item, urls, txt, yt_id, duracao):
-    return edge("site", tema=item["tema"], titulo=txt["titulo"], descricao=txt["site_desc"],
+    return edge("site", tema=("geopolitica" if str(item["tema"]).startswith("plantao") else item["tema"]), titulo=txt["titulo"], descricao=txt["site_desc"],
                 youtube_id=yt_id, video_url=urls["16x9_leve"], capa_url=urls["capa_16x9"], duracao=duracao,
                 tags=[t.lstrip("#") for t in txt["tags"]])
 
