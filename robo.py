@@ -777,6 +777,10 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             # sem canal do idioma ainda: monta e manda para a pasta do PC (bucket), so nao vai ao YouTube
             tem_canal = bool(handle) and handle in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}
             r = edge("versao", lg=lg, roteiro=it["roteiro"])
+            if not r.get("ok"):  # 28/12: a IA as vezes devolve JSON torto (ES do tema IA caiu assim); 2a tentativa antes de desistir
+                log(tema, lg, "traducao reprovada na 1a tentativa, tentando de novo:", str(r.get("problemas") or r.get("erro"))[:150])
+                time.sleep(20)
+                r = edge("versao", lg=lg, roteiro=it["roteiro"])
             if not r.get("ok"):
                 raise RuntimeError("traducao reprovada: " + "; ".join(str(x) for x in (r.get("problemas") or [r.get("erro", "?")]))[:300])
             rot = r["roteiro"]

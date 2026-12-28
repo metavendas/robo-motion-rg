@@ -2296,6 +2296,123 @@
     "en": "2027-01-01T13:00:00Z",
     "es": "2027-01-01T14:00:00Z"
    }
+  },
+  {
+   "log_id": 45,
+   "dia": "2026-12-28",
+   "tema": "ia",
+   "roteiro": {
+    "tags": [
+     "IA cobrança por uso",
+     "Atlassian medidor",
+     "GitHub Copilot cobrança",
+     "agentes autônomos IA",
+     "alertas de consumo IA",
+     "custo variável IA"
+    ],
+    "fecho": {
+     "fala": "Entenda o medidor, monitore a cota, ative limites e negocie contratos claros. Sua empresa paga só pelo que usa, sem sustos.",
+     "tela": "Ajuste seu uso e controle a conta"
+    },
+    "gancho": {
+     "fala": "A partir de 3 de dezembro a Atlassian cobra IA por uso, como energia. Veja o que mudou e como evitar surpresas.",
+     "tela": "Sua IA virou conta de luz"
+    },
+    "pontos": [
+     {
+      "fala": "A Atlassian, dona do Jira, mantém a assinatura por usuário, mas adiciona um medidor. Quem ultrapassar a cota paga a diferença a partir de 3 de dezembro.",
+      "tela": "Atlassian inicia cobrança por uso",
+      "destaque": "3 de dez"
+     },
+     {
+      "fala": "Em 1 de junho o GitHub Copilot mudou todos os planos para cobrança por consumo, deixando o modelo fixo de anos.",
+      "tela": "GitHub Copilot já cobra por uso",
+      "destaque": "GitHub"
+     },
+     {
+      "fala": "Agentes de IA executam tarefas complexas, consumindo muito processamento. O preço fixo não cobre, por isso o medidor foi criado.",
+      "tela": "Agentes autônomos aumentam custos",
+      "destaque": "agentes"
+     },
+     {
+      "fala": "Ative alertas, defina teto e verifique a cota. Assim controla o uso e evita faturas como conta de luz.",
+      "tela": "Configure limites e evite surpresas",
+      "destaque": "alerta"
+     }
+    ],
+    "descricao": "A Atlassian começa a cobrar IA por uso a partir de 3/12/2026. O GitHub Copilot já adotou o modelo em 1/06/2026. Agentes autônomos aumentam o consumo de processamento. Aprenda a configurar alertas e limites para evitar surpresas na fatura.",
+    "titulo_youtube": "IA passa a cobrar por uso: Atlassian, GitHub e o fim do preço fixo"
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "artigo": {
+    "id": "cb3a2543-8c75-4abe-a0c2-828e8dcc82a4",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ia-vira-conta-de-luz-preco-fixo-acabou-20261202-bgtx",
+    "slug": "ia-vira-conta-de-luz-preco-fixo-acabou-20261202-bgtx",
+    "tags": [],
+    "resumo": "Ao longo de 2026, as grandes empresas de tecnologia trocaram a assinatura de valor fixo da IA por cobrança conforme o uso. Explicamos o mecanismo por trás da virada, quem lucra e o que o leitor pode fazer para se proteger.",
+    "titulo": "Sua ferramenta de IA vira conta de luz: por que o preço fixo acabou",
+    "categoria": "big-techs",
+    "subtitulo": "A partir de amanhã, mais uma gigante passa a cobrar o uso da IA por \"medidor\". Entenda o que mudou em 2026, quem ganha com isso e como não ser pego de surpresa na próxima fatura.",
+    "capa_credito": "Pixabay / konkapo",
+    "publicado_em": "2026-12-02T12:00:00.180088+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798159278254_whwi51_640.jpg",
+    "visualizacoes": 24
+   },
+   "pt_videos": [
+    {
+     "canal": "@escolaredeglobalai",
+     "formato": "16x9",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "video_id": "77y7igICLN4",
+     "legenda_en": true,
+     "publica_em": "2026-12-28T08:10:27.000Z"
+    },
+    {
+     "canal": "@escolaredeglobalai",
+     "formato": "9x16",
+     "idiomas": [
+      "en",
+      "es-419"
+     ],
+     "podcast": {
+      "id": "_Omlg7e_M9U",
+      "canal": "@jornalredeglobaldecomunicacao",
+      "titulo": "A vaga que nunca foi aberta e a IA | Podcast Rede Global"
+     },
+     "video_id": "yhSI4QJK_7w",
+     "legenda_en": false,
+     "publica_em": "2026-12-28T08:50:27.000Z"
+    }
+   ],
+   "vagas": {
+    "es": "2026-12-28T23:20:00Z"
+   }
   }
  ],
  "escola": [
