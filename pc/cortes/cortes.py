@@ -307,7 +307,7 @@ def cortar():
         if r.returncode != 0:
             print("   falhou:", r.stderr[-300:])
             continue
-        desc = (f"{c['titulo']}\n\nTrecho do programa Rede Global de Comunicação, com Edson.\n"
+        desc = (f"{c['titulo']}\n\nTrecho do programa Rede Global de Comunicação Conhecimento é Poder, com Edson.\n"
                 f"Canal sugerido: {c['canal']} · tema {c['tema']}\n"
                 f"Assine nosso conteúdo em reais: redeglobaldecomunicacao.com.br (botão Assine Já).\n")
         destino.with_suffix(".txt").write_text(desc, encoding="utf-8")

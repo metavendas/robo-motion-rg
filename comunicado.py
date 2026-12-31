@@ -23,7 +23,7 @@ TEMA = "comunicado"
 SITE = "https://www.redeglobaldecomunicacao.com.br"
 TEMATICOS = ["@jornalredeglobaldecomunicacao", "@redeglobaleconomia", "@redeglobaltrabalho",
              "@sauderedeglobal", "@escolaredeglobalai"]  # canais da RG que recebem motions: so o Short
-TAGS = ["Rede Global", "Rede Global de Comunicação", "jornal", "notícias do Brasil", "Brasil", "internacional",
+TAGS = ["Rede Global", "Rede Global de Comunicação Conhecimento é Poder", "jornal", "notícias do Brasil", "Brasil", "internacional",
         "inglês", "espanhol", "app Rede Global", "jornalismo"]
 
 TX = {

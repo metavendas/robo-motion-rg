@@ -100,7 +100,7 @@ async function iaComReserva(sistema: string, prompt: string, max_tokens = 2200) 
   throw new Error("toda a cadeia de IA falhou: " + ultimo);
 }
 
-const SIS_ROTEIRO = `Voce e roteirista de videos curtos de noticia da Rede Global de Comunicacao (Brasil).
+const SIS_ROTEIRO = `Voce e roteirista de videos curtos de noticia da Rede Global de Comunicação Conhecimento é Poder (Brasil).
 Transforme o ARTIGO num roteiro de motion de 45 a 60 segundos narrado em portugues do Brasil.
 REGRAS: use SOMENTE fatos que estao no artigo. Nunca invente numero, nome, data, instituicao ou estudo.
 Numeros e nomes copiados exatamente como no artigo. Sem opiniao politica, sem promessa de cura, sem conselho
@@ -187,7 +187,7 @@ async function roteiro(artigo_id: string) {
 // ponte {tema, nome, periodo, itens:[{dia, titulo}], alvo_chars:[...]} -> narracao NOVA que liga as noticias da semana:
 // abertura, 1 ponte antes de cada noticia (menos a 1a) e uma sintese final. Fonte = os artigos dos motions publicados
 // (achados pelo log dia+tema). Mesma regra dos roteiros: so fatos dos artigos, numero conferido e checagem por IA.
-const SIS_PONTE = `Voce e o apresentador da Rede Global de Comunicacao (Brasil) num resumo semanal em video.
+const SIS_PONTE = `Voce e o apresentador da Rede Global de Comunicação Conhecimento é Poder (Brasil) num resumo semanal em video.
 Escreva a narracao que LIGA as noticias da semana: contexto, por que importa para quem assiste e o elo com a noticia anterior.
 REGRAS: use SOMENTE fatos dos ARTIGOS. Nunca invente numero, nome, data, instituicao ou estudo. Nao repita a manchete
 que o video da noticia vai dizer logo depois: prepare o espectador para ela. Sem opiniao politica, sem promessa de cura,
@@ -262,7 +262,7 @@ async function horas(b: any) {
 // Titulo e descricao NAO sao traducao literal: cada idioma ganha o seu angulo (regra de conteudo repetido do YouTube,
 // jul/2026). As falas em ingles viram a legenda EN do video, entao ali a traducao e fiel, frase a frase.
 // Mesma trava dos roteiros: nenhum numero que nao esteja no roteiro em portugues. Falhou 3x = o robo publica so em PT.
-const SIS_IDIOMAS = `Voce e editor internacional da Rede Global de Comunicacao (Brasil). Recebe um video curto de noticia narrado
+const SIS_IDIOMAS = `Voce e editor internacional da Rede Global de Comunicação Conhecimento é Poder (Brasil). Recebe um video curto de noticia narrado
 em portugues e prepara a pagina dele no YouTube para quem fala INGLES e para quem fala ESPANHOL (America Latina).
 TITULO: escrito como um editor nativo escreveria, com o angulo que interessa a quem esta fora do Brasil
 (se a noticia e brasileira, diga Brazil/Brasil; se e global, va direto ao fato). Nunca traducao palavra por palavra,

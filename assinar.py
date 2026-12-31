@@ -23,7 +23,7 @@ SITE = "https://www.redeglobaldecomunicacao.com.br"
 NOTA_EDSON = "17a81c88-adc2-4b60-8f1d-2304ade27076"  # conversa de anotacoes do Edson no app
 TEMATICOS = ["@jornalredeglobaldecomunicacao", "@redeglobaleconomia", "@redeglobaltrabalho",
              "@sauderedeglobal", "@escolaredeglobalai"]  # canais da RG que recebem motions: so o Short curto
-TAGS = ["Rede Global", "Rede Global de Comunicação", "assinatura", "jornalismo independente", "geopolítica",
+TAGS = ["Rede Global", "Rede Global de Comunicação Conhecimento é Poder", "assinatura", "jornalismo independente", "geopolítica",
         "Rede Global Responde", "live", "podcast", "Vale a pena rever", "notícias do Brasil"]
 
 TIT = "Assine a Rede Global: jornalismo independente, geopolítica e análise de poder"

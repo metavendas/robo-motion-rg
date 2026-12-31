@@ -471,6 +471,11 @@ def longo_da_semana(yt):
         return None
 
 
+# Nome oficial e apoio (regra imutavel do Edson, 31/12/2026)
+ASSINATURA_RG = ("Rede Global de Comunicação Conhecimento é Poder\n"
+                 "Apoio: Rede Global Consultoria e Assessoria em Inteligência Artificial, Marketing e Planejamento Estratégico")
+
+
 def publicar(item, saidas, dados, pasta):
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
     tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg["nome"]]
@@ -481,6 +486,7 @@ def publicar(item, saidas, dados, pasta):
         return (f"⭐ {redes.assinar_txt('youtube', tema, dados['dia'], ex)}\n" + (f"{est}\n" if est else "") + "\n"
                 f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
                 f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
+                f"{ASSINATURA_RG}\n\n"
                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
     titulo = limpa(rot["titulo_youtube"])
     loc = localizar(item, dados, pasta)
