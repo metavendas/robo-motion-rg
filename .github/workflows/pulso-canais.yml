@@ -1,17 +1,23 @@
 # Movimento dos canais quase ao vivo (25/12/2026): a cada 30 min le as views das publicacoes dos
 # ultimos 3 dias e manda o ganho por canal para o admin (voz e painel ao lado do mapa). So le numeros.
+# 31/12/2026 (tempo real): o agendamento do GitHub pulava rodadas (5 em 30 h em vez de 60). Agora cada
+# execucao fica ~5h40 lendo a cada 15 min e, no fim, chama a proxima sozinha (workflow_dispatch pelo
+# GITHUB_TOKEN). O cron ficou de reserva, caso a corrente se quebre; a concurrency impede duas ao mesmo tempo.
 name: pulso-canais
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7 */3 * * *"
   workflow_dispatch:
 concurrency:
   group: pulso-canais
   cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write
 jobs:
   pulso:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +32,16 @@ jobs:
           YT_TOKENS: ${{ secrets.YT_TOKENS }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-        run: python pulso.py
+        run: |
+          fim=$(( $(date +%s) + 340*60 ))
+          while [ $(date +%s) -lt $fim ]; do
+            ini=$(date +%s)
+            timeout 6m python pulso.py || echo "rodada falhou (segue na proxima)"
+            espera=$(( 900 - ($(date +%s) - ini) ))
+            [ $espera -gt 0 ] && [ $(( $(date +%s) + espera )) -lt $fim ] && sleep $espera || break
+          done
+      - name: Chamar a proxima corrente
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pulso-canais.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" || echo "falhou chamar a proxima; o cron de reserva retoma"
