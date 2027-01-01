@@ -1,0 +1,73 @@
+# Publicacao UNICA do motion "Novos idiomas no site" (pedido do Edson em 01/01/2027). PT agora; EN e ES no horario nobre.
+# Videos e capas: bucket publico robo-motion/2027-01-01/idiomas/ (md5 conferido). Segredos do robo.
+name: idiomas-motion
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/idiomas-motion.yml"]   # roda UMA vez quando este arquivo entra no main
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Refazer so estes passos (ex.: pt_instagram,en_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+      idiomas:
+        description: "pt,en,es"
+        required: false
+        default: "pt,en,es"
+concurrency:
+  group: idiomas-motion
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+          mkdir -p entrada && cd entrada
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2027-01-01/idiomas
+          for f in master_pt_9x16.mp4 capa_pt_9x16.jpg master_pt_16x9.mp4 capa_pt_16x9.jpg master_en_9x16.mp4 capa_en_9x16.jpg master_en_16x9.mp4 capa_en_16x9.jpg master_es_9x16.mp4 capa_es_9x16.jpg master_es_16x9.mp4 capa_es_16x9.jpg; do curl -sSf -o $f $B/$f; done
+          printf '%s\n' \
+            "e34f1890318a710fe8f933152f196427  master_pt_9x16.mp4" \
+            "2dcdfa2b60d5f8fab9e8869f73cd534b  capa_pt_9x16.jpg" \
+            "676d38224825ff9611da2656d3eb76ed  master_pt_16x9.mp4" \
+            "16d38a1dcde7cdb9f3247a5bf1738dea  capa_pt_16x9.jpg" \
+            "7a759d1aea4888bc5e6f336d0434b6c7  master_en_9x16.mp4" \
+            "4a9f18720493e3f24808f2b3f834b246  capa_en_9x16.jpg" \
+            "a99e5c12d34e350946fbb356b6bdedca  master_en_16x9.mp4" \
+            "af42bd3df964c5b0ff3528cba1cd1a81  capa_en_16x9.jpg" \
+            "1b46985014be3a0e072dd3895882baee  master_es_9x16.mp4" \
+            "b6bfe7424af9864737243fda7de2a36f  capa_es_9x16.jpg" \
+            "0d3d5d5f5642b8f3e446d2e8e6669a48  master_es_16x9.mp4" \
+            "56a3dcd28bb499620411a954c6fe8eb5  capa_es_16x9.jpg" \
+            | md5sum -c
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python idiomas_motion.py --so "${{ inputs.so }}" --idiomas "${{ inputs.idiomas || 'pt,en,es' }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: idiomas-motion-${{ github.run_id }}
+          path: idiomas-motion*.json
+          retention-days: 30
