@@ -1,0 +1,126 @@
+{
+ "programa": "Rede Global Responde",
+ "edicao": 1,
+ "bucket": "2027-01-01/responde",
+ "prefixo": "ed1",
+ "pagina": {
+  "pt": "https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1",
+  "en": "https://www.redeglobaldecomunicacao.com.br/en/video/rede-global-responde-episode-1",
+  "es": "https://www.redeglobaldecomunicacao.com.br/es/video/rede-global-responde-edicion-1"
+ },
+ "yt_pt_preferencia": [
+  "@jornalredeglobaldecomunicacao",
+  "@escolaredeglobalai",
+  "@redeglobaleconomia",
+  "@redeglobaltrabalho",
+  "@especialistasai",
+  "@sauderedeglobal"
+ ],
+ "recortes": [
+  {
+   "id": "r1",
+   "dia": "2027-01-01",
+   "tema": "geopolitica",
+   "idiomas": {
+    "pt": {
+     "titulo": "Cuba não é um caso isolado: o que está por trás do ataque",
+     "legenda": "Cuba não é um caso isolado. Irã, Panamá, Groenlândia e agora Cuba: o que liga esses pontos é a disputa dos Estados Unidos com a China, e quase ninguém na grande mídia conecta os fatos.\n\nNo Rede Global Responde de hoje, Edson analisa o que está por trás do ataque a Cuba.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #Cuba #China #EstadosUnidos #Geopolítica",
+     "arquivos": {
+      "ed1_r1_pt_9x16_leve.mp4": "9d1f31500ef004d1e413ec511bd61627",
+      "capa_ed1_r1_pt_9x16.jpg": "04e57c35e0c7e998e870bd65329690f5",
+      "ed1_r1_pt_16x9_leve.mp4": "72a71b64a233f5a6197bf26110392bda",
+      "capa_ed1_r1_pt_16x9.jpg": "cf130c88aadeb197c87603c658af71a4"
+     }
+    },
+    "en": {
+     "titulo": "Cuba is not an isolated case: what lies behind the attack",
+     "legenda": "Cuba is not an isolated case. Iran, Panama, Greenland and now Cuba: what connects these dots is the US dispute with China, and almost no one in the mainstream media connects the facts.\n\nOn today's Rede Global Responde, Edson explains what lies behind the attack on Cuba. In Portuguese, with English subtitles.\n\n▶ Full program (subscribers): https://www.redeglobaldecomunicacao.com.br/en/video/rede-global-responde-episode-1\n📰 Read the analysis: https://www.redeglobaldecomunicacao.com.br/en/news/cuba-iran-panama-and-greenland-the-map-that-shows-the-white-houses-real-target\n📲 Follow the Rede Global app: https://www.redeglobaldecomunicacao.com.br/app · Google Play: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Live Monday to Friday, 1 p.m. Brasília time (4 p.m. GMT), 30 minutes.\n\n#RedeGlobal #Cuba #China #UnitedStates #Geopolitics #Technate",
+     "arquivos": {
+      "ed1_r1_en_9x16_leve.mp4": "1b967f7ac2a0642e6ef572cdf7dafccf",
+      "capa_ed1_r1_en_9x16.jpg": "9367e5012b7ed32b58138927fee116cc",
+      "ed1_r1_en_16x9_leve.mp4": "b68c16917cea68e76abe3ca41e2c7fd0",
+      "capa_ed1_r1_en_16x9.jpg": "26c30781d0a1dce78d9ceb1a39799438"
+     }
+    },
+    "es": {
+     "titulo": "Cuba no es un caso aislado: lo que hay detrás del ataque",
+     "legenda": "Cuba no es un caso aislado. Irán, Panamá, Groenlandia y ahora Cuba: lo que une estos puntos es la disputa de Estados Unidos con China, y casi nadie en los grandes medios conecta los hechos.\n\nEn el Rede Global Responde de hoy, Edson explica lo que hay detrás del ataque a Cuba. En portugués, con subtítulos en español.\n\n▶ Programa completo (suscriptores): https://www.redeglobaldecomunicacao.com.br/es/video/rede-global-responde-edicion-1\n📰 Lea el análisis: https://www.redeglobaldecomunicacao.com.br/es/noticias/cuba-iran-panama-y-groenlandia-el-mapa-que-muestra-el-verdadero-objetivo-de-la-casa-blanca\n📲 Siga la app Rede Global: https://www.redeglobaldecomunicacao.com.br/app · Google Play: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 En vivo de lunes a viernes, 13 h de Brasilia (16 h GMT), 30 minutos.\n\n#RedeGlobal #Cuba #China #EstadosUnidos #Geopolítica #Technate",
+     "arquivos": {
+      "ed1_r1_es_9x16_leve.mp4": "8a71bec609fd5ad6a774122eb1381d33",
+      "capa_ed1_r1_es_9x16.jpg": "b839c582fe6ac4d3bad508b6c7f730d0",
+      "ed1_r1_es_16x9_leve.mp4": "29ba5af0bb1ec57be9f901166223c9be",
+      "capa_ed1_r1_es_16x9.jpg": "a5974296b52da6c23910252024a80a11"
+     }
+    }
+   }
+  },
+  {
+   "id": "r2",
+   "dia": "2027-01-02",
+   "tema": "geopolitica",
+   "idiomas": {
+    "pt": {
+     "titulo": "Guerra move a indústria de armas, e as armas movem o setor financeiro",
+     "legenda": "Ataque hacker aqui, ataque hacker ali. As coisas não são bem assim do jeito que contam. Guerra move a indústria de armas, e a indústria de armas move o setor financeiro: é a mesma agenda em andamento.\n\nNo Rede Global Responde, Edson explica o que está por trás dessa engrenagem.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #Guerra #Geopolítica #IndústriaDeArmas #PoderEVigilância",
+     "arquivos": {
+      "ed1_r2_pt_9x16_leve.mp4": "683412a1d93d70741d00b56f6c769c57",
+      "capa_ed1_r2_pt_9x16.jpg": "6c9d7fe1be223ca28b7124585170c287",
+      "ed1_r2_pt_16x9_leve.mp4": "0934a788c668430b90de16827f2852e8",
+      "capa_ed1_r2_pt_16x9.jpg": "fabc6f7a7c68523157e7da2f03e370b5"
+     }
+    }
+   }
+  },
+  {
+   "id": "r3",
+   "dia": "2027-01-03",
+   "tema": "economia",
+   "idiomas": {
+    "pt": {
+     "titulo": "Por que correr para o Paraguai pode ser um erro",
+     "legenda": "Com a Selic lá em cima, vale mais deixar o dinheiro parado do que investir no Brasil. E tem gente largando tudo para ir ao Paraguai porque um influenciador mandou. Para empresa, pode fazer sentido fiscal. Para a pessoa física, a conta é outra.\n\nNo Rede Global Responde, Edson mostra por que não vale correr atrás de guru de internet.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #Selic #Paraguai #Economia #Brasil",
+     "arquivos": {
+      "ed1_r3_pt_9x16_leve.mp4": "0cf93998c1762ed2b8fe97f66df0e68a",
+      "capa_ed1_r3_pt_9x16.jpg": "31eeb0fd938b3e33d28a5c65aeb15e0a",
+      "ed1_r3_pt_16x9_leve.mp4": "18cc492a44d2633a4104b3184ca0f1d1",
+      "capa_ed1_r3_pt_16x9.jpg": "40e282bd8d44aefc08689fefe5d34099"
+     }
+    }
+   }
+  },
+  {
+   "id": "r4",
+   "dia": "2027-01-04",
+   "tema": "economia",
+   "idiomas": {
+    "pt": {
+     "titulo": "Brasil em fase ruim: é hora de economizar",
+     "legenda": "O Brasil está numa fase ruim. A Selic pode até cair, mas o endividamento é enorme e quase todo mundo está no vermelho. Não é hora de entrar em negócio que você não conhece.\n\nNo Rede Global Responde, o recado é direto: é hora de economizar e guardar dinheiro.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #Economia #Endividamento #Selic #FinançasPessoais",
+     "arquivos": {
+      "ed1_r4_pt_9x16_leve.mp4": "8654926b90655adee67fbff6bc04f545",
+      "capa_ed1_r4_pt_9x16.jpg": "bbdca0841250be1781840481f7b3d171",
+      "ed1_r4_pt_16x9_leve.mp4": "97e6881c818e2d65530d82a4f0a59c0c",
+      "capa_ed1_r4_pt_16x9.jpg": "5f62341cc26d9b733c011d7f6226a090"
+     }
+    }
+   }
+  },
+  {
+   "id": "r5",
+   "dia": "2027-01-05",
+   "tema": "institucional",
+   "idiomas": {
+    "pt": {
+     "titulo": "Por que a Rede Global não repete o que a mídia fala",
+     "legenda": "Portal copiando portal, Ctrl+C, Ctrl+V. Na Rede Global isso não acontece. Quando você vê o selo Visão RG, é a nossa análise: o que está por trás da informação, não a repetição do que a mídia fala.\n\nNo Rede Global Responde, Edson explica o nosso tom de voz.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #VisãoRG #Jornalismo #Mídia #Informação",
+     "arquivos": {
+      "ed1_r5_pt_9x16_leve.mp4": "55679edd9104f1f47a86d4f783872021",
+      "capa_ed1_r5_pt_9x16.jpg": "fddfc4a49b4edd7ed6b32327b4f2269c",
+      "ed1_r5_pt_16x9_leve.mp4": "2df7c33512e89979bbcdcbf4965a50e3",
+      "capa_ed1_r5_pt_16x9.jpg": "aa0879de54cb6121418acda8602ec110"
+     }
+    }
+   }
+  }
+ ]
+}

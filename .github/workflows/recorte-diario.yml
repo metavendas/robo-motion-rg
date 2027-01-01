@@ -1,0 +1,59 @@
+# Recorte diario de programa (Rede Global Responde e proximas edicoes), 01/01/2027.
+# Todo dia 17h de Brasilia (20h UTC): acha em recortes/*.json o recorte do dia e publica (PT na hora; EN 20h e ES 22h
+# de Brasilia, agendados, fora das 19h e 21h dos motions). Canais so nos dias deles no rodizio (canal_rodizio).
+# Nova edicao = novo manifesto em recortes/ + arquivos no bucket robo-motion (md5 no manifesto). Nada a mudar aqui.
+name: recorte-diario
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "AAAA-MM-DD (vazio = hoje em Brasilia)"
+        required: false
+      idiomas:
+        description: "pt, en, es (vazio = todos do recorte)"
+        required: false
+      so:
+        description: "Refazer so estes passos (ex.: pt_instagram,en_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: recorte-diario
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python recorte_diario.py --dia "${{ inputs.dia }}" --idiomas "${{ inputs.idiomas }}" --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorte-diario-${{ github.run_id }}
+          path: recorte-diario*.json
+          retention-days: 30
