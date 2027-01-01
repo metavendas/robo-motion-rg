@@ -694,6 +694,24 @@ def versoes_temas():
     return [x for x in re.split(r"[,\s]+", v) if x]
 
 
+# 01/01/2027 (teste EUA de 14 dias aprovado pelo Edson): a versao EN do dia prefere Brasil para o publico americano,
+# Poder e Vigilancia e Empresarial (RPC i18n_foco_en no banco do site) ou os temas economia/geopolitica/plantao.
+# Antes de VERSOES_TARDE espera um desses; depois, qualquer tema serve (o idioma nao fica sem video). ES nao muda.
+TEMAS_EN_FOCO = ("economia", "geopolitica")
+
+
+def foco_en(artigo_id):
+    """Caderno-foco da materia (brasil, poder, empresarial) ou None. Falha fechada: sem banco, vale so o tema."""
+    try:
+        req = urllib.request.Request(rodizio.URL.replace("rodizio_hoje", "i18n_foco_en"), data=json.dumps({"p_artigo": artigo_id}).encode(),
+                                     method="POST", headers={"Content-Type": "application/json", "apikey": rodizio.ANON, "Authorization": f"Bearer {rodizio.ANON}"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r) or None
+    except Exception as e:
+        print("foco_en: banco sem resposta:", str(e)[:150], flush=True)
+        return None
+
+
 def hora_nobre(lg, agora):
     """Proxima hora nobre do idioma, se cair entre 15 min e 20 h a partir de agora; senao, em 5 minutos."""
     h = HORA_NOBRE_UTC.get(lg)
@@ -824,7 +842,13 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
         if publicar_agora and not eh_plantao(tema) and (ctx.get("feitos") or {}).get(lg, 0) >= maxdia:
             log(tema, lg, f"versao do dia ja saiu ({maxdia}/dia): pulando")
             continue
-        if publicar_agora and not eh_plantao(tema) and tema not in versoes_temas() and hora < tarde:
+        if lg == "en" and publicar_agora and not eh_plantao(tema) and hora < tarde and tema not in TEMAS_EN_FOCO:
+            cad = foco_en(art.get("id"))
+            if not cad:
+                log(tema, lg, f"EN espera Brasil, Poder e Vigilancia, Empresarial ou economia/geopolitica antes das {tarde}h: pulando")
+                continue
+            log(tema, lg, "EN: materia do caderno", cad)
+        elif publicar_agora and not eh_plantao(tema) and tema not in versoes_temas() and hora < tarde:
             log(tema, lg, f"tema fora de VERSOES_TEMAS antes das {tarde}h: pulando (espera um tema preferido)")
             continue
         try:
