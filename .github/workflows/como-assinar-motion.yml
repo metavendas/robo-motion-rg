@@ -35,8 +35,7 @@ jobs:
           mkdir -p entrada && cd entrada
           B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2027-01-01/assinar
           for f in master_pt_9x16.mp4 capa_pt_9x16.jpg master_pt_16x9.mp4 capa_pt_16x9.jpg; do curl -sSf -o $f $B/$f; done
-          printf '%s
-' \
+          printf '%s\n' \
             "28feba617ce7d2dfb1a3c6e5baa69de2  master_pt_9x16.mp4" \
             "72fa56d18ad213aa21245f41f5af4ff0  capa_pt_9x16.jpg" \
             "ffd8f9a4f4787230b10695c951eecbb3  master_pt_16x9.mp4" \
