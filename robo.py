@@ -160,7 +160,7 @@ def foto_da_materia(art, pasta: Path):
     entao a capa do motion repete so a foto da mesma materia, nunca a de outra. Fica de fora a capa da SECAO e a NEUTRA
     (iguais em varias materias) e capa sem credito. Falhou = sem foto_capa.jpg, a capa sai sem foto como antes."""
     u = str(art.get("thumbnail_url") or "")
-    if not art.get("capa_credito") or "/secao/" in u or "/neutra/" in u:
+    if not art.get("capa_credito") or "/secao/" in u or "/neutra/" in u or not u.strip().startswith("http"):  # 01/01/2027: endereco vazio nem tenta
         return None
     for url in dict.fromkeys([re.sub(r"_640(\.jpe?g)$", r"\1", u), u]):
         try:
@@ -574,6 +574,11 @@ def edge_pacote(acao, timeout=100, **corpo):
 def abertura_b(it, dia, pasta: Path, nw):
     """Monta a variante B. Devolve None (e o motion segue so com a A) se estiver desligado ou se qualquer passo falhar."""
     if not ab_ligado():
+        return None
+    if (it.get("roteiro") or {}).get("gancho_da_materia"):
+        # 01/01/2027 (Edson aprovou): o gancho e o paragrafo "O que esta por tras" da materia, palavra por palavra.
+        # A abertura B reescreve o gancho pela IA, entao esses motions saem so com a A (a propria materia) em todo lugar.
+        log(it["tema"], "abertura B pulada: gancho copiado da materia")
         return None
     try:
         rot = it["roteiro"]
