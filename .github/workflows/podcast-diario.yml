@@ -6,10 +6,9 @@
 # PODCAST_CANAL_PT, CANAL_EN e CANAL_ES; vazia = aquele idioma nao vai ao YouTube. O principal fica travado no codigo.
 name: podcast-diario
 on:
-  schedule:
-    - cron: "0 10 * * *"     # PT diario
-    - cron: "0 12 * * 0"     # EN semanal (domingo)
-    - cron: "30 12 * * 0"    # ES semanal (domingo)
+  # Agendamento DESLIGADO em 01/01/2027 (Edson escolheu no cartao "Desligar o antigo"): o podcast diario agora e o
+  # podcast-motions (audio dos motions de ontem, sem voz nova), dentro do motion-diario. Este workflow fica so para
+  # disparo manual (ex.: episodio da serie Livro Aberto com materia escolhida).
   workflow_dispatch:
     inputs:
       idioma:
