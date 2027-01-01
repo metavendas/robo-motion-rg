@@ -20,6 +20,8 @@ import json, os, re, subprocess, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import rodizio
+
 BRT = timezone(timedelta(hours=-3))
 
 GRAPH = "https://graph.facebook.com/" + os.environ.get("META_GRAPH_VERSAO", "v24.0")
@@ -31,7 +33,10 @@ HASHTAGS = {
     "trabalho": ["#trabalho", "#carreira", "#empreendedorismo", "#emprego"],
     "geopolitica": ["#geopolitica", "#mundo", "#noticias", "#internacional"],
     "ia": ["#inteligenciaartificial", "#tecnologia", "#educacao", "#IA"],
+    "especialistas": ["#ciencia", "#tecnologia", "#especialistas", "#futuro"],
 }
+# 01/01/2027: destinos do robo que entram no rodizio (site, app e o pacote do Edson saem todo dia)
+RODIZIO_CANAL = {"telegram": "telegram", "instagram": "instagram", "threads": "threads", "linkedin": "linkedin", "facebook": "facebook"}
 PAGINAS_FB = ["Conhecimento é Poder", "Canal Metavendas Brazil"]
 
 
@@ -325,7 +330,7 @@ def _tg_legenda(titulo, desc, meio, tags, limite=1000):
 
 # ------------------------------------------------------------------ redes
 IG_PRIORIDADE = ("geopolitica", "economia")
-IG_OUTROS = ("saude", "ia", "trabalho")
+IG_OUTROS = ("saude", "ia", "trabalho", "especialistas")
 
 
 def ig_tema_hoje(cfg, tema, dia):
@@ -669,6 +674,9 @@ def distribuir(edge, item, saidas, dados, pasta, dia, yt_videos, ab=None):
         info = dest.get(nome)
         if not info or not info["ativo"] or info["pausado"]:
             res[nome] = {"pulado": "desligado ou pausado"}
+            continue
+        if nome in RODIZIO_CANAL and not rodizio.pode("pt", RODIZIO_CANAL[nome]):
+            res[nome] = {"pulado": "fora do dia no rodizio"}  # 01/01/2027: rodizio de canais
             continue
         if segredo and not os.environ.get(segredo, "").strip():
             res[nome] = {"pulado": f"sem segredo {segredo}"}

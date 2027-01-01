@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import redes
+import rodizio  # 01/01/2027: rodizio de canais (cada rede e cada canal do YouTube so nos dias dele)
 # 25/12/2026: canal do Telegram de cada idioma, logo depois do link da materia (o clique e contado em /tg/<lg>/?o=youtube)
 TG_CONVITE = {"en": "📲 Telegram: https://www.redeglobaldecomunicacao.com.br/tg/en/?o=youtube",
               "es": "📲 Telegram: https://www.redeglobaldecomunicacao.com.br/tg/es/?o=youtube"}
@@ -44,8 +45,9 @@ AVISOS = {
     "trabalho": "Conteúdo informativo. Não é recomendação de investimento.",
     "geopolitica": "",
     "ia": "Conteúdo informativo, conferido com a matéria publicada.",
+    "especialistas": "Conteúdo informativo, conferido com a matéria publicada.",
 }
-BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96, "ia": 98}
+BPM = {"saude": 92, "economia": 100, "trabalho": 104, "geopolitica": 96, "ia": 98, "especialistas": 94}
 # Mudanca 6 (21/12/2026): 4 moldes que se alternam, para os motions nao terem cara de fabrica.
 # 0 Painel · 1 Manchete · 2 Ficha · 3 Linha do tempo. Cada molde muda composicao, corte, ritmo (folga apos a fala
 # e andamento da trilha) e, por consequencia, a capa. Variavel MOLDES do GitHub restringe (ex.: "0,2").
@@ -70,8 +72,10 @@ CANAIS_DO_TEMA = {
     "geopolitica": {"@jornalredeglobaldecomunicacao"},
     # 22/12/2026 (Edson, "Ligar agora" + "inclua IA, tecnologia e Educação"): 1 motion/dia na Escola AI
     "ia": {"@escolaredeglobalai"},
+    # 01/01/2027 (programacao nova aprovada): Especialistas AI volta, com ciencia, espaco, quantica, energia e ciberseguranca
+    "especialistas": {"@especialistasai"},
 }
-NUNCA_GEO = {"@escolaredeglobalai", "@sauderedeglobal"}
+NUNCA_GEO = {"@escolaredeglobalai", "@sauderedeglobal", "@especialistasai"}
 
 
 def canais_permitidos(tema, handle_banco):
@@ -342,7 +346,8 @@ FIXO = {
            "aviso": {"saude": "For information only. Not a substitute for advice from a doctor or nutritionist.",
                      "economia": "For information only. Not investment advice.",
                      "trabalho": "For information only. Not investment advice.", "geopolitica": "",
-                     "ia": "For information only. Checked against the published article."}},
+                     "ia": "For information only. Checked against the published article.",
+                     "especialistas": "For information only. Checked against the published article."}},
     "es": {"materia": "Nota completa (en portugués) en Rede Global:",
            "audio": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
            "audio_sem_cc": "Narrado en portugués. Doblaje al español (cuando esté disponible) en el menú de pista de audio.",
@@ -352,7 +357,8 @@ FIXO = {
            "aviso": {"saude": "Contenido informativo. No reemplaza la orientación de un médico o nutricionista.",
                      "economia": "Contenido informativo. No es una recomendación de inversión.",
                      "trabalho": "Contenido informativo. No es una recomendación de inversión.", "geopolitica": "",
-                     "ia": "Contenido informativo, verificado con la nota publicada."}},
+                     "ia": "Contenido informativo, verificado con la nota publicada.",
+                     "especialistas": "Contenido informativo, verificado con la nota publicada."}},
 }
 
 
@@ -510,6 +516,12 @@ def publicar(item, saidas, dados, pasta):
     agora = datetime.now(timezone.utc)
     feitos = []
     for handle in canais_permitidos(tema, cfg["canal_handle"]):
+        if not rodizio.pode("pt", "youtube", handle):  # 01/01/2027: canal fora do dia no rodizio (o motion segue no site, app e redes do dia)
+            log(tema, handle, "fora do dia no rodizio: sem YouTube hoje")
+            continue
+        if handle.lower() not in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}:
+            log(tema, handle, "sem token deste canal em YT_TOKENS: sem YouTube, segue nas outras redes")
+            continue
         yt = youtube(handle)
         longo = longo_da_semana(yt)  # mudanca 1: o motion aponta para o video longo da semana do mesmo canal
         principal = handle == PRINCIPAL
@@ -602,7 +614,7 @@ def _data_es(dia): a, m, d = dia.split("-"); return f"{int(d)} {MESES['es'][int(
 VERSAO_TXT = {
     "en": {"locale": "en-US", "lingua": "en", "data": _data_en, "acervo": "Daily news from Brazil",
            "nome": {"saude": "Health", "economia": "Economy", "trabalho": "Work & Investing", "geopolitica": "Geopolitics",
-                    "ia": "AI, Tech & Education"},
+                    "ia": "AI, Tech & Education", "especialistas": "Experts: Science & Tech"},
            "cta_fala": "For the full story, visit the Rede Global website. The link is in the description. And subscribe for daily news from Brazil.",
            "sintetica": "Narrated with a synthetic voice. Script checked against the published article.",
            "trad": {"NOTÍCIAS": "NEWS", "EM RESUMO": "THE BOTTOM LINE", "HOJE EM": "TODAY IN", "PONTOS": "POINTS", "DE": "OF",
@@ -612,7 +624,7 @@ VERSAO_TXT = {
                     "A SEMANA EM": "THE WEEK IN"}},
     "es": {"locale": "es-US", "lingua": "es-419", "data": _data_es, "acervo": "Noticias de Brasil todos los días",
            "nome": {"saude": "Salud", "economia": "Economía", "trabalho": "Trabajo e Inversiones", "geopolitica": "Geopolítica",
-                    "ia": "IA, Tecnología y Educación"},
+                    "ia": "IA, Tecnología y Educación", "especialistas": "Expertos: Ciencia y Tecnología"},
            "cta_fala": "Para leer la nota completa, visita el sitio de Rede Global. El enlace está en la descripción. Y suscríbete para recibir las noticias de Brasil todos los días.",
            "sintetica": "Narrado con voz sintética. Guion verificado con la nota publicada.",
            "trad": {"NOTÍCIAS": "NOTICIAS", "EM RESUMO": "EN RESUMEN", "HOJE EM": "HOY EN", "PONTOS": "PUNTOS", "DE": "DE",
@@ -781,6 +793,10 @@ def texto_fb_versao(lg, rot, tema, dia, mat, home, art, cfg2):
                   f"{aviso}\n{vt['sintetica']}\n\n#RedeGlobal #{tag} #{'Brazil' if lg == 'en' else 'Brasil'}")
 
 
+class _ForaDoDia(Exception):
+    pass
+
+
 def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
     """Monta (e publica, se publicar_agora) as versoes EN/ES do motion que acabou de sair em portugues."""
     tema, cfg, art = it["tema"], it["config"], it["artigo"]
@@ -809,6 +825,11 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
         try:
             # sem canal do idioma ainda: monta e manda para a pasta do PC (bucket), so nao vai ao YouTube
             tem_canal = bool(handle) and handle in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}
+            yt_dia = rodizio.pode(lg, "youtube")  # 01/01/2027: YouTube do idioma so nos dias dele
+            fb_dia = rodizio.pode(lg, "facebook")
+            if publicar_agora and not yt_dia and not fb_dia:
+                log(tema, lg, "rodizio: nem YouTube nem Facebook do idioma hoje, versao pulada")
+                continue
             r = edge("versao", lg=lg, roteiro=it["roteiro"])
             if not r.get("ok"):  # 28/12: a IA as vezes devolve JSON torto (ES do tema IA caiu assim); 2a tentativa antes de desistir
                 log(tema, lg, "traducao reprovada na 1a tentativa, tentando de novo:", str(r.get("problemas") or r.get("erro"))[:150])
@@ -833,11 +854,15 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             # Facebook do idioma: independente do YouTube (sai mesmo sem canal YT) e nunca derruba nada
             fb = {}
             try:
+                if not fb_dia:
+                    raise _ForaDoDia()
                 t_fb = (datetime.now(timezone.utc) + timedelta(minutes=5)) if eh_plantao(tema) else hora_nobre(lg, datetime.now(timezone.utc))
                 fb = facebook_versao(lg, arq.get(f"{lg}_9x16.mp4"),
                                      texto_fb_versao(lg, rot, tema, dia, (ctx.get("materia") or {}).get(lg), (ctx.get("home") or {}).get(lg), art, cfg2),
                                      t_fb)
                 log(tema, lg, "facebook:", fb.get("status"), ", ".join(p["pagina"] for p in fb.get("paginas", [])))
+            except _ForaDoDia:
+                fb = {"status": "pulado", "motivo": "fora do dia no rodizio"}
             except Exception as e:
                 log(tema, lg, "facebook FALHOU:", str(e)[:300])
                 fb = {"status": "falhou", "erro": str(e)[:300]}
@@ -846,6 +871,10 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
                 except Exception:
                     pass
             item["facebook"] = fb
+            if tem_canal and not yt_dia:
+                log(tema, lg, "YouTube do idioma fora do dia no rodizio: so arquivos e Facebook")
+                out.append({**item, "status": "so_arquivos", "motivo": "rodizio"})
+                continue
             if not tem_canal:
                 log(tema, lg, "sem canal do idioma ainda: so arquivos para a pasta do PC")
                 out.append({**item, "status": "so_arquivos"})
@@ -914,6 +943,10 @@ def main():
     dia = a.dia or dia_brt()
     saida = Path(a.saida)
     esc = edge("escolher", dia=dia)
+    # 01/01/2027: temas cujo canal do YouTube publica hoje vao na frente; os outros completam a grade so no site, app e redes
+    yt_hoje = set(rodizio.yt_pt_hoje(dia if a.dia else None))
+    if yt_hoje:
+        esc["itens"].sort(key=lambda it: 0 if str((it.get("config") or {}).get("canal_handle") or "").lower() in yt_hoje else 1)
     relatorio = {"dia": dia, "itens": []}
     hora = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
     feitos = 0

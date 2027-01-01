@@ -43,7 +43,23 @@ def canal(lg):
         return ""
     if h and not h.startswith("@"):
         h = "@" + h
+    if lg == "pt":
+        h = canal_pt_do_dia(h)
     return h
+
+
+def canal_pt_do_dia(padrao):
+    """01/01/2027 (programacao nova aprovada): o podcast PT vai ao canal do YouTube que publica hoje no rodizio.
+    O canal padrao ganha se estiver no dia; senao, o primeiro canal do dia que tenha token. Sem rodizio: o padrao."""
+    try:
+        import rodizio
+        dia = rodizio.yt_pt_hoje()
+    except Exception:
+        return padrao
+    if not dia or padrao in dia:
+        return padrao
+    toks = {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}
+    return next((x for x in dia if x in toks), padrao)
 
 
 def _cliente(handle):
