@@ -41,7 +41,7 @@ jobs:
       - name: Ferramentas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q numpy scipy google-api-python-client google-auth "opencv-python-headless<5"
+          pip install -q numpy scipy pillow google-api-python-client google-auth "opencv-python-headless<5"
           npm install --no-save playwright@1
       - name: Robo
         env:
@@ -72,6 +72,25 @@ jobs:
           [ -n "${{ inputs.tema }}" ] && ARGS="$ARGS --tema ${{ inputs.tema }}"
           [ "${{ inputs.publicar }}" = "false" ] && ARGS="$ARGS --sem-publicar"
           python robo.py $ARGS
+      # Podcast dos motions (01/01/2027, pedido do Edson: "audios aproveitados dos motions"): 1 episodio por idioma por
+      # dia com o audio dos motions de ONTEM, sem voz nova. A 1a rodada do dia (8h BRT, disparo do banco) publica; as
+      # outras so conferem que ja existe (guid do dia) e saem em segundos. Nunca derruba o motion.
+      - name: Podcast dos motions de ontem
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          PODCAST_CANAL_PT: ${{ vars.PODCAST_CANAL_PT }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+        run: |
+          if [ "${{ inputs.checar_redes }}" = "true" ] || [ "${{ inputs.publicar }}" = "false" ]; then exit 0; fi
+          H=$(TZ=America/Sao_Paulo date +%H)
+          if [ "$H" -lt 7 ]; then echo "antes das 7h BRT: o episodio de ontem sai na rodada das 8h"; exit 0; fi
+          python podcast_motions.py --idioma todos --saida saida_podcast_motions
       - name: Guardar videos e relatorio (7 dias)
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,4 +103,5 @@ jobs:
             saida/*/dados.json
             saida/*/idiomas.json
             saida/*/legenda_en.srt
+            saida_podcast_motions/relatorio.json
           retention-days: 10  # a compilacao de domingo busca aqui os 16:9 em HD da semana

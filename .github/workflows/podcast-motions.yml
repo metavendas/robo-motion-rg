@@ -1,0 +1,61 @@
+# Podcast dos motions (01/01/2027): disparo manual. O diario roda dentro do motion-diario (rodada das 8h BRT).
+# Um episodio por idioma por dia, feito so com o audio dos motions ja publicados (sem IA e sem voz nova).
+name: podcast-motions
+on:
+  workflow_dispatch:
+    inputs:
+      idioma:
+        description: "pt, en, es ou todos"
+        default: "todos"
+      dia:
+        description: "Dia dos motions (AAAA-MM-DD). Vazio = ontem em Brasilia"
+        required: false
+      publicar:
+        description: "Publicar (site, feeds e YouTube)?"
+        type: boolean
+        default: true
+      refazer:
+        description: "Refazer se o episodio do dia ja existir"
+        type: boolean
+        default: false
+concurrency:
+  group: podcast-motions
+  cancel-in-progress: false
+jobs:
+  podcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -q numpy scipy pillow requests google-api-python-client google-auth
+      - name: Podcast dos motions
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          PODCAST_CANAL_PT: ${{ vars.PODCAST_CANAL_PT }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+        run: |
+          ARGS="--idioma ${{ inputs.idioma }} --saida saida_podcast_motions"
+          [ -n "${{ inputs.dia }}" ] && ARGS="$ARGS --dia ${{ inputs.dia }}"
+          [ "${{ inputs.publicar }}" = "false" ] && ARGS="$ARGS --sem-publicar"
+          [ "${{ inputs.refazer }}" = "true" ] && ARGS="$ARGS --refazer"
+          python podcast_motions.py $ARGS
+      - name: Guardar episodio e relatorio (7 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: podcast-motions-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            saida_podcast_motions/relatorio.json
+            saida_podcast_motions/*/episodio.mp3
+            saida_podcast_motions/*/capa.jpg
