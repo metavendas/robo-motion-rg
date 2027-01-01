@@ -1,0 +1,71 @@
+# Publicacao UNICA do motion "Os 17 cadernos da Rede Global" (aprovado pelo Edson em 01/01/2027 16h05 UTC).
+# EN e ES: disparo manual com idiomas=en,es (YouTube/Facebook/site agendados para 02/01 19h e 21h BRT).
+# PT: disparo unico do pg_cron em 02/01 15h15 UTC (sem inputs = so PT). Bucket robo-motion/2027-01-01/cadernos/ (md5).
+name: cadernos-motion
+on:
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Refazer so estes passos (ex.: pt_instagram,en_facebook). Vazio = todos. Nunca repetir o que ja saiu."
+        required: false
+      idiomas:
+        description: "pt ou en,es"
+        required: false
+        default: "pt"
+concurrency:
+  group: cadernos-motion
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas e videos
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+          mkdir -p entrada && cd entrada
+          B=https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2027-01-01/cadernos
+          for f in master_pt_9x16.mp4 capa_pt_9x16.jpg master_pt_16x9.mp4 capa_pt_16x9.jpg master_en_9x16.mp4 capa_en_9x16.jpg master_en_16x9.mp4 capa_en_16x9.jpg master_es_9x16.mp4 capa_es_9x16.jpg master_es_16x9.mp4 capa_es_16x9.jpg; do curl -sSf -o $f $B/$f; done
+          printf '%s\n' \
+            "1bd83e354164edc0b7e2db9317f7a948  master_pt_9x16.mp4" \
+            "c91f6cc8bb5628ca6ea11bca43c8eeb2  capa_pt_9x16.jpg" \
+            "8c2b5c4bfe844e64b6599d1b095ec694  master_pt_16x9.mp4" \
+            "f79e7bcd6a631ea580e977bb5a848ba7  capa_pt_16x9.jpg" \
+            "53bfac2fcf77f6b2720cbaae6c73459d  master_en_9x16.mp4" \
+            "2266c1648b646106c1ea42fc1eebc762  capa_en_9x16.jpg" \
+            "41f67e2c99a9c16a1d868c2593a6ce34  master_en_16x9.mp4" \
+            "3a7da32c5a4ef83b0121acab67ea6e06  capa_en_16x9.jpg" \
+            "f440fe85cd69f79f285e210efe2cabfe  master_es_9x16.mp4" \
+            "2e96764ac3cae49d7c744177c6b9209f  capa_es_9x16.jpg" \
+            "c443294450e2f4bac5f7ef923494b190  master_es_16x9.mp4" \
+            "a7c94d45eb4714f0555395bf75c81614  capa_es_16x9.jpg" \
+            | md5sum -c
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python cadernos_motion.py --so "${{ inputs.so }}" --idiomas "${{ inputs.idiomas || 'pt' }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadernos-motion-${{ github.run_id }}
+          path: cadernos-motion*.json
+          retention-days: 30
