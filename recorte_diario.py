@@ -9,12 +9,12 @@ legenda por idioma, arquivos no bucket robo-motion com md5). O workflow roda tod
 do dia em todos os manifestos e publica. Dia sem recorte = sai sem fazer nada.
 
 Canais:
-  PT  app (todo dia) + YouTube Short no 1o canal PT do dia (ordem yt_pt_preferencia) + Instagram, Facebook, Threads,
+  PT  app (todo dia) + TikTok (todo dia, fila do Buffer na janela das 21h BRT) + YouTube Short no 1o canal PT do dia (ordem yt_pt_preferencia) + Instagram, Facebook, Threads,
       LinkedIn e Telegram so nos dias deles no rodizio. Publica na hora.
   EN/ES  YouTube Short (CANAL_EN/ES) e Reel na Pagina do idioma, agendados para 20h (EN) e 22h (ES) de Brasilia, fora das
       19h e 21h dos motions, no 1o dia do rodizio daquele canal a partir de hoje.
 """
-import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.request
+import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -102,7 +102,43 @@ def textos(m, r, lg):
         "linkedin": f"{tit}\n\n" + com("linkedin"),
         "telegram": f"<b>{redes._esc(tit)}</b>\n\n{redes._esc(com('telegram'))}",
         "app": f"🎬 {tit}\n\n" + com("app"),
+        "tiktok": tiktok_texto(tit, leg, lg),
     }
+
+
+def tiktok_texto(tit, leg, lg):
+    """Legenda do TikTok: link nao e clicavel la, entao o convite vira 'toque em Assinar (link no perfil)' e o app."""
+    conv = {"pt": ("▶ O programa completo é exclusivo para assinantes: toque em Assinar no site da Rede Global (link no perfil).",
+                   "📲 Siga também pelo app Rede Global, no site ou no Google Play.")}
+    a, b = conv.get(lg, conv["pt"])
+    linhas = []
+    for ln in leg.split("\n"):
+        if ln.startswith("▶"):
+            ln = a
+        elif ln.startswith("📲"):
+            ln = b
+        linhas.append(SITE_RE.sub("", ln).rstrip() if not ln.startswith(("▶", "📲")) else ln)
+    return (f"{tit}\n\n" + "\n".join(linhas))[:2100]
+
+
+def tiktok_fila(m, r, urls, tx):
+    """Fila do TikTok PT (Edge recorte-tiktok -> tiktok_buffer_fila; quem posta e a Edge tiktok-buffer pelo Buffer).
+    Sai na janela das 21h de Brasilia do dia do recorte; prioridade baixa para nunca tirar a vaga do motion diario
+    (teto 2/dia desde 01/01/2027). Um por dia e sem repetir: log_id fixo por recorte, repetir nao duplica."""
+    d = date.fromisoformat(r["dia"])
+    quando = datetime(d.year, d.month, d.day, 21, 0, tzinfo=BRT).astimezone(timezone.utc)
+    corpo = {"edicao": int(m["edicao"]), "n": int(re.sub(r"\D", "", r["id"]) or 0), "pagina_url": m["pagina"]["pt"],
+             "video_url": urls["9x16"], "texto": tx["tiktok"], "publicar_apos": iso(quando)}
+    req = urllib.request.Request(robo.EDGE.rsplit("/", 1)[0] + "/recorte-tiktok", data=json.dumps(corpo).encode(),
+                                 headers={"Content-Type": "application/json", "x-robo-key": os.environ["ROBO_MOTION_KEY"].strip()})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as x:
+            j = json.load(x)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode("utf-8", "ignore")[:300])
+    if not j.get("ok"):
+        raise RuntimeError(j.get("erro"))
+    return {"fila": j.get("log_id"), "ja_estava": j.get("ja_estava"), "publica_apos": corpo["publicar_apos"]}
 
 
 def yt_pt(m):
@@ -133,7 +169,7 @@ def main():
     ap.add_argument("--dia", default="", help="AAAA-MM-DD (padrao: hoje em Brasilia)")
     ap.add_argument("--manifesto", default="")
     ap.add_argument("--idiomas", default="", help="vazio = todos os do recorte")
-    ap.add_argument("--so", default="", help="pt_app,pt_youtube,pt_instagram,pt_facebook,pt_threads,pt_linkedin,pt_telegram,"
+    ap.add_argument("--so", default="", help="pt_app,pt_youtube,pt_tiktok,pt_instagram,pt_facebook,pt_threads,pt_linkedin,pt_telegram,"
                                              "en_youtube,en_facebook,es_youtube,es_facebook")
     ap.add_argument("--ignorar-rodizio", action="store_true", help="so para refazer um passo a mao")
     a = ap.parse_args()
@@ -181,6 +217,7 @@ def main():
                     robo.youtube(hs[0]), loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](hs[0]), tx["tags"], None, None, None, "pt-BR")})
             else:
                 pula("pt_youtube", "nenhum canal PT da lista no rodizio de hoje")
+            passo("pt_tiktok", lambda: tiktok_fila(m, r, urls, tx))
             for rede, fn in (("instagram", lambda: redes.instagram(cfg("instagram"), urls, tx)),
                              ("facebook", lambda: redes.facebook(cfg("facebook"), urls, tx)),
                              ("threads", lambda: redes.threads(robo.edge, urls, tx)),
