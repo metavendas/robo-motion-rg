@@ -2,8 +2,10 @@
 @redeglobaldecomunicacao tudo o que produzimos nesta fase: motions (16:9 + Short), o recorte da live de 01/01 em 16:9 e
 os podcasts em portugues (playlist "Podcast"). O que vem depois de 02/01 01h UTC fica com o robo diario (commit 61bda8d).
 
-Por que re-renderiza: o bucket so guarda o 16x9_leve (720p, ~440 kbps); a regra 13 (motion cinematografico) pede o
-1080p. robo.montar refaz o motion com o mesmo roteiro (voz Chirp, capa do gancho) e robo.conferir prova por efeito.
+02/01 01h29 UTC o Edson mandou publicar o material da pasta Motion Canais RG como esta ("nao precisa refazer nada"):
+sobe os arquivos do bucket (pecas.json, gerado de indice.json do branch pasta). Os motions m9, m12 e m13 ja tinham
+subido re-renderizados na 1a rodada (cancelada) e nao se repetem. pecas.json traz tambem institucionais, a serie
+O que nao te contaram e os 4 cortes do Livro Aberto.
 Entram so os 31 roteiros que passaram em tom_conferir e sem vacina (fila.json); os 13 barrados e o 26 (sem acento) ficam de fora.
 
 Cota (combinado com a conversa da programacao): no maximo 50 envios por dia no lote; cada shard tem --max. Quota ou
@@ -96,64 +98,60 @@ def idiomas(item, loc, fmt, ex):
     return out
 
 
-def motions(yt, fila, est, gravar, a, ja, t0):
+def pecas(yt, lista, fila, est, gravar, a, ja, t0):
+    """Sobe o material como esta na pasta Motion Canais RG (Edson 02/01 01h29 UTC: "nao precisa refazer nada"):
+    os arquivos do bucket robo-motion, sem novo render. Uma vaga de publicacao a cada 20 min, na ordem de pecas.json."""
+    por_log = {i["log_id"]: i for i in fila}
     enviados = 0
-    for idx, item in enumerate(fila):
-        if idx % a.shards != a.shard:
-            continue
-        chave = f"m{item['log_id']}"
+    vaga = 0
+    for p in lista:
+        chave = p["chave"]
         e = est.get(chave) or {}
-        if e.get("status") == "ok":
+        vaga += 1
+        if e.get("status") == "ok" or int(e.get("tentativas") or 0) >= 2:
             continue
-        if int(e.get("tentativas") or 0) >= 2:
-            continue
-        if enviados + 2 > a.max:
+        itens = p["itens"]
+        falta = [k for k in range(len(itens)) if not e.get(f"v{k}")]
+        if enviados + len(falta) > a.max:
             log("limite da rodada; o resto sai na proxima")
             break
-        rot = item["roteiro"]
-        titulo = TITULO_FIX.get(item["log_id"]) or robo.limpa(rot["titulo_youtube"])
-        if titulo.strip().lower() in ja:
-            est[chave] = {"status": "ok", "obs": "ja estava no canal"}
-            gravar()
-            continue
-        pasta = Path("saida_lote") / chave
+        item = por_log.get(p.get("motion"))
         try:
-            if not e.get("v16"):
-                saidas, dados = robo.montar(item, item["dia"], pasta, a.workers)
-                loc = robo.localizar(item, dados, pasta)
-                tags = [robo.limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", item["config"]["nome"]]
-                ex = f"principal_lote_{item['log_id']}"
-                agora = datetime.now(timezone.utc)
-                t16 = quando(t0 + timedelta(minutes=30 * idx), agora, 0)
-                v1 = enviar(yt, saidas["16x9"], titulo, desc_motion(item, ex + "_video"), tags, iso(t16),
-                            pasta / "thumb_16x9.jpg", idiomas(item, loc, "video", ex + "_video"))
+            base_t = quando(t0 + timedelta(minutes=20 * (vaga - 1)), datetime.now(timezone.utc), 0)
+            for k in falta:
+                it = dict(itens[k])
+                if item:  # motion do robo: titulo, descricao e tags do roteiro conferido
+                    rot = item["roteiro"]
+                    tit = TITULO_FIX.get(item["log_id"]) or robo.limpa(rot["titulo_youtube"])
+                    ex = f"principal_lote_{item['log_id']}_{it['tipo']}"
+                    it["titulo"] = tit if it["tipo"] == "video" else tit[:88] + " #shorts"
+                    it["desc"] = desc_motion(item, ex) + (" #shorts" if it["tipo"] == "short" else "")
+                    tags = [robo.limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", item["config"]["nome"]]
+                else:
+                    tags = p.get("tags") or ["Rede Global"]
+                if k == 0 and it["titulo"].strip().lower() in ja:
+                    log(chave, "ja estava no canal, pulado")
+                    e["status"] = "ok"; e["obs"] = "ja estava no canal"
+                    break
+                pasta = Path("saida_lote") / chave
+                mp4 = baixar(it["url"], pasta / f"{k}.mp4")
+                capa = baixar(it["capa"], pasta / f"{k}.jpg") if it.get("capa") else None
+                t = base_t + timedelta(minutes=10 * k)
+                vid = enviar(yt, mp4, it["titulo"], it["desc"], tags, iso(t), capa)
                 enviados += 1
-                e = {**e, "v16": v1, "publica_16": iso(t16)}
+                e[f"v{k}"] = vid
+                e[f"publica{k}"] = iso(t)
                 est[chave] = e
                 gravar()
-                log(chave, "16:9 enviado", v1, iso(t16), titulo[:60])
-                t9 = t16 + timedelta(minutes=15)
-                v2 = enviar(yt, saidas["9x16"], titulo[:88] + " #shorts", desc_motion(item, ex + "_short") + " #shorts", tags,
-                            iso(t9), None, idiomas(item, loc, "short", ex + "_short"))
-                enviados += 1
-                est[chave] = {**e, "status": "ok", "v9": v2, "publica_9": iso(t9), "titulo": titulo}
-                log(chave, "Short enviado", v2, iso(t9))
-            else:
-                # 16:9 ja subiu numa rodada que parou no meio: so falta o Short (render de novo, barato perto do risco de duplicar)
-                saidas, dados = robo.montar(item, item["dia"], pasta, a.workers, formatos=("9x16",))
-                tags = [robo.limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", item["config"]["nome"]]
-                t9 = datetime.fromisoformat(e["publica_16"].replace("Z", "+00:00")) + timedelta(minutes=15)
-                t9 = max(t9, datetime.now(timezone.utc) + timedelta(minutes=15))
-                v2 = enviar(yt, saidas["9x16"], titulo[:88] + " #shorts",
-                            desc_motion(item, f"principal_lote_{item['log_id']}_short") + " #shorts", tags, iso(t9))
-                enviados += 1
-                est[chave] = {**e, "status": "ok", "v9": v2, "publica_9": iso(t9), "titulo": titulo}
-                log(chave, "Short enviado", v2)
+                log(chave, it["tipo"], "enviado", vid, iso(t), it["titulo"][:60])
+            if all(e.get(f"v{k}") for k in range(len(itens))):
+                e["status"] = "ok"
         except Parar:
             raise
         except Exception as ex_:
-            est[chave] = {**e, "status": "falhou", "erro": str(ex_)[:300], "tentativas": int(e.get("tentativas") or 0) + 1}
+            e["status"] = "falhou"; e["erro"] = str(ex_)[:300]; e["tentativas"] = int(e.get("tentativas") or 0) + 1
             log(chave, "FALHOU", str(ex_)[:300])
+        est[chave] = e
         gravar()
     return enviados
 
@@ -216,8 +214,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
-    ap.add_argument("--max", type=int, default=10, help="envios por rodada neste shard")
-    ap.add_argument("--inicio", default="2027-01-02T02:30:00Z", help="vaga do 1o motion; depois, um a cada 30 min")
+    ap.add_argument("--max", type=int, default=35, help="envios por rodada neste shard")
+    ap.add_argument("--inicio", default="2027-01-02T02:30:00Z", help="vaga da 1a peca; depois, uma a cada 20 min")
     ap.add_argument("--estado", default="estado.json")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--extras", action="store_true", help="recorte da live e podcasts (so no shard 0)")
@@ -237,7 +235,8 @@ def main():
     try:
         if a.extras:
             n += extras(yt, json.loads((AQUI / "extras.json").read_text(encoding="utf-8")), est, gravar, ja, t0)
-        n += motions(yt, fila, est, gravar, a, ja, t0)
+        lista = json.loads((AQUI / "pecas.json").read_text(encoding="utf-8"))["pecas"]
+        n += pecas(yt, lista, fila, est, gravar, a, ja, t0)
     except Parar as e:
         log("PAROU por cota/limite do YouTube:", e)
     gravar()

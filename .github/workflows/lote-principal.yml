@@ -1,15 +1,17 @@
-# Lote do canal principal (02/01/2027, pedido do Edson): motions re-renderizados em 1080p (16:9 + Short), recorte da
-# live de 01/01 e podcasts PT. 4 shards em paralelo; estado de cada um no branch lote-principal-estado-<k>.
-# Cota combinada: no maximo ~50 envios por dia no lote (max por shard x 4 + extras). Rodar de novo no dia seguinte
-# (depois das 5h BRT) para o que sobrar; item pronto nunca repete.
+# Lote do canal principal (02/01/2027, pedido do Edson): o material da pasta Motion Canais RG como esta (pecas.json),
+# recorte da live de 01/01 e podcasts PT. Estado no branch lote-principal-estado (junta os -0..-3 da 1a rodada).
+# Cota combinada com a programacao diaria: no maximo ~50 envios por dia no lote. Roda todo dia as 08h10 UTC (5h10 BRT,
+# logo depois de a cota zerar) ate acabar; item pronto nunca repete.
 name: lote-principal
 on:
+  schedule:
+    - cron: "10 8 * * *"
   workflow_dispatch:
     inputs:
       max:
         description: "Envios por shard nesta rodada"
         required: false
-        default: "10"
+        default: "45"
 permissions:
   contents: write
 concurrency:
@@ -18,11 +20,7 @@ concurrency:
 jobs:
   lote:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,9 +36,15 @@ jobs:
           npm install --no-save playwright@1
       - name: Estado
         run: |
-          B=lote-principal-estado-${{ matrix.shard }}
-          if git fetch -q origin $B 2>/dev/null; then git show FETCH_HEAD:estado.json > estado.json; else echo '{}' > estado.json; fi
-          if git ls-remote --exit-code --heads origin $B >/dev/null && [ "$(wc -c < estado.json)" -lt 5 ]; then echo 'estado sumiu: parando'; exit 1; fi
+          if git fetch -q origin lote-principal-estado 2>/dev/null; then git show FETCH_HEAD:estado.json > estado.json
+          else
+            echo '{}' > estado.json
+            for k in 0 1 2 3; do
+              if git fetch -q origin lote-principal-estado-$k 2>/dev/null; then git show FETCH_HEAD:estado.json > e$k.json; else echo '{}' > e$k.json; fi
+            done
+            python -c "import json;d={};[d.update(json.load(open(f'e{k}.json'))) for k in range(4)];json.dump(d,open('estado.json','w'),ensure_ascii=False,indent=1);print('juntou',len(d))"
+          fi
+          if git ls-remote --exit-code --heads origin lote-principal-estado >/dev/null && [ "$(wc -c < estado.json)" -lt 5 ]; then echo 'estado sumiu: parando'; exit 1; fi
       - name: Lote
         env:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
@@ -58,11 +62,11 @@ jobs:
           CANAL_ES: ${{ vars.CANAL_ES }}
           LEGENDA_EN: ${{ vars.LEGENDA_EN }}
           CHROME_PATH: /usr/bin/google-chrome
-        run: python lote_principal/lote.py --shard ${{ matrix.shard }} --shards 4 --max "${{ inputs.max || '10' }}" --estado estado.json ${{ matrix.shard == 0 && '--extras' || '' }}
+        run: python lote_principal/lote.py --max "${{ inputs.max || '45' }}" --inicio "$(date -u -d '+15 min' +%FT%TZ)" --estado estado.json --extras
       - name: Gravar estado
         if: always()
         run: |
-          B=lote-principal-estado-${{ matrix.shard }}
+          B=lote-principal-estado
           mkdir -p /tmp/est && cp estado.json /tmp/est/estado.json
           cd /tmp/est && git init -q -b $B && git config user.name "robo-motion" && git config user.email "robo@redeglobaldecomunicacao.com.br"
           git add estado.json && git commit -qm "estado do lote principal $(date -u +%FT%TZ)"
