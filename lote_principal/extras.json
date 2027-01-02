@@ -1,0 +1,86 @@
+{
+ "podcasts": [
+  {
+   "chave": "pod_20261225_1",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/capa_rg_podcast_pt_2026_12_25.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/rg_podcast_pt_2026_12_25_video_leve.mp4",
+   "titulo": "73,4 milhões de MWh desperdiçados no Nordeste: quem paga a conta?",
+   "resumo": "Descubra o tamanho dos cortes de energia limpa no Nordeste, o valor estimado da perda e a polêmica compensação do governo. Quem realmente arca com esse custo?",
+   "link": "https://www.redeglobaldecomunicacao.com.br/jornal/73-4-milhoes-de-mwh-desperdicados-o-que-acontece-com-a-energia-que-o-nordeste-deixa-de-gerar",
+   "tags": [
+    "energia",
+    "Nordeste"
+   ]
+  },
+  {
+   "chave": "pod_20261225_2",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/capa_rg_podcast_pt_2026_12_25_2.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/rg_podcast_pt_2026_12_25_2_video_leve.mp4",
+   "titulo": "Guerra e bilhões: quem ganha com o recorde da indústria?",
+   "resumo": "Entenda os números por trás do faturamento recorde da indústria de armas e o papel das empresas de inteligência artificial nos conflitos globais.",
+   "link": "https://www.redeglobaldecomunicacao.com.br/jornal/766-bilhoes-de-dolares-quem-ganha-quando-o-mundo-entra-em-guerra",
+   "tags": [
+    "geopolítica",
+    "guerra"
+   ]
+  },
+  {
+   "chave": "pod_20261225_3",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/capa_rg_podcast_pt_2026_12_25_3.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/podcast/rg_podcast_pt_2026_12_25_3_video_leve.mp4",
+   "titulo": "R$ 255 bilhões de lucro e juro de 400%: para quem trabalha o juro alto?",
+   "resumo": "Os bancos fecharam 2025 com lucro recorde enquanto o rotativo do cartão passa de 400% ao ano. Quem ganha e quem perde com essa conta?",
+   "link": "https://www.redeglobaldecomunicacao.com.br/jornal/r-255-bilhoes-de-lucro-bancario-versus-400-ao-ano-no-rotativo-do-cartao",
+   "tags": [
+    "economia",
+    "juros"
+   ]
+  },
+  {
+   "chave": "pod_20261227_la1",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-27/podcast/capa_rg_podcast_pt_livro_aberto_t1e01.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-27/podcast/rg_podcast_pt_livro_aberto_t1e01_video_leve.mp4",
+   "titulo": "A vaga que nunca foi aberta e a IA",
+   "resumo": "Descubra como a inteligência artificial está fechando as portas do mercado de trabalho para os jovens sem fazer nenhuma demissão. Uma análise crítica sobre o primeiro episódio da nova série Livro Aberto.",
+   "link": "https://www.redeglobaldecomunicacao.com.br/jornal/lancamento-livro-aberto-ep-1-a-vaga-que-nunca-foi-aberta",
+   "tags": [
+    "inteligência artificial",
+    "trabalho"
+   ]
+  },
+  {
+   "chave": "pod_20261229_1",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-29/podcast/capa_rg_podcast_pt_2026_12_29.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-29/podcast/rg_podcast_pt_2026_12_29_video_leve.mp4",
+   "titulo": "EUA bombardeiam Havana: 32 bombas e uma prova que só Washington viu",
+   "resumo": "Os Estados Unidos atacaram o Porto de Havana alegando a existência de drones militares. Analisamos os bastidores dessa operação que não teve aval do Congresso americano.",
+   "link": "https://www.redeglobaldecomunicacao.com.br/jornal/eua-bombardeiam-havana-32-bombas-e-uma-prova-que-so-washington-viu-261228",
+   "tags": [
+    "Cuba",
+    "geopolítica"
+   ]
+  },
+  {
+   "chave": "pod_20261231_m",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-31/podcast/capa_rg_podcast_pt_motions_2026_12_31.jpg",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-31/podcast/rg_podcast_pt_motions_2026_12_31_video_leve.mp4",
+   "titulo": "Saeb 2025: alfabetização sobe a 66% e matemática do ensino médio estagnada",
+   "resumo": "Os motions de 31/12 em áudio: o que está por trás de cada notícia, do jeito da Rede Global de Comunicação Conhecimento é Poder.\n\nNeste episódio:\n0:00 Rede Global\n0:03 Saeb 2025: alfabetização sobe a 66% e matemática do ensino médio estagnada\n1:45 Inflação inercial no Brasil: como a indexação e o dólar elevam os preços",
+   "link": "https://www.redeglobaldecomunicacao.com.br/videos",
+   "tags": [
+    "educação",
+    "economia"
+   ]
+  }
+ ],
+ "recortes": [
+  {
+   "chave": "responde_ed1_r1",
+   "video": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2027-01-01/responde/ed1_r1_pt_16x9_leve.mp4",
+   "capa": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2027-01-01/responde/capa_ed1_r1_pt_16x9.jpg",
+   "titulo": "Cuba não é um caso isolado: o que está por trás do ataque",
+   "legenda": "Cuba não é um caso isolado. Irã, Panamá, Groenlândia e agora Cuba: o que liga esses pontos é a disputa dos Estados Unidos com a China, e quase ninguém na grande mídia conecta os fatos.\n\nNo Rede Global Responde de hoje, Edson analisa o que está por trás do ataque a Cuba.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #Cuba #China #EstadosUnidos #Geopolítica",
+   "pagina": "https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-1"
+  }
+ ]
+}

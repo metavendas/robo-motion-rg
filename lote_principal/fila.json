@@ -1,0 +1,2641 @@
+{
+ "fila": [
+  {
+   "dia": "2026-12-21",
+   "tema": "trabalho",
+   "artigo": {
+    "id": "14c68813-e4fd-4d80-856e-420279a3a034",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/salario-minimo-sera-de-r-1743-em-2027-reajuste-de-7-52",
+    "slug": "salario-minimo-sera-de-r-1743-em-2027-reajuste-de-7-52",
+    "tags": [
+     "salario minimo",
+     "inss",
+     "2027",
+     "acervo-pausado-2112",
+     "jornada de trabalho"
+    ],
+    "resumo": "O piso nacional sobe de R$ 1.621 para R$ 1.743 em 2027. Veja o cálculo, quando o valor chega ao bolso e o efeito combinado com a jornada de 42 horas.",
+    "titulo": "Salário mínimo será de R$ 1.743 em 2027: reajuste de 7,52% e hora de trabalho mais cara com a nova jornada",
+    "categoria": "trabalho",
+    "subtitulo": "Valor confirmado pelo Ministério do Planejamento vale a partir de 1º de janeiro; decreto ainda precisa ser publicado",
+    "capa_credito": "Pixabay / PublicDomainPictures",
+    "publicado_em": "2026-12-21T14:08:59.716993+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910930265_yp3xi4_640.jpg",
+    "visualizacoes": 17
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 9,
+   "roteiro": {
+    "tags": [
+     "SalarioMinimo",
+     "Reajuste",
+     "Jornada42h",
+     "Previdencia",
+     "Empresas"
+    ],
+    "fecho": {
+     "fala": "Empresas devem revisar folha, precificar corretamente e buscar produtividade para equilibrar custos.",
+     "tela": "Revisar folha, precificar e otimizar"
+    },
+    "gancho": {
+     "fala": "Salário mínimo sobe para R$1.743 em 2027. Veja o impacto real.",
+     "tela": "Salário mínimo sobe 2027"
+    },
+    "pontos": [
+     {
+      "fala": "Reajuste de 7,52% sobre R$1.621, aumento de R$122. O valor entra em vigor em janeiro, mas chega em fevereiro.",
+      "tela": "Reajuste de 7,52% sobre R$1.621",
+      "destaque": "7,52%"
+     },
+     {
+      "fala": "A jornada máxima passa de 44 para 42 horas. O valor da hora sobe de R$7,37 para R$7,72, e em janeiro será R$8,30.",
+      "tela": "Jornada máxima passa de 44 para 42 horas",
+      "destaque": "42h"
+     },
+     {
+      "fala": "Mais de 62 milhões dependem do piso. Cada real extra gera R$398,9 milhões a mais em despesas previdenciárias, totalizando R$48,6 bilhões anuais.",
+      "tela": "Custo extra de R$48,6 bilhões por ano",
+      "destaque": "48,6B"
+     }
+    ],
+    "descricao": "O salário mínimo brasileiro será de R$1.743 em 2027, um aumento de 7,52% sobre R$1.621. A nova jornada de trabalho de 42 horas eleva o valor da hora trabalhada. Mais de 62 milhões de pessoas dependem do piso, e o aumento gera um custo adicional de R$48,6 bilhões anuais para a Previdência. Empresas devem revisar folha, precificar e buscar produtividade.",
+    "titulo_youtube": "Salário mínimo 2027: R$1.743 e jornada de 42h"
+   }
+  },
+  {
+   "dia": "2026-12-21",
+   "tema": "geopolitica",
+   "artigo": {
+    "id": "727e4fb6-c8e5-477f-8dbf-8ad680b2ddb3",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/afeganistao-diz-ter-atacado-alvo-de-inteligencia-paquistanesa-no-baluchistao",
+    "slug": "afeganistao-diz-ter-atacado-alvo-de-inteligencia-paquistanesa-no-baluchistao",
+    "tags": [
+     "acervo-lote2",
+     "acervo-tom-0101",
+     "afeganistão",
+     "baluchistão",
+     "paquistão",
+     "talibã",
+     "tom-investigativo"
+    ],
+    "resumo": "Te contaram uma briga de fronteira entre vizinhos. O que está por trás é a mina de Reko Diq, uma das maiores jazidas de cobre e ouro ainda não exploradas do mundo, e o dinheiro estrangeiro de que o Paquistão depende para sair da crise.",
+    "titulo": "Afeganistão diz ter atacado centro da inteligência paquistanesa; por trás da troca de bombas está uma mina de cobre e ouro",
+    "categoria": "geopolitica",
+    "subtitulo": "Cabul fala em 24 mortos ou feridos em Nushki, no Baluchistão; Islamabad diz que derrubou os drones e não houve vítimas. A Reuters não confirmou nenhuma das versões.",
+    "capa_credito": "Pixabay / Makalu",
+    "publicado_em": "2026-12-22T00:36:56.356154+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910928303_kex3p6_640.jpg",
+    "visualizacoes": 30
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 12,
+   "roteiro": {
+    "tags": [
+     "Afeganistão",
+     "Paquistão",
+     "Baluchistão",
+     "Ataque aéreo",
+     "Reko Diq",
+     "Conflito regional"
+    ],
+    "fecho": {
+     "fala": "A disputa continua sem solução, mantendo alta a tensão entre Afeganistão e Paquistão e ameaçando a estabilidade regional.",
+     "tela": "Risco de escalada persiste na fronteira"
+    },
+    "gancho": {
+     "fala": "Afeganistão afirma ter atingido instalação de inteligência no Baluchistão, alegando 24 baixas, enquanto Islamabad nega vítimas.",
+     "tela": "Afeganistão atinge alvo paquistanês"
+    },
+    "pontos": [
+     {
+      "fala": "O Ministério da Defesa afegão disse que o ataque matou ou feriu 24 oficiais de inteligência e militares do Paquistão.",
+      "tela": "Afeganistão relata 24 baixas em alvo paquistanês",
+      "destaque": "24 baixas"
+     },
+     {
+      "fala": "Um oficial paquistanês contou que dois drones chegaram a Nushki, foram desativados por contramedidas eletrônicas e nenhum morto foi registrado.",
+      "tela": "Paquistão afirma que apenas dois drones foram neutralizados",
+      "destaque": "2 drones"
+     },
+     {
+      "fala": "A crise começou quando separatistas atacaram a mina de Reko Diq, no Baluchistão, provocando oito mortes e bombardeios paquistaneses contra supostos militantes afegãos.",
+      "tela": "Ataque à mina de cobre e ouro Reko Diq desencadeou a crise",
+      "destaque": "Reko Diq"
+     },
+     {
+      "fala": "O Paquistão conta com força aérea moderna, enquanto o Afeganistão depende apenas de drones de origem desconhecida, ampliando a assimetria militar.",
+      "tela": "Força aérea paquistanesa supera a ausência de aviação afegã",
+      "destaque": "Desigual"
+     }
+    ],
+    "descricao": "Afeganistão afirma ter atingido instalação de inteligência paquistanesa, alegando 24 baixas. Paquistão contesta, dizendo que apenas dois drones foram neutralizados e não houve vítimas. O conflito tem origem no ataque à mina de cobre e ouro Reko Diq. A assimetria militar aumenta o risco de escalada na região.",
+    "titulo_youtube": "Afeganistão ataca alvo paquistanês no Baluchistão; Islamabad nega baixas"
+   }
+  },
+  {
+   "dia": "2026-12-21",
+   "tema": "ia",
+   "artigo": {
+    "id": "3cf07436-4efc-4997-8337-eed490cb59a2",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/prometeram-ano-robo-humanoide-venderam-7-mil-20261210-rbt",
+    "slug": "prometeram-ano-robo-humanoide-venderam-7-mil-20261210-rbt",
+    "tags": [],
+    "resumo": "A indústria chamou 2026 de \"ano da produção em massa\" dos humanoides. A contagem oficial achou só 7 mil vendidos no mundo, contra 5 milhões de robôs já nas fábricas. Quem lucra com a promessa.",
+    "titulo": "Prometeram o ano do robô humanoide. Venderam 7 mil no mundo todo",
+    "categoria": "robotica",
+    "subtitulo": "O mercado tratou 2026 como a virada da máquina que anda como gente. Os números reais contam outra história - e revelam quem lucra com a promessa antes da entrega",
+    "capa_credito": "Pixabay / qimono",
+    "publicado_em": "2026-12-21T12:19:52.908498+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798157527213_ut967x_640.jpg",
+    "visualizacoes": 20
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 13,
+   "roteiro": {
+    "tags": [
+     "robôs humanoides",
+     "automação industrial",
+     "investimento em robótica",
+     "robôs tradicionais",
+     "indústria 4.0"
+    ],
+    "fecho": {
+     "fala": "A automação que entrega retorno hoje são braços fixos e linhas especializadas, não os robôs que imitam o corpo humano. Avalie a tarefa, o retorno e o custo antes de comprar.",
+     "tela": "Valor real da automação"
+    },
+    "gancho": {
+     "fala": "2026 foi anunciado como o ano da produção em massa de robôs que caminham como gente, mas a realidade dos números conta outra história.",
+     "tela": "Ano do robô humanoide?"
+    },
+    "pontos": [
+     {
+      "fala": "A Federação Internacional de Robótica registrou cerca de sete mil unidades vendidas no planeta, usadas apenas em ambientes industriais e profissionais.",
+      "tela": "Apenas 7 mil humanoides foram vendidos em 2025",
+      "destaque": "7 mil"
+     },
+     {
+      "fala": "No mesmo período, mais de 600 mil robôs industriais convencionais entraram nas fábricas, elevando o estoque global para cinco milhões de unidades.",
+      "tela": "Para cada humanoide, 86 robôs tradicionais foram instalados",
+      "destaque": "86 para 1"
+     },
+     {
+      "fala": "O Bank of America projeta noventa mil humanoides em 2026 e mais de um milhão até 2030, gerando bilhões em capital antes de a produção em escala acontecer.",
+      "tela": "Investidores apostam em vendas de 90 mil em 2026",
+      "destaque": "Investimento"
+     }
+    ],
+    "descricao": "2026 foi anunciado como a virada dos robôs que andam como gente, mas a contagem oficial mostrou apenas sete mil vendas. Enquanto isso, 86 robôs industriais foram instalados para cada humanoide. Investidores já apostam em dezenas de milhares de unidades nos próximos anos. Descubra onde está o valor real da automação hoje.",
+    "titulo_youtube": "Prometeram o ano do robô humanoide e venderam 7 mil unidades"
+   }
+  },
+  {
+   "dia": "2026-12-22",
+   "tema": "ia",
+   "artigo": {
+    "id": "90aa1d39-3b79-40c6-90b6-761eff7b88b2",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/aparelho-barato-presente-botnet-20261208-gdg",
+    "slug": "aparelho-barato-presente-botnet-20261208-gdg",
+    "tags": [],
+    "resumo": "Em março de 2026, uma operação internacional derrubou quatro botnets que haviam sequestrado mais de 3 milhões de aparelhos conectados. O alvo preferido: eletrônicos baratos e sem suporte. Entenda o mecanismo e veja como se proteger.",
+    "titulo": "Aquele aparelho barato de presente pode estar trabalhando para outra pessoa",
+    "categoria": "gadgets-dispositivos",
+    "subtitulo": "TV box, câmera e roteador sem marca somem do mercado por preço - e o custo real aparece depois, na sua rede de casa",
+    "capa_credito": "Pixabay / hawkHD",
+    "publicado_em": "2026-12-08T12:00:00.236768+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798158256270_64xifl_640.jpg",
+    "visualizacoes": 28
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 14,
+   "roteiro": {
+    "tags": [
+     "tv box",
+     "seguranca digital",
+     "roteador",
+     "camera de seguranca",
+     "botnet",
+     "internet",
+     "crime digital"
+    ],
+    "fecho": {
+     "fala": "O aparelho barato não é o problema, mas o aparelho barato e esquecido. Fabricante sem suporte significa risco para a sua casa inteira.",
+     "tela": "aparelho sem suporte é risco na rede"
+    },
+    "gancho": {
+     "fala": "Sabe aquela TV box ou câmera barata que você comprou? Ela pode estar trabalhando para criminosos agora mesmo.",
+     "tela": "aparelho barato rouba sua internet"
+    },
+    "pontos": [
+     {
+      "fala": "Em março de 2026, uma operação internacional desarticulou quatro redes que haviam infectado mais de três milhões de aparelhos pelo mundo.",
+      "tela": "operação policial derruba redes criminosas",
+      "destaque": "3 milhões"
+     },
+     {
+      "fala": "A rede Kimwolf mirou cerca de dois milhões de caixas de TV Android de marca paralela, transformando esses aparelhos em um exército sequestrado.",
+      "tela": "TV boxes baratas na mira do crime",
+      "destaque": "Kimwolf"
+     },
+     {
+      "fala": "Para se defender, troque a senha de fábrica do seu roteador, ligue a atualização automática e separe os aparelhos inteligentes do seu computador.",
+      "tela": "como proteger sua rede doméstica",
+      "destaque": "segurança"
+     }
+    ],
+    "descricao": "Operação internacional revela como eletrônicos baratos e sem suporte, como TV boxes e câmeras, são usados por redes criminosas. Veja como proteger sua rede doméstica com dicas práticas de segurança digital baseadas em dados oficiais.",
+    "titulo_youtube": "O perigo oculto da TV box e de aparelhos baratos na sua rede"
+   }
+  },
+  {
+   "dia": "2026-12-22",
+   "tema": "saude",
+   "artigo": {
+    "id": "e4895997-4e5a-4c18-b3e4-4d314789bfa7",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/calor-grande-perigo-sede-tontura-risco-20261221-vrao",
+    "slug": "calor-grande-perigo-sede-tontura-risco-20261221-vrao",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "Com onda de calor confirmada e alerta vermelho do Inmet, entenda a diferença entre exaustão térmica e insolação, quem corre mais risco e um plano prático de hidratação e cuidado para os dias mais quentes.",
+    "titulo": "Calor de grande perigo: o que fazer antes de a sede e a tontura virarem risco",
+    "categoria": "saude",
+    "subtitulo": "O verão começou com alerta vermelho do Inmet. Veja como ler os sinais do próprio corpo e proteger quem está ao seu lado - com um passo a passo simples",
+    "capa_credito": "Pixabay / Efraimstochter",
+    "publicado_em": "2026-12-22T10:00:00.742195+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797862034464_77k1ej_640.jpg",
+    "visualizacoes": 22
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 15,
+   "roteiro": {
+    "tags": [
+     "onda de calor",
+     "Inmet",
+     "alerta vermelho",
+     "insolação",
+     "exaustão térmica",
+     "hidratação",
+     "verão",
+     "saúde"
+    ],
+    "fecho": {
+     "fala": "Compartilhe este roteiro com quem você conhece e proteja vidas nos dias de calor extremo.",
+     "tela": "Conhecimento é proteção contra o calor"
+    },
+    "gancho": {
+     "fala": "O Instituto Nacional de Meteorologia mantém aviso vermelho de grande perigo por onda de calor com temperaturas acima da média.",
+     "tela": "Alerta vermelho de grande perigo"
+    },
+    "pontos": [
+     {
+      "fala": "A exaustão traz fraqueza e tontura com lucidez. Já a insolação causa confusão mental e desmaio, exigindo socorro imediato.",
+      "tela": "Saiba diferenciar exaustão térmica e insolação",
+      "destaque": "EXAUSTÃO"
+     },
+     {
+      "fala": "Evite o sol entre dez horas e dezesseis horas. Beba água antes de sentir sede e proteja quem corre mais risco.",
+      "tela": "Fuja do sol no horário mais perigoso",
+      "destaque": "10H ÀS 16H"
+     },
+     {
+      "fala": "Em caso de confusão, desmaio ou vômito, busque socorro. A Defesa Civil atende no número cento e noventa e nove e a urgência no cento e noventa e dois.",
+      "tela": "Saiba quando procurar ajuda médica",
+      "destaque": "192 E 199"
+     }
+    ],
+    "descricao": "O Instituto Nacional de Meteorologia emitiu alerta vermelho por onda de calor. Entenda como diferenciar exaustão térmica e insolação e saiba o passo a passo de hidratação e cuidado. Conheça os sinais do corpo e os telefones de emergência para os dias mais quentes.",
+    "titulo_youtube": "Calor de grande perigo: o que fazer antes de a sede virar risco"
+   }
+  },
+  {
+   "dia": "2026-12-22",
+   "tema": "trabalho",
+   "artigo": {
+    "id": "dd54b99b-a1fa-47d5-80d1-227ba853c2a9",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/trocar-emprestimo-ficou-digital-banco-nao-avisa-20261222-ofx3",
+    "slug": "trocar-emprestimo-ficou-digital-banco-nao-avisa-20261222-ofx3",
+    "tags": [],
+    "resumo": "Portar um empréstimo para um banco com juros menores agora é feito pelo app, em até três dias. Entenda o mecanismo, quem ganha com a sua acomodação e como pedir sem cair em cilada.",
+    "titulo": "Trocar de empréstimo ficou digital: por que o banco não avisa você",
+    "categoria": "financas-pessoais",
+    "subtitulo": "A portabilidade de crédito pelo Open Finance encurtou de semanas para dias a troca de um empréstimo por outro mais barato - mas a inércia do cliente ainda é o maior lucro do banco. Veja o passo a passo e o que ninguém conta.",
+    "capa_credito": "Pixabay / Pexels",
+    "publicado_em": "2026-12-22T14:00:00.329394+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797905223048_yxo8ob_640.jpg",
+    "visualizacoes": 25
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 16,
+   "roteiro": {
+    "tags": [
+     "emprestimo",
+     "portabilidade de credito",
+     "open finance",
+     "banco central",
+     "consignado inss"
+    ],
+    "fecho": {
+     "fala": "A portabilidade legítima é feita direto no aplicativo do banco, sem intermediários ou ligações pedindo senhas.",
+     "tela": "Desconfie de ligações de intermediários"
+    },
+    "gancho": {
+     "fala": "Trocar de empréstimo por um mais barato agora ficou digital e leva poucos dias pelo aplicativo.",
+     "tela": "Trocar de empréstimo ficou digital"
+    },
+    "pontos": [
+     {
+      "fala": "Desde fevereiro de 2026, a portabilidade de crédito pelo Open Finance reduziu o prazo que antes levava semanas para entre três e cinco dias úteis.",
+      "tela": "Open Finance reduziu prazo para dias",
+      "destaque": "Open Finance"
+     },
+     {
+      "fala": "A regra de ouro é comparar o Custo Efetivo Total da operação e não apenas o valor da parcela mensal, para garantir economia real.",
+      "tela": "Compare sempre o Custo Efetivo Total",
+      "destaque": "CET"
+     },
+     {
+      "fala": "Para quem tem empréstimo consignado do INSS, a troca de banco exige uma confirmação obrigatória com biometria facial pelo aplicativo Meu INSS em até cinco dias.",
+      "tela": "Consignado do INSS exige confirmação",
+      "destaque": "Meu INSS"
+     }
+    ],
+    "descricao": "Saiba como funciona a portabilidade de crédito digital pelo Open Finance. Entenda os prazos, a importância de comparar o Custo Efetivo Total e os cuidados com o consignado do INSS.",
+    "titulo_youtube": "Como trocar de empréstimo mais barato pelo Open Finance"
+   }
+  },
+  {
+   "dia": "2026-12-22",
+   "tema": "economia",
+   "artigo": {
+    "id": "a74be79b-63f9-4e19-9570-ce7fedfa909f",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/termometro-da-fome-2026-12",
+    "slug": "termometro-da-fome-2026-12",
+    "tags": [
+     "termometro-da-fome",
+     "fome",
+     "fao",
+     "fertilizantes",
+     "graos",
+     "seguranca-alimentar",
+     "el-nino"
+    ],
+    "resumo": "O índice de preços de alimentos da FAO caiu pelo segundo mês, para 132 pontos; os fertilizantes recuaram 5,6% e os estoques de cereais devem bater recorde de 979,9 milhões de toneladas. A fome aguda segue em 266 milhões, e o alerta da FAO e do PMA subiu de 13 para 16 os focos de fome. Uma leitura de risco, não uma previsão.",
+    "titulo": "Termômetro da Fome: preços e adubo recuam, estoques batem recorde, mas os focos de fome aumentam",
+    "categoria": "economia",
+    "subtitulo": "Edição de dezembro de 2026: três dos quatro sinais melhoraram",
+    "capa_credito": "Pixabay / KaiPilger",
+    "publicado_em": "2026-12-21T12:15:40.258846+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910931841_n66m1p_640.jpg",
+    "visualizacoes": 29
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 19,
+   "roteiro": {
+    "tags": [
+     "FAO",
+     "preços alimentos",
+     "fome aguda",
+     "estoques cereais",
+     "focos de fome",
+     "El Niño",
+     "fertilizantes",
+     "crise alimentar",
+     "sinal de risco",
+     "alimentação global"
+    ],
+    "fecho": {
+     "fala": "Três dos quatro sinais melhoraram – preço, fertilizante e estoques – mas a fome aguda permanece alta e o El Niño traz novo risco, exigindo vigilância constante.",
+     "tela": "Risco persiste, acompanhe os indicadores"
+    },
+    "gancho": {
+     "fala": "O índice de preços de alimentos da FAO caiu para 132 pontos, mas o número de focos de fome subiu para 16, alerta a FAO e o PMA.",
+     "tela": "Fome global: preços caem, focos aumentam"
+    },
+    "pontos": [
+     {
+      "fala": "Em novembro de 2026 o Food Price Index da FAO chegou a 132 pontos, queda de 1,3% em relação a outubro, puxada pelo açúcar e pelos cereais.",
+      "tela": "Preço de alimentos recua para 132 pontos",
+      "destaque": "132 pts"
+     },
+     {
+      "fala": "O alerta Hunger Hotspots mostrou que, de dezembro de 2026 a maio de 2027, os focos críticos de fome passaram de 13 para 16, com Sudão, Sudão do Sul, Somália, norte da Nigéria e Iêmen entre os mais graves.",
+      "tela": "Focos de fome aumentam para 16",
+      "destaque": "16 focos"
+     },
+     {
+      "fala": "A FAO elevou a previsão de estoques mundiais de cereais para 979,9 milhões de toneladas, cerca de 32,9% do consumo anual, o maior nível já registrado.",
+      "tela": "Estoques de cereais batem recorde",
+      "destaque": "979,9 Mt"
+     }
+    ],
+    "descricao": "O índice de preços de alimentos da FAO recuou para 132 pontos. Os estoques mundiais de cereais atingem recorde de 979,9 milhões de toneladas. Contudo, os focos críticos de fome aumentam para 16, impulsionados por conflitos e El Niño. Três dos quatro indicadores melhoram, mas a ameaça de fome persiste.",
+    "titulo_youtube": "Termômetro da Fome: preços caem, estoques recorde, focos de fome sobem"
+   }
+  },
+  {
+   "dia": "2026-12-23",
+   "tema": "ia",
+   "artigo": {
+    "id": "4a59c2ba-1352-4f7b-bbcc-dd35afa8900b",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ia-fecha-porta-de-entrada-jovens-20261208-mt",
+    "slug": "ia-fecha-porta-de-entrada-jovens-20261208-mt",
+    "tags": [],
+    "resumo": "FGV Ibre, Stanford e consultorias globais convergem: a IA não causa demissão em massa, mas corta a vaga júnior - o primeiro degrau da carreira. Veja o mecanismo e como se proteger.",
+    "titulo": "A IA não demite: ela fecha a porta de entrada do seu primeiro emprego",
+    "categoria": "mercado-de-trabalho",
+    "subtitulo": "Os números de 2026 mostram um padrão silencioso - a vaga que some não é a do veterano, é a do jovem que tenta entrar. Entenda o mecanismo e o que fazer a respeito.",
+    "capa_credito": "Pixabay / MagicDesk",
+    "publicado_em": "2026-12-21T12:18:04.076809+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797911193408_vqabhb_640.jpg",
+    "visualizacoes": 135
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 20,
+   "roteiro": {
+    "tags": [
+     "IA",
+     "primeiro emprego",
+     "jovens",
+     "mercado de trabalho",
+     "automação",
+     "vaga júnior",
+     "tecnologia",
+     "emprego Brasil",
+     "Stanford",
+     "FGV"
+    ],
+    "fecho": {
+     "fala": "Para entrar, domine as ferramentas de IA, busque tarefas que exigem decisão humana e construa um portfólio que mostre julgamento, assim você supera a barreira da porta fechada.",
+     "tela": "Como se adaptar ao novo cenário"
+    },
+    "gancho": {
+     "fala": "A inteligência artificial não está demitindo, mas está fechando a porta de entrada para quem busca o primeiro emprego.",
+     "tela": "Primeiro emprego está desaparecendo"
+    },
+    "pontos": [
+     {
+      "fala": "Estudo do FGV Ibre mostrou que jovens de 18 a 29 anos em funções expostas à IA têm cerca de cinco por cento a menos de chance de estar empregados.",
+      "tela": "Jovens têm 5% menos chance de emprego",
+      "destaque": "5% menos"
+     },
+     {
+      "fala": "Quase 30 milhões de brasileiros, quase 30% da força de trabalho, já trabalham em cargos com algum grau de exposição à inteligência artificial, e o impacto recai principalmente nos iniciantes.",
+      "tela": "30 milhões de brasileiros em funções com IA",
+      "destaque": "30 milhões"
+     },
+     {
+      "fala": "Pesquisa de Stanford indica que desenvolvedores de software em início de carreira têm a retração de vagas próxima de vinte por cento em comparação com colegas em funções menos expostas.",
+      "tela": "Desenvolvedores iniciantes perdem até 20% de vagas",
+      "destaque": "20% queda"
+     }
+    ],
+    "descricao": "A IA não está gerando demissões em massa, mas está reduzindo vagas para jovens. Estudos do FGV Ibre e de Stanford mostram queda de oportunidades para iniciantes. Entenda o mecanismo e veja como se preparar para entrar no mercado. Dicas práticas para quem busca o primeiro emprego em um cenário automatizado.",
+    "titulo_youtube": "IA fecha a porta do primeiro emprego no Brasil e no mundo"
+   }
+  },
+  {
+   "dia": "2026-12-23",
+   "tema": "saude",
+   "artigo": {
+    "id": "97cc1b50-c49b-4bb0-936d-f8d7a39fc6ef",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cha-popular-ganhou-bula-oficial-anvisa-20261222-fito",
+    "slug": "cha-popular-ganhou-bula-oficial-anvisa-20261222-fito",
+    "tags": [],
+    "resumo": "A nova edição do Formulário de Fitoterápicos da Farmacopeia Brasileira padroniza o preparo de plantas medicinais. O que a regra oficial diz sobre a infusão, a decocção e três plantas úteis no verão.",
+    "titulo": "Seu chá caseiro ganhou uma bula oficial - e isso muda o que você bebe",
+    "categoria": "fitoterapia",
+    "subtitulo": "A Anvisa acaba de atualizar o livro que diz como preparar planta medicinal no Brasil. Entenda o que isso significa na sua cozinha - e três chás com respaldo.",
+    "capa_credito": "Pixabay / Mareefe",
+    "publicado_em": "2026-12-23T10:00:00.403442+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1797944824230_xe9jvx_640.jpg",
+    "visualizacoes": 29
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 21,
+   "roteiro": {
+    "tags": [
+     "Anvisa",
+     "Fitoterápicos",
+     "Chá medicinal",
+     "Hortelã",
+     "Espinheira santa",
+     "Guaco",
+     "Infusão",
+     "Decocção",
+     "Uso seguro",
+     "Plantas medicinais"
+    ],
+    "fecho": {
+     "fala": "Com a nova bula você conhece o método certo para cada planta, evita desperdício e reduz riscos. Consulte um profissional e aproveite o chá tradicional de forma segura no seu dia a dia.",
+     "tela": "Use a regra oficial e beba com segurança"
+    },
+    "gancho": {
+     "fala": "A Anvisa publicou a terceira edição do Formulário de Fitoterápicos, trazendo um documento público que indica como preparar cada planta medicinal para uso doméstico.",
+     "tela": "Chá caseiro tem bula oficial"
+    },
+    "pontos": [
+     {
+      "fala": "Para folhas macias, despeje água fervente, tampe e deixe de 5 a 10 minutos. É o método indicado para a hortelã‑pimenta, que auxilia na digestão.",
+      "tela": "Folhas macias como hortelã usam infusão",
+      "destaque": "Infusão"
+     },
+     {
+      "fala": "Para partes rígidas, como casca ou raiz, use decocção: ferva a planta com água. É o método recomendado para a espinheira‑santa.",
+      "tela": "Partes duras como raiz pedem decocção",
+      "destaque": "Decocção"
+     },
+     {
+      "fala": "O guaco, expectorante tradicional, pode interagir com anticoagulantes. A bula alerta para uso cuidadoso e recomenda consulta profissional antes do chá.",
+      "tela": "Guaco tem atenção especial",
+      "destaque": "Guaco"
+     }
+    ],
+    "descricao": "A Anvisa publicou a 3ª edição do Formulário de Fitoterápicos, trazendo regras oficiais para preparar chás caseiros. Descubra o método correto de infusão e decocção e veja cuidados especiais com o guaco. Saiba como usar a nova bula para beber com segurança.",
+    "titulo_youtube": "Chá caseiro tem bula oficial: como preparar hortelã, espinheira‑santa e guaco"
+   }
+  },
+  {
+   "dia": "2026-12-24",
+   "tema": "trabalho",
+   "artigo": {
+    "id": "f3d55e15-34fd-470b-a244-d9610570498a",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cooperativas-de-reciclagem-dobram-renda-com-requalificacao",
+    "slug": "cooperativas-de-reciclagem-dobram-renda-com-requalificacao",
+    "tags": [
+     "acervo-lote2",
+     "acervo-tom-0101",
+     "tom-investigativo"
+    ],
+    "resumo": "Te contaram que reciclar é separar o lixo em casa. Por trás da lata de alumínio que volta para a fábrica está o trabalho de catadores que recebem pouco, enquanto atravessadores e a indústria ficam com a maior margem. Organização e contrato com a prefeitura são o que mudam esse jogo.",
+    "titulo": "Catadores sustentam a reciclagem do Brasil. O que não te contaram é quem fica com o lucro",
+    "categoria": "trabalho",
+    "subtitulo": "São cerca de 800 mil trabalhadores, e a renda segue como o maior desafio. Onde as cooperativas vendem direto à indústria e são pagas pelo serviço, a conta muda.",
+    "capa_credito": "Pixabay / blickpixel",
+    "publicado_em": "2026-12-24T14:00:00.295627+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798085248133_zqwfig_640.jpg",
+    "visualizacoes": 28
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 25,
+   "roteiro": {
+    "tags": [
+     "reciclagem",
+     "cooperativas",
+     "renda",
+     "capacitação",
+     "venda direta",
+     "contratos municipais",
+     "infraestrutura",
+     "gestão financeira",
+     "qualificação profissional",
+     "sustentabilidade"
+    ],
+    "fecho": {
+     "fala": "Investimento em galpões, assessoria técnica e diálogo com empresas são os pilares para expandir esse modelo de qualificação e organização coletiva.",
+     "tela": "Modelo pode ser replicado nacionalmente"
+    },
+    "gancho": {
+     "fala": "Catadores trocam triagem manual por linhas automatizadas e veem a renda dobrar em poucos meses.",
+     "tela": "Cooperativas dobram renda"
+    },
+    "pontos": [
+     {
+      "fala": "A substituição da triagem manual por equipamentos automatizados, operados por profissionais certificados, eleva a eficiência e permite venda direta para as fábricas.",
+      "tela": "Operação de máquinas certificadas aumenta produtividade",
+      "destaque": "Renda dobrada"
+     },
+     {
+      "fala": "Com a venda coletiva e direta às indústrias, os cooperados deixam de depender de intermediários, reforçando o poder de negociação e ampliando a margem de lucro.",
+      "tela": "Eliminação dos atravessadores aumenta margem",
+      "destaque": "Venda direta"
+     },
+     {
+      "fala": "A formalização de contratos de coleta com prefeituras assegura receita fixa, permitindo acesso a direitos trabalhistas, previdência e linhas de crédito.",
+      "tela": "Contratos municipais garantem receita mensal",
+      "destaque": "Contrato fixo"
+     }
+    ],
+    "descricao": "Catadores passam de triagem manual a linhas automatizadas, dobrando a renda. A venda direta elimina intermediários e aumenta a margem de lucro. Contratos com prefeituras garantem receita fixa. Investimento em infraestrutura e assessoria técnica são essenciais para replicar o modelo.",
+    "titulo_youtube": "Cooperativas de reciclagem dobram renda com capacitação e venda direta"
+   }
+  },
+  {
+   "dia": "2026-12-25",
+   "tema": "ia",
+   "artigo": {
+    "id": "cc808f08-e097-4695-82ea-21f7aae51434",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/matricula-2027-reajuste-inflacao-custos-lei-proibe-20261212-edu",
+    "slug": "matricula-2027-reajuste-inflacao-custos-lei-proibe-20261212-edu",
+    "tags": [],
+    "resumo": "Com a rematrícula 2027 em curso, estudos do setor apontam reajustes acima da inflação. A lei, porém, dá às famílias ferramentas concretas: planilha de custos, prazo de 45 dias, proibição de material coletivo e devolução da matrícula. Um guia prático de leitor.",
+    "titulo": "Matrícula 2027: o reajuste que supera a inflação e os custos que a lei já proíbe",
+    "categoria": "educacao",
+    "subtitulo": "As escolas sinalizam aumentos de 7% a 11% para o próximo ano. Antes de assinar a renovação, conheça as três contas que a legislação obriga a instituição a abrir - e o que você não é obrigado a pagar.",
+    "capa_credito": "Pixabay / anncapictures",
+    "publicado_em": "2026-12-12T19:00:01.081842+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798157990637_i3bicm_640.jpg",
+    "visualizacoes": 26
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 31,
+   "roteiro": {
+    "tags": [
+     "Matrícula 2027",
+     "Escolas particulares",
+     "Reajuste escolar",
+     "Lista de material",
+     "Direitos do consumidor"
+    ],
+    "fecho": {
+     "fala": "Em caso de dúvidas sobre valores abusivos, procure o Procon local ou a plataforma Consumidor ponto gov ponto br.",
+     "tela": "Conheça seus direitos na rematrícula escolar"
+    },
+    "gancho": {
+     "fala": "As escolas particulares sinalizam aumentos de sete a onze por cento para dois mil e vinte e sete, superando a inflação esperada.",
+     "tela": "Matrícula 2027: aumentos acima da inflação"
+    },
+    "pontos": [
+     {
+      "fala": "A lei nove mil oitocentos e setenta de mil novecentos e noventa e nove exige que o reajuste reflita custos reais. Pedir a planilha de custos é um direito da família.",
+      "tela": "Escola deve apresentar planilha com custos reais",
+      "destaque": "Planilha"
+     },
+     {
+      "fala": "A instituição deve informar o novo valor e as vagas com antecedência mínima de quarenta e cinco dias da data final da matrícula.",
+      "tela": "Prazo mínimo para informar novo valor",
+      "destaque": "45 dias"
+     },
+     {
+      "fala": "Conforme a lei doze mil oitocentos e oitenta e seis de dois mil e treze, itens de limpeza e uso coletivo não podem constar na lista escolar.",
+      "tela": "Material de uso coletivo é proibido",
+      "destaque": "Coletivo"
+     }
+    ],
+    "descricao": "O calendário de rematrícula para dois mil e vinte e sete traz reajustes previstos de sete a onze por cento. Saiba quais são os prazos legais, a obrigatoriedade da planilha de custos e os materiais que a escola não pode cobrar.",
+    "titulo_youtube": "Matrícula 2027: reajuste escolar e custos proibidos por lei"
+   }
+  },
+  {
+   "dia": "2026-12-25",
+   "tema": "saude",
+   "artigo": {
+    "id": "7121f9d9-f8ad-4e75-892d-65549e0d846b",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/como-recuperar-a-energia-e-o-foco-nas-tardes-de-2026",
+    "slug": "como-recuperar-a-energia-e-o-foco-nas-tardes-de-2026",
+    "tags": [
+     "acervo-lote2",
+     "acervo-tom-0101",
+     "aprovado-edson",
+     "tom-investigativo"
+    ],
+    "resumo": "Te contaram que o cansaço da tarde se resolve com mais um café ou um doce. Por trás dessa saída rápida está um mercado que vende o pico e entrega a queda. Três hábitos simples, a favor do seu relógio biológico, fazem o trabalho de graça.",
+    "titulo": "A queda de energia das tardes: o que não te contaram é quem lucra com o seu cansaço",
+    "categoria": "biohacking-performance",
+    "subtitulo": "A sonolência depois do almoço é biologia, não preguiça. Mas uma indústria inteira de energéticos e doces vive de convencer você a brigar com ela.",
+    "capa_credito": "Pixabay / freephotocc",
+    "publicado_em": "2026-12-25T10:00:00.780251+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798088842834_itjxzc_640.jpg",
+    "visualizacoes": 28
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 32,
+   "roteiro": {
+    "tags": [
+     "energia",
+     "foco",
+     "rotina",
+     "bem estar",
+     "trabalho",
+     "produtividade",
+     "saude"
+    ],
+    "fecho": {
+     "fala": "Com pequenos ajustes na rotina e respeito aos limites do corpo, é possível atravessar as tardes com clareza e energia equilibrada.",
+     "tela": "Atravesse as tardes com clareza e energia equilibrada"
+    },
+    "gancho": {
+     "fala": "Sua bateria acaba no meio do expediente e o cansaço toma conta do seu dia. Saiba como recuperar o foco sem soluções extremas.",
+     "tela": "Falta de energia na tarde"
+    },
+    "pontos": [
+     {
+      "fala": "Faça uma pausa visual e física de cinco minutos a cada noventa minutos trabalhados, levantando-se da cadeira e olhando para um ponto distante.",
+      "tela": "Faça uma pausa a cada noventa minutos",
+      "destaque": "Noventa"
+     },
+     {
+      "fala": "Ajuste a sua hidratação e faça um lanche leve composto por proteínas e fibras no meio da manhã, em vez de esperar a fome intensa da tarde.",
+      "tela": "Ajuste sua hidratação e faça lanche leve",
+      "destaque": "Fibras"
+     },
+     {
+      "fala": "Exponha-se à luz natural por alguns minutos logo após o almoço, fazendo uma breve caminhada ao ar livre se possível para despertar os sentidos.",
+      "tela": "Exponha-se à luz natural após o almoço",
+      "destaque": "Luz"
+     }
+    ],
+    "descricao": "Descubra ajustes simples na rotina diária para manter a clareza mental e a disposição estáveis durante o período da tarde. O conteúdo traz orientações práticas para o seu dia a dia. Material informativo produzido pela Redação da Rede Global de Comunicação.",
+    "titulo_youtube": "Como recuperar a energia e o foco nas tardes de 2026"
+   }
+  },
+  {
+   "dia": "2026-12-26",
+   "tema": "ia",
+   "artigo": {
+    "id": "8f550912-5eb7-4176-a9f9-5acafa2cb408",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/modelos-abertos-de-ia-a-regra-que-ninguem-quer-escrever",
+    "slug": "modelos-abertos-de-ia-a-regra-que-ninguem-quer-escrever",
+    "tags": [
+     "serie-washington-vs-silicon-valley",
+     "tom-investigativo",
+     "pauta-en-05",
+     "en-first",
+     "regulacao-ia"
+    ],
+    "resumo": "Os EUA ficam atrás da China em modelos de IA de pesos abertos, liderados pela DeepSeek. O governo Trump isentou esses modelos dos testes voluntários de segurança, Zuckerberg defende não restringir seu uso e a senadora Cantwell quer padrões específicos.",
+    "titulo": "Modelos abertos de IA: a regra que ninguém quer escrever",
+    "categoria": "tecnologia",
+    "subtitulo": "A China lidera os modelos de IA de pesos abertos. Washington isentou esses modelos dos testes voluntários e estuda exigir que empresas revelem o uso de IA chinesa. Afinal, o que está sendo testado?",
+    "capa_credito": "Pixabay / jarmoluk",
+    "publicado_em": "2026-12-26T03:24:54.152166+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798255518614_3qozki_640.jpg",
+    "visualizacoes": 14
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 35,
+   "roteiro": {
+    "tags": [
+     "modelos abertos IA",
+     "China IA pesos abertos",
+     "EUA regulação IA",
+     "Zuckerberg IA livre",
+     "Cantwell padrões IA"
+    ],
+    "fecho": {
+     "fala": "Com testes voluntários e isenções em debate, ainda não se sabe se novas leis vão exigir transparência sobre uso de IA chinesa.",
+     "tela": "O futuro da regulação ainda é incerto"
+    },
+    "gancho": {
+     "fala": "A China lidera os modelos de IA de pesos abertos, enquanto EUA ficam atrás e ainda não têm regras claras.",
+     "tela": "Modelos abertos de IA em foco"
+    },
+    "pontos": [
+     {
+      "fala": "A Reuters apontou que a DeepSeek, da China, está à frente nos modelos de IA de pesos abertos, disponíveis para download e modificação.",
+      "tela": "China domina pesos abertos",
+      "destaque": "China"
+     },
+     {
+      "fala": "Em agosto, Mark Zuckerberg escreveu que os EUA não deveriam restringir o uso desses modelos, independentemente de onde sejam desenvolvidos.",
+      "tela": "Zuckerberg defende uso livre",
+      "destaque": "Zuckerberg"
+     },
+     {
+      "fala": "A senadora Maria Cantwell, que presidirá a Comissão de Comércio, quer criar padrões para reduzir o mau uso dos modelos abertos.",
+      "tela": "Cantwell pede padrões especializados",
+      "destaque": "Cantwell"
+     }
+    ],
+    "descricao": "A Reuters revelou, em 22/12/2026, que a China está à frente nos modelos de pesos abertos. Mark Zuckerberg defendeu que os EUA não restrinjam seu uso. A senadora Maria Cantwell quer padrões especializados. Ainda se discute exigir que empresas revelem uso de IA chinesa, sobretudo antes da tomada de Congresso em 2027.",
+    "titulo_youtube": "Modelos abertos de IA: China lidera, EUA sem regras claras"
+   }
+  },
+  {
+   "dia": "2026-12-26",
+   "tema": "economia",
+   "artigo": {
+    "id": "8d341d17-55de-43bc-993e-634cff81584d",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/remessas-ao-exterior-como-o-cambio-atual-altera-o-envio-de-dinheiro",
+    "slug": "remessas-ao-exterior-como-o-cambio-atual-altera-o-envio-de-dinheiro",
+    "tags": [
+     "acervo-lote2",
+     "acervo-tom-0101",
+     "tema-economia",
+     "tema-extra",
+     "tom-investigativo"
+    ],
+    "resumo": "Te contaram que o custo de mandar dinheiro para fora é a cotação do dia. Por trás da cotação estão o spread da instituição, as tarifas e o imposto. Quem ganha é o intermediário; quem paga é a família que envia.",
+    "titulo": "Remessas ao exterior: o que não te contaram sobre quem fica com parte do dinheiro no caminho",
+    "categoria": "dolar-cambio",
+    "subtitulo": "O dólar oficial fechou a R$ 5,6779 na véspera do Natal. Mas o que pesa no envio é o que vem por cima: spread, tarifa e um IOF que subiu para 3,5% em 2025.",
+    "capa_credito": "Pixabay / PublicDomainPictures",
+    "publicado_em": "2026-12-26T12:00:00.76118+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798261630228_wv6aa3_640.jpg",
+    "visualizacoes": 29
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 37,
+   "roteiro": {
+    "tags": [
+     "câmbio",
+     "remessa ao exterior",
+     "taxa PTAX",
+     "dólar R$5,6779",
+     "comparar tarifas",
+     "preço médio",
+     "envio de dinheiro",
+     "custo da transferência"
+    ],
+    "fecho": {
+     "fala": "Monitorar a cotação, comparar tarifas e usar o preço médio são passos simples para garantir que seu dinheiro chegue ao exterior com o menor custo possível.",
+     "tela": "Planeje e economize na remessa"
+    },
+    "gancho": {
+     "fala": "A cotação do dólar está em R$ 5,6779 e pode comer grande parte do seu orçamento ao enviar dinheiro ao exterior.",
+     "tela": "Câmbio alto pesa na sua remessa"
+    },
+    "pontos": [
+     {
+      "fala": "A taxa oficial de câmbio registrada pelo Banco Central foi de R$ 5,6779 por dólar, o que impacta diretamente o custo da sua transferência.",
+      "tela": "Taxa PTAX de venda em 24/12/2026",
+      "destaque": "R$5,6779"
+     },
+     {
+      "fala": "Além da cotação, cada banco ou plataforma cobra taxas de serviço e IOF diferentes, alterando o valor final que chega ao destinatário.",
+      "tela": "Compare custos das instituições",
+      "destaque": "Tarifas"
+     },
+     {
+      "fala": "Se puder esperar, envie o dinheiro em parcelas menores para aproveitar variações favoráveis e reduzir o risco de converter tudo na cotação mais alta.",
+      "tela": "Divida o valor em remessas menores",
+      "destaque": "Preço médio"
+     }
+    ],
+    "descricao": "A taxa oficial de venda do dólar em 24/12/2026 foi de R$ 5,6779. Essa cotação pode reduzir o poder de compra ao enviar recursos ao exterior. Compare as tarifas de bancos e plataformas, pois o IOF e as taxas variam. Divida o valor em remessas menores para usar a estratégia de preço médio e minimizar custos.",
+    "titulo_youtube": "Como o câmbio atual afeta suas remessas ao exterior e 3 dicas para economizar"
+   }
+  },
+  {
+   "dia": "2026-12-27",
+   "tema": "ia",
+   "artigo": {
+    "id": "ae81aa8e-968f-4161-a1ac-ad33845c5786",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ia-na-escola-pela-secretaria-dados-do-seu-filho-20261127-edu7k",
+    "slug": "ia-na-escola-pela-secretaria-dados-do-seu-filho-20261127-edu7k",
+    "tags": [],
+    "resumo": "A IA chegou às escolas brasileiras primeiro pela gestão, antes das regras. Pesquisa mostra 53% dos gestores usando a tecnologia e só 22% com guia. O MEC referendou diretrizes em novembro. Veja o que isso significa para os dados do seu filho - e como agir.",
+    "titulo": "A IA entrou na escola pela secretaria - e os dados do seu filho foram junto",
+    "categoria": "educacao",
+    "subtitulo": "Metade dos gestores já usa inteligência artificial na rotina escolar, mas só uma em cada cinco escolas tem regra de uso. Entenda quem ganha com essa brecha e o que perguntar na reunião de pais.",
+    "capa_credito": "Pixabay / jarmoluk",
+    "publicado_em": "2026-11-27T23:00:00.153599+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798158979026_7j6l7w_640.jpg",
+    "visualizacoes": 31
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 41,
+   "roteiro": {
+    "tags": [
+     "inteligencia artificial escola",
+     "dados dos alunos",
+     "pesquisa TIC Educacao 2025",
+     "MEC",
+     "reuniao de pais"
+    ],
+    "fecho": {
+     "fala": "Na próxima reunião de pais, pergunte quais ferramentas a escola usa e onde os dados do seu filho são armazenados.",
+     "tela": "Pergunte na próxima reunião de pais"
+    },
+    "gancho": {
+     "fala": "A inteligência artificial entrou na escola pela secretaria e levou junto os dados dos estudantes.",
+     "tela": "Dados dos alunos na inteligência artificial"
+    },
+    "pontos": [
+     {
+      "fala": "A pesquisa TIC Educação 2025 mostra que 53 por cento dos gestores usam inteligência artificial em tarefas pedagógicas e administrativas.",
+      "tela": "Metade dos gestores já usa inteligência artificial",
+      "destaque": "53 por cento"
+     },
+     {
+      "fala": "Quatro em cada cinco escolas operam sem regra escrita para o uso dessas ferramentas.",
+      "tela": "Apenas 22 por cento das escolas têm guia",
+      "destaque": "22 por cento"
+     },
+     {
+      "fala": "O Conselho Nacional de Educação referendou diretrizes que desaconselham reconhecimento facial e restrições na educação infantil.",
+      "tela": "Conselho Nacional de Educação definiu diretrizes",
+      "destaque": "Diretrizes"
+     }
+    ],
+    "descricao": "A inteligência artificial chegou às escolas brasileiras pela gestão antes de regras claras. A pesquisa TIC Educação 2025 aponta que 53 por 100 dos gestores já usam a tecnologia. O Conselho Nacional de Educação referendou diretrizes em novembro de 2026. Saiba o que perguntar na reunião de pais para proteger os dados dos estudantes.",
+    "titulo_youtube": "Inteligência artificial entra nas escolas e dados de alunos vão junto"
+   }
+  },
+  {
+   "dia": "2026-12-27",
+   "tema": "saude",
+   "artigo": {
+    "id": "a1da75d3-8c2c-4102-a709-afe51e120317",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/cozinha-de-casa-intoxicacao-verao-20261226-pa1",
+    "slug": "cozinha-de-casa-intoxicacao-verao-20261226-pa1",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "No verão os casos de intoxicação alimentar disparam, mas o maior risco não está no restaurante: é a cozinha de casa que mais provoca surtos no Brasil. Veja o mecanismo e como se proteger.",
+    "titulo": "A cozinha de casa é o lugar nº 1 da intoxicação no verão",
+    "categoria": "perigos-alimentares",
+    "subtitulo": "O calor não é o vilão principal: os dados mostram que o maior risco não está no quiosque da praia, e sim na sua própria geladeira e na sobra de ontem",
+    "capa_credito": "Pixabay / Silberfuchs",
+    "publicado_em": "2026-12-27T10:00:01.183411+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798319224115_aov17i_640.jpg",
+    "visualizacoes": 21
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 42,
+   "roteiro": {
+    "tags": [
+     "intoxicação alimentar",
+     "verão 2023",
+     "casa risco",
+     "zona de perigo",
+     "regra das duas horas",
+     "surtos 2014 2023",
+     "alimentação segura",
+     "temperatura alimentos"
+    ],
+    "fecho": {
+     "fala": "Gerencie tempo e temperatura dos alimentos e você corta a maior parte do risco de intoxicação no verão.",
+     "tela": "Controle tempo e temperatura em casa"
+    },
+    "gancho": {
+     "fala": "O maior risco de intoxicação alimentar neste verão não está na praia, e sim na sua cozinha, segundo dados de 2014 a 2023.",
+     "tela": "Intoxicação no verão começa em casa"
+    },
+    "pontos": [
+     {
+      "fala": "Análise de 2014 a 2023 mostra que cerca de um terço das intoxicações alimentares no Brasil acontece dentro de casa, superando restaurantes e quiosques.",
+      "tela": "Um terço dos surtos ocorre em residências",
+      "destaque": "1/3"
+     },
+     {
+      "fala": "Em 2023 foram registrados mais de 19 mil doentes por intoxicação alimentar, com dezenas de mortes, e muitos casos leves não chegam a ser contabilizados.",
+      "tela": "Mais de 19 mil casos só em 2023",
+      "destaque": "19 mil"
+     },
+     {
+      "fala": "Comida pronta deve ficar no máximo duas horas fora da geladeira, reduzindo para uma hora quando a temperatura supera 32 graus, para evitar a zona de perigo de 5 a 60 graus.",
+      "tela": "Regra das duas horas, ou uma no calor",
+      "destaque": "2 horas"
+     }
+    ],
+    "descricao": "Dados de 2014 a 2023 apontam que um terço dos surtos de intoxicação alimentar ocorre em residências. Em 2023 foram mais de 19 mil casos e dezenas de mortes. No verão, alimentos fora da geladeira por mais de 2 horas – ou 1 hora acima de 32°C – entram na zona de perigo de 5 a 60°C. Siga as regras de tempo e temperatura para evitar a doença.",
+    "titulo_youtube": "Cozinha de casa é o maior risco de intoxicação no verão no Brasil"
+   }
+  },
+  {
+   "dia": "2026-12-27",
+   "tema": "trabalho",
+   "artigo": {
+    "id": "dea1b088-59a9-4e5b-8be6-7c3ff16b6876",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/lancamento-livro-aberto-ep-1-a-vaga-que-nunca-foi-aberta",
+    "slug": "lancamento-livro-aberto-ep-1-a-vaga-que-nunca-foi-aberta",
+    "tags": [
+     "serie-livro-aberto",
+     "livro-aberto-t1e01",
+     "lancamento",
+     "tom-investigativo",
+     "primeiro-emprego",
+     "inteligencia-artificial",
+     "mercado-de-trabalho"
+    ],
+    "resumo": "Estreia de Livro Aberto: a IA não demite, ela deixa de abrir a vaga de entrada. Veja o recorte grátis e o que o dado da FGV sobre jovens de 18 a 29 anos mostra.",
+    "titulo": "Lançamento: Livro Aberto, EP. 1, “A vaga que nunca foi aberta”",
+    "categoria": "mercado-de-trabalho",
+    "subtitulo": "A nova série da Rede Global abre, em dez episódios, o livro “O Primeiro Emprego na Era da IA”. O primeiro mostra por que a inteligência artificial quase não demite e, mesmo assim, fecha a porta de quem está chegando.",
+    "capa_credito": "Rede Global · Livro Aberto",
+    "publicado_em": "2026-12-27T19:02:43.876+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-27/livroaberto/ep1_capa_16x9_leve.jpg",
+    "visualizacoes": 64
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 44,
+   "roteiro": {
+    "tags": [
+     "Livro Aberto",
+     "Rede Global",
+     "primeiro emprego",
+     "inteligencia artificial",
+     "FGV Ibre",
+     "IBGE",
+     "mercado de trabalho",
+     "jovens"
+    ],
+    "fecho": {
+     "fala": "O primeiro episódio da série Livro Aberto já está disponível no aplicativo e na programação da Rede Global.",
+     "tela": "Assista à nova série da Rede Global"
+    },
+    "gancho": {
+     "fala": "A inteligência artificial quase não demite, mas está fechando a porta para quem está chegando.",
+     "tela": "A vaga que nunca foi aberta"
+    },
+    "pontos": [
+     {
+      "fala": "Pesquisa de Daniel Duque, do FGV Ibre, cruzou dados da Pnad Contínua do IBGE de 2022 a 2025 para jovens de 18 a 29 anos.",
+      "tela": "Jovens têm 5% menos chance de emprego",
+      "destaque": "5% menor"
+     },
+     {
+      "fala": "O levantamento mostra que a conta da eficiência não é paga por quem já está dentro, mas por quem está na fila.",
+      "tela": "Renda é cerca de 7% menor com a IA",
+      "destaque": "7% menor"
+     },
+     {
+      "fala": "Quase 30% de quem está ocupado no país já trabalha em funções com algum grau de exposição à inteligência artificial generativa.",
+      "tela": "30 milhões trabalham em funções expostas",
+      "destaque": "30 milhões"
+     }
+    ],
+    "descricao": "A estreia da série Livro Aberto da Rede Global mostra como a inteligência artificial afeta o primeiro emprego. Dados do FGV Ibre revelam o impacto na renda e na contratação de jovens de 18 a 29 anos. Assista ao episódio completo pelo aplicativo da emissora.",
+    "titulo_youtube": "Livro Aberto: por que a inteligência artificial fecha portas para jovens"
+   }
+  },
+  {
+   "dia": "2026-12-28",
+   "tema": "ia",
+   "artigo": {
+    "id": "cb3a2543-8c75-4abe-a0c2-828e8dcc82a4",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/ia-vira-conta-de-luz-preco-fixo-acabou-20261202-bgtx",
+    "slug": "ia-vira-conta-de-luz-preco-fixo-acabou-20261202-bgtx",
+    "tags": [],
+    "resumo": "Ao longo de 2026, as grandes empresas de tecnologia trocaram a assinatura de valor fixo da IA por cobrança conforme o uso. Explicamos o mecanismo por trás da virada, quem lucra e o que o leitor pode fazer para se proteger.",
+    "titulo": "Sua ferramenta de IA vira conta de luz: por que o preço fixo acabou",
+    "categoria": "big-techs",
+    "subtitulo": "A partir de amanhã, mais uma gigante passa a cobrar o uso da IA por \"medidor\". Entenda o que mudou em 2026, quem ganha com isso e como não ser pego de surpresa na próxima fatura.",
+    "capa_credito": "Pixabay / konkapo",
+    "publicado_em": "2026-12-02T12:00:00.180088+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798159278254_whwi51_640.jpg",
+    "visualizacoes": 27
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 45,
+   "roteiro": {
+    "tags": [
+     "IA cobrança por uso",
+     "Atlassian medidor",
+     "GitHub Copilot cobrança",
+     "agentes autônomos IA",
+     "alertas de consumo IA",
+     "custo variável IA"
+    ],
+    "fecho": {
+     "fala": "Entenda o medidor, monitore a cota, ative limites e negocie contratos claros. Sua empresa paga só pelo que usa, sem sustos.",
+     "tela": "Ajuste seu uso e controle a conta"
+    },
+    "gancho": {
+     "fala": "A partir de 3 de dezembro a Atlassian cobra IA por uso, como energia. Veja o que mudou e como evitar surpresas.",
+     "tela": "Sua IA virou conta de luz"
+    },
+    "pontos": [
+     {
+      "fala": "A Atlassian, dona do Jira, mantém a assinatura por usuário, mas adiciona um medidor. Quem ultrapassar a cota paga a diferença a partir de 3 de dezembro.",
+      "tela": "Atlassian inicia cobrança por uso",
+      "destaque": "3 de dez"
+     },
+     {
+      "fala": "Em 1 de junho o GitHub Copilot mudou todos os planos para cobrança por consumo, deixando o modelo fixo de anos.",
+      "tela": "GitHub Copilot já cobra por uso",
+      "destaque": "GitHub"
+     },
+     {
+      "fala": "Agentes de IA executam tarefas complexas, consumindo muito processamento. O preço fixo não cobre, por isso o medidor foi criado.",
+      "tela": "Agentes autônomos aumentam custos",
+      "destaque": "agentes"
+     },
+     {
+      "fala": "Ative alertas, defina teto e verifique a cota. Assim controla o uso e evita faturas como conta de luz.",
+      "tela": "Configure limites e evite surpresas",
+      "destaque": "alerta"
+     }
+    ],
+    "descricao": "A Atlassian começa a cobrar IA por uso a partir de 3/12/2026. O GitHub Copilot já adotou o modelo em 1/06/2026. Agentes autônomos aumentam o consumo de processamento. Aprenda a configurar alertas e limites para evitar surpresas na fatura.",
+    "titulo_youtube": "IA passa a cobrar por uso: Atlassian, GitHub e o fim do preço fixo"
+   }
+  },
+  {
+   "dia": "2026-12-28",
+   "tema": "geopolitica",
+   "artigo": {
+    "id": "eca36b50-d652-41f9-8ac2-1a3590d5a637",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/eua-bombardeiam-havana-32-bombas-e-uma-prova-que-so-washington-viu-261228",
+    "slug": "eua-bombardeiam-havana-32-bombas-e-uma-prova-que-so-washington-viu-261228",
+    "tags": [
+     "tom-investigativo",
+     "plantao",
+     "tema-eua",
+     "geo",
+     "mundo-conflito",
+     "urgente",
+     "cat-estados-unidos",
+     "america-latina",
+     "cuba",
+     "atualizado"
+    ],
+    "resumo": "Caças F-35 atingiram o Porto de Havana na madrugada de 28/12. Trump diz que destruiu drones de ataque; Cuba nega ter armas ofensivas, fala em um ferido e rompe relações diplomáticas. O que está por trás da operação.",
+    "titulo": "EUA bombardeiam Havana: 32 bombas e uma prova que só Washington viu",
+    "categoria": "geopolitica",
+    "subtitulo": "Cuba rompe relações com os Estados Unidos após ataque ao porto da capital; Congresso americano não autorizou a ação e o Brasil condena",
+    "capa_credito": "Pixabay / JMD1",
+    "publicado_em": "2026-12-28T16:25:36.232071+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798475152745_olt5cl_640.jpg",
+    "visualizacoes": 172
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Geopolítica",
+    "tema": "geopolitica",
+    "ativo": true,
+    "ordem": 1,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 47,
+   "roteiro": {
+    "tags": [
+     "EUA Havana bombardeio",
+     "32 bombas",
+     "Rompimento diplomático Cuba",
+     "Congresso EUA",
+     "drones militares",
+     "Itamaraty condena",
+     "Washington ataque preciso",
+     "crise Cuba EUA",
+     "reação internacional"
+    ],
+    "fecho": {
+     "fala": "A comunidade internacional pede explicações e alerta para riscos de novas intervenções.",
+     "tela": "O mundo questiona a legalidade do ataque"
+    },
+    "gancho": {
+     "fala": "32 bombas caíram no porto cubano na madrugada.",
+     "tela": "Bombas sobre Havana"
+    },
+    "pontos": [
+     {
+      "fala": "Por volta das 2h (horário de Washington) caças F-35 dos EUA bombardearam o Porto de Havana com 32 bombas guiadas, segundo a CBS News.",
+      "tela": "F-35 lançam 32 bombas guiadas ao porto",
+      "destaque": "32 bombas"
+     },
+     {
+      "fala": "O presidente cubano anunciou o rompimento das relações diplomáticas, expulsou diplomatas americanos e suspendeu voos de retorno de migrantes após o ataque, que deixou um ferido.",
+      "tela": "Cuba rompe relações e expulsa diplomatas",
+      "destaque": "Rompimento"
+     },
+     {
+      "fala": "Washington afirmou que os alvos eram galpões que guardariam drones aéreos e subaquáticos, porém as fotos das supostas armas foram divulgadas apenas pela Casa Branca, sem verificação independente.",
+      "tela": "Alvos seriam galpões de drones militares",
+      "destaque": "Drones"
+     },
+     {
+      "fala": "Nenhuma autorização do Congresso foi solicitada; senadores e deputadas criticaram o bombardeio como ilegal e pediram limites ao poder de guerra do presidente.",
+      "tela": "Congresso dos EUA não autorizou a ação",
+      "destaque": "Congresso"
+     }
+    ],
+    "descricao": "Na madrugada de 28 de dezembro, caças F-35 dos Estados Unidos lançaram 32 bombas guiadas contra o Porto de Havana. Cuba registrou um ferido e rompeu relações diplomáticas, expulsando diplomatas americanos. Washington alegou que os alvos eram galpões de drones militares, mas as imagens não foram confirmadas por fontes independentes. O Congresso dos EUA não autorizou a operação, gerando críticas internas. O Itamaraty condenou o ataque como violação do direito internacional.",
+    "titulo_youtube": "EUA bombardeiam Havana: 32 bombas, rompimento diplomático e ausência de autorização do Congresso"
+   }
+  },
+  {
+   "dia": "2026-12-29",
+   "tema": "ia",
+   "artigo": {
+    "id": "3d9b9515-2541-4b3a-acbf-a0e4f056a575",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/um-ano-sem-celular-escola-conta-em-casa-20261218-edu",
+    "slug": "um-ano-sem-celular-escola-conta-em-casa-20261218-edu",
+    "tags": [],
+    "resumo": "O primeiro balanço oficial da lei que restringe o celular nas escolas traz números positivos. Mas o dado que quase ninguém leu aponta o próximo campo de batalha: o uso em casa, onde nenhuma lei entra. Entenda o que está em jogo e o que você pode fazer.",
+    "titulo": "Um ano sem celular na escola: o balanço é bom, mas a conta agora é em casa",
+    "categoria": "educacao",
+    "subtitulo": "O MEC confirma que 92% das escolas já aplicam a lei; o que a pesquisa revela, porém, é que a parte difícil mudou de endereço - e caiu no seu colo",
+    "capa_credito": "Pixabay / WOKANDAPIX",
+    "publicado_em": "2026-12-19T19:00:00.198781+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1797910936216_atmmei_640.jpg",
+    "visualizacoes": 21
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 48,
+   "roteiro": {
+    "tags": [
+     "lei celular escola",
+     "restrição de celular",
+     "tempo de tela",
+     "participação dos alunos",
+     "concentração nas aulas",
+     "parceria família escola",
+     "gestão escolar",
+     "uso de celular"
+    ],
+    "fecho": {
+     "fala": "A escola cumpriu sua parte; agora cabe às famílias criar regras, zonas sem tela, dar exemplo e substituir o celular por atividades manuais para transformar o ganho em hábito.",
+     "tela": "O próximo passo está em casa"
+    },
+    "gancho": {
+     "fala": "Um ano após a lei que proibiu o celular nas aulas, 92% das escolas já aplicam a regra. O desafio agora está em casa.",
+     "tela": "Celular fora da escola: o que mudou?"
+    },
+    "pontos": [
+     {
+      "fala": "O levantamento do Inep com 8.189 gestores mostrou que a maioria cumpre a norma, com 45% com processo consolidado e 47% em curso.",
+      "tela": "92% das escolas já aplicam a lei",
+      "destaque": "92%"
+     },
+     {
+      "fala": "Diretores dizem que 97% viram mais participação, 95% notaram mais concentração e 95% maior socialização presencial.",
+      "tela": "97% ve aumento da participação",
+      "destaque": "97%"
+     },
+     {
+      "fala": "67% dos gestores apontam a necessidade de parceria com as famílias para limitar o tempo de tela fora da escola, mostrando que o trabalho mudou de endereço.",
+      "tela": "67% pedem parceria com famílias",
+      "destaque": "67%"
+     }
+    ],
+    "descricao": "Um ano após a lei que restringe o celular nas aulas, 92% das escolas já aplicam a norma. Gestores apontam aumento de participação, concentração e socialização. Porém, 67% dizem que o próximo passo depende da parceria com as famílias para limitar o tempo de tela fora da escola. Saiba como agir em casa.",
+    "titulo_youtube": "Um ano sem celular na escola: 92% cumprem a lei, desafio agora é em casa"
+   }
+  },
+  {
+   "dia": "2026-12-29",
+   "tema": "economia",
+   "artigo": {
+    "id": "5930cd35-842c-40be-b3f3-7d52031ffe6f",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/como-a-volatilidade-do-minerio-de-ferro-pode-afetar-seu-orcamento-e-o-que-fazer",
+    "slug": "como-a-volatilidade-do-minerio-de-ferro-pode-afetar-seu-orcamento-e-o-que-fazer",
+    "tags": [
+     "acervo-lote1",
+     "acervo-tom-0101",
+     "tema-economia",
+     "tema-extra",
+     "tom-investigativo"
+    ],
+    "resumo": "Te contaram que commodity é assunto de bolsa. Por trás da queda do minério a US$ 85, menor nível desde novembro de 2022, há uma conta que cai sobre o câmbio, as prefeituras mineiras e paraenses e o emprego. Entenda o caminho real até o seu bolso.",
+    "titulo": "Minério de ferro no menor preço desde 2022: o que não te contaram sobre quem paga essa conta no Brasil",
+    "categoria": "commodities",
+    "subtitulo": "O contrato caiu para cerca de US$ 85 por tonelada em dezembro de 2026. O efeito não chega pelo arroz, como se diz por aí, mas pelo dólar, pelos royalties e pelas cidades mineradoras.",
+    "capa_credito": "Pixabay / kepinator",
+    "publicado_em": "2026-12-29T12:00:00.985441+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798520830357_51iksn_640.jpg",
+    "visualizacoes": 34
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 50,
+   "roteiro": {
+    "tags": [
+     "minério de ferro",
+     "economia",
+     "inflação",
+     "finanças pessoais",
+     "commodities",
+     "orçamento doméstico"
+    ],
+    "fecho": {
+     "fala": "Ficar atento ao mercado e planejar compras ajuda a reduzir o impacto da volatilidade no bolso sem precisar de soluções complexas.",
+     "tela": "Atenção ao mercado protege seu orçamento"
+    },
+    "gancho": {
+     "fala": "Você sabia que o preço do minério de ferro pode influenciar a sua conta no supermercado? Entenda como essa commodity impacta o seu orçamento.",
+     "tela": "Preço do minério afeta seu bolso"
+    },
+    "pontos": [
+     {
+      "fala": "O custo de energia e fertilizantes está ligado ao minério de ferro. Por isso, variações na produção ou na demanda chinesa chegam aos preços dos alimentos.",
+      "tela": "Minério influencia custo de energia e fertilizantes",
+      "destaque": "Conexão"
+     },
+     {
+      "fala": "As variações de preços são cíclicas e mudam rápido. Um erro comum é achar que a alta é permanente e mudar seus hábitos de consumo de forma drástica.",
+      "tela": "Oscilações de preços são temporárias",
+      "destaque": "Cíclico"
+     },
+     {
+      "fala": "Acompanhe o mercado para antecipar aumentos. Priorize marcas estáveis e evite comprar eletrodomésticos quando o preço do ferro estiver em pico.",
+      "tela": "Monitore preços para planejar suas compras",
+      "destaque": "Estratégia"
+     }
+    ],
+    "descricao": "Entenda a relação entre o minério de ferro e o preço dos produtos que você compra. Saiba por que a demanda global influencia o seu custo de vida. Confira 3 dicas práticas para proteger seu orçamento das oscilações cíclicas do mercado.",
+    "titulo_youtube": "Como a volatilidade do minério de ferro afeta o seu orçamento"
+   }
+  },
+  {
+   "dia": "2026-12-29",
+   "tema": "plantaoum",
+   "artigo": {
+    "id": "28f14523-df97-4785-80ee-b791c94d7a24",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/conselho-de-seguranca-da-onu-convoca-reuniao-de-emergencia-quem-realmente-decide-sobre-o-ataque-dos-eua-a-cub",
+    "slug": "conselho-de-seguranca-da-onu-convoca-reuniao-de-emergencia-quem-realmente-decide-sobre-o-ataque-dos-eua-a-cub",
+    "tags": [
+     "plantao",
+     "geo",
+     "mundo-conflito",
+     "tom-investigativo",
+     "tema-cuba",
+     "atualizado"
+    ],
+    "resumo": "Vários veículos confirmam a sessão de emergência do Conselho de Segurança da ONU para discutir o ataque dos EUA a Cuba, solicitada por Rússia, China e Havana, revelando quem paga e quem decide a resposta internacional.",
+    "titulo": "Conselho de Segurança da ONU convoca reunião de emergência: quem realmente decide sobre o ataque dos EUA a Cub",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / FreeToUseSounds",
+    "publicado_em": "2026-12-29T13:10:23.851+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798549825631_omp56n_640.jpg",
+    "visualizacoes": 80
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Plantão Geopolítico",
+    "tema": "plantaoum",
+    "ativo": true,
+    "ordem": 0,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T17:13:26.903783+00:00",
+    "tag_obrigatoria": "plantao"
+   },
+   "log_id": 51,
+   "roteiro": {
+    "tags": [
+     "ONU",
+     "Cuba",
+     "Estados Unidos",
+     "Conselho de Segurança",
+     "Rússia",
+     "China",
+     "Lula"
+    ],
+    "fecho": {
+     "fala": "Rússia e China veem o ataque como violação do direito internacional, enquanto a comunidade internacional aguarda as próximas medidas.",
+     "tela": "Quem controla a agenda do Conselho de Segurança"
+    },
+    "gancho": {
+     "fala": "O Conselho de Segurança da ONU marcou uma reunião de emergência para discutir o ataque dos Estados Unidos a Cuba.",
+     "tela": "Reunião de emergência na ONU"
+    },
+    "pontos": [
+     {
+      "fala": "A sessão foi solicitada por Rússia, China e Havana para debater as consequências do ataque americano.",
+      "tela": "Sessão ocorre em Nova York nesta terça",
+      "destaque": "TERÇA-FEIRA"
+     },
+     {
+      "fala": "França, China e Rússia criticaram a ação, enquanto Estados Unidos e Reino Unido permanecem como membros permanentes com poder de veto.",
+      "tela": "EUA e Reino Unido têm poder de veto",
+      "destaque": "VETO"
+     },
+     {
+      "fala": "O presidente Lula pediu que o Conselho de Segurança trate do caso, acompanhando as decisões das lideranças latino-americanas.",
+      "tela": "Presidente Lula pediu ação do Conselho",
+      "destaque": "LULA"
+     }
+    ],
+    "descricao": "O Conselho de Segurança da ONU agendou uma reunião de emergência para discutir o ataque dos Estados Unidos a Cuba. A sessão foi solicitada por Rússia, China e Havana para debater as consequências do incidente. França, China e Rússia criticaram a ação, enquanto Estados Unidos e Reino Unido mantêm o poder de veto. O presidente Lula também pediu que o caso seja tratado pelo Conselho.",
+    "titulo_youtube": "ONU convoca reunião de emergência sobre ataque dos EUA a Cuba"
+   }
+  },
+  {
+   "dia": "2026-12-30",
+   "tema": "ia",
+   "artigo": {
+    "id": "0b56a3c8-dcb6-48df-9f96-c42969160481",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/corrida-do-ouro-da-ciencia-cientista-de-ia-20261214-cie1",
+    "slug": "corrida-do-ouro-da-ciencia-cientista-de-ia-20261214-cie1",
+    "tags": [],
+    "resumo": "A IA deixou de ser só ferramenta e virou protagonista nos laboratórios. Quem paga a conta dessa virada define quem vai deter as descobertas. Veja o mecanismo por trás da nova corrida.",
+    "titulo": "Corrida do ouro da ciência: quem financia o \"cientista de IA\" e quem fica de fora",
+    "categoria": "ciencia",
+    "subtitulo": "Bilhões de dólares criam laboratórios onde a inteligência artificial faz experimentos sozinha. Entender quem banca essa aposta ajuda a prever quem controla a próxima onda de descobertas - e o lugar do Brasil nela.",
+    "capa_credito": "Pixabay / AIArtist07",
+    "publicado_em": "2026-12-21T12:19:37.333157+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798158054818_y5pswu_640.jpg",
+    "visualizacoes": 18
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 52,
+   "roteiro": {
+    "tags": [
+     "IA na ciência",
+     "laboratórios autônomos",
+     "financiamento de IA",
+     "Periodic Labs",
+     "Lila Sciences",
+     "Nobel 2024",
+     "AlphaFold",
+     "descobertas científicas"
+    ],
+    "fecho": {
+     "fala": "Entenda quem financia, quem detém patentes e quem terá acesso, porque isso define o futuro da descoberta.",
+     "tela": "Quem controla a ciência?"
+    },
+    "gancho": {
+     "fala": "Inteligência artificial agora dirige laboratórios, e quem paga decide quem controla as próximas descobertas.",
+     "tela": "A corrida do ouro da IA"
+    },
+    "pontos": [
+     {
+      "fala": "A startup criada por ex‑pesquisadores do Google recebeu cerca de 300 milhões para montar laboratórios robóticos autônomos.",
+      "tela": "Periodic Labs levantou 300 milhões de dólares",
+      "destaque": "300M"
+     },
+     {
+      "fala": "A empresa que chama seus centros de “fábricas de ciência de IA” tem avaliação superior a 1,3 bilhão de dólares, focada em superinteligência científica.",
+      "tela": "Lila Sciences avaliada em mais de 1,3 bilhão",
+      "destaque": "1,3B"
+     },
+     {
+      "fala": "O prêmio reconheceu David Baker, Demis Hassabis e John Jumper pelo AlphaFold, que mapeou 200 milhões de proteínas usando IA.",
+      "tela": "Nobel de Química 2024 premiou IA",
+      "destaque": "Nobel 2024"
+     }
+    ],
+    "descricao": "Inteligência artificial está dirigindo laboratórios. Em 2024 o Nobel de Química premiou o AlphaFold, que mapeou 200 milhões de proteínas. A Periodic Labs recebeu 300 milhões de dólares e a Lila Sciences vale mais de 1,3 bilhão. Descubra quem paga e quem controla as descobertas.",
+    "titulo_youtube": "Corrida do ouro da IA: quem financia os laboratórios autônomos"
+   }
+  },
+  {
+   "dia": "2026-12-30",
+   "tema": "economia",
+   "artigo": {
+    "id": "09361167-e1be-4d51-9359-0353a63d6463",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/a-logica-da-oferta-como-a-cadeia-logistica-define-o-preco-do-seu-mercado",
+    "slug": "a-logica-da-oferta-como-a-cadeia-logistica-define-o-preco-do-seu-mercado",
+    "tags": [
+     "tema-extra",
+     "tema-economia"
+    ],
+    "resumo": "Entenda como a infraestrutura de transporte e distribuição dita o custo real dos alimentos que chegam à sua mesa, ignorando o preço na prateleira.",
+    "titulo": "A lógica da oferta: como a cadeia logística define o preço do seu mercado",
+    "categoria": "economia-domestica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / papazachariasa",
+    "publicado_em": "2026-12-30T12:00:01.24929+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798567625257_06f0k1_640.jpg",
+    "visualizacoes": 20
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 53,
+   "roteiro": {
+    "tags": [
+     "logistica",
+     "economia",
+     "inflacao",
+     "IPCA",
+     "mercado",
+     "preco dos alimentos",
+     "banco central"
+    ],
+    "fecho": {
+     "fala": "Para economizar, observe a sazonalidade e a origem dos itens. Produtos que dependem menos de longas cadeias de transporte sofrem menos influência desses custos logísticos.",
+     "tela": "Observe a origem dos produtos no mercado"
+    },
+    "gancho": {
+     "fala": "Você sabe por que o preço dos alimentos sobe tanto? O valor na prateleira esconde uma engrenagem logística complexa que define o seu gasto mensal.",
+     "tela": "O custo oculto no seu mercado"
+    },
+    "pontos": [
+     {
+      "fala": "O transporte rodoviário domina a distribuição. Gastos com combustível e manutenção viram custos fixos que são transferidos diretamente para o bolso do consumidor.",
+      "tela": "A dependência do transporte rodoviário encarece tudo",
+      "destaque": "Rodovias"
+     },
+     {
+      "fala": "Com o IPCA acumulado em 12 meses em 4,82%, segundo dados do Banco Central, a ineficiência logística atua como um imposto oculto que corrói o poder de compra das famílias.",
+      "tela": "IPCA acumulado em 12 meses",
+      "destaque": "4,82%"
+     },
+     {
+      "fala": "Quanto mais fragmentada é a cadeia, maior o número de intermediários. Cada etapa adiciona uma camada de custo operacional que o comprador final acaba pagando sem perceber.",
+      "tela": "Mais intermediários significam preços mais altos",
+      "destaque": "Intermediários"
+     }
+    ],
+    "descricao": "Entenda como a infraestrutura de transporte afeta o custo dos alimentos. Com o IPCA em 4,82%, a logística atua como um imposto oculto. Saiba como identificar produtos com menores custos de transporte.",
+    "titulo_youtube": "Como a logística define o preço dos alimentos no seu mercado"
+   }
+  },
+  {
+   "dia": "2026-12-31",
+   "tema": "ia",
+   "artigo": {
+    "id": "bba8b49d-6c81-4840-81dd-6673252bf94f",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/boletim-escola-saeb-2025-o-que-o-numero-esconde-20261207-edu1",
+    "slug": "boletim-escola-saeb-2025-o-que-o-numero-esconde-20261207-edu1",
+    "tags": [],
+    "resumo": "Alfabetização subiu de 56% para 66% em dois anos, mas a matemática no ensino médio segue abaixo do básico. Entenda onde o país avançou, onde travou e por quê - com passos práticos para a família.",
+    "titulo": "O boletim da escola chegou: o que o número do seu filho esconde",
+    "categoria": "educacao",
+    "subtitulo": "O Saeb 2025 trouxe boa notícia na alfabetização e um alerta no ensino médio. Veja o que os dados dizem de verdade - e o que você pode fazer em casa.",
+    "capa_credito": "Pixabay / congerdesign",
+    "publicado_em": "2026-12-07T15:00:00.120354+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/revisao/1798158262345_42ugwg_640.jpg",
+    "visualizacoes": 34
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 54,
+   "roteiro": {
+    "tags": [
+     "Saeb 2025",
+     "alfabetização 66%",
+     "matemática ensino médio",
+     "nível 2",
+     "boletim escolar",
+     "educação básica",
+     "familia e escola",
+     "aprendizado de matemática"
+    ],
+    "fecho": {
+     "fala": "Converse com a escola, verifique o nível de proficiência e transforme a matemática em situações reais como comparar preços ou dividir a conta, reforçando as bases.",
+     "tela": "Como agir em casa?"
+    },
+    "gancho": {
+     "fala": "O Saeb 2025 chegou e traz duas notícias: alfabetização em alta e matemática no ensino médio ainda longe do básico.",
+     "tela": "O que o boletim esconde?"
+    },
+    "pontos": [
+     {
+      "fala": "A proporção de crianças que sabem ler e escrever até o fim do segundo ano subiu de 56% em 2023 para 66% em 2025, superando a meta de 64%.",
+      "tela": "Alfabetização na idade certa chegou a 66%",
+      "destaque": "66%"
+     },
+     {
+      "fala": "No ensino médio a nota média de matemática mudou apenas 0,1 ponto entre 2023 e 2025, ficando em torno de 268 pontos, nível 2 da escala de dez degraus.",
+      "tela": "Matemática no ensino médio quase não avançou",
+      "destaque": "0,1 ponto"
+     },
+     {
+      "fala": "Esse nível 2 indica que muitos jovens conseguem ler um gráfico, mas ainda não sabem montar um gráfico de pizza ou usar a régua de três, habilidades do dia a dia.",
+      "tela": "Alunos do ensino médio público ficam no nível 2",
+      "destaque": "nível 2"
+     }
+    ],
+    "descricao": "O Saeb 2025 mostrou que a alfabetização na idade certa chegou a 66%, acima da meta de 64%. No ensino médio a média de matemática subiu apenas 0,1 ponto, permanecendo no nível 2. Saiba como a família pode acompanhar o boletim e usar situações do cotidiano para melhorar a matemática. Dicas práticas para pais e responsáveis.",
+    "titulo_youtube": "Saeb 2025: alfabetização sobe a 66% e matemática do ensino médio estagnada"
+   }
+  },
+  {
+   "dia": "2026-12-31",
+   "tema": "economia",
+   "artigo": {
+    "id": "eb675ef6-b66a-4e27-bffa-4e189e9436c7",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/o-mecanismo-da-inflacao-inercial-e-a-transmissao-de-precos-na-cadeia-produtiva",
+    "slug": "o-mecanismo-da-inflacao-inercial-e-a-transmissao-de-precos-na-cadeia-produtiva",
+    "tags": [
+     "tema-extra",
+     "tema-economia",
+     "aprovado-edson"
+    ],
+    "resumo": "Entenda a engrenagem oculta pela qual a indexação de preços e os repasses na cadeia produtiva sustentam a inflação no Brasil, afetando custos e poder de compra.",
+    "titulo": "O mecanismo da inflação inercial e a transmissão de preços na cadeia produtiva",
+    "categoria": "inflacao-juros",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / Alexas_Fotos",
+    "publicado_em": "2026-12-31T12:00:01.565079+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798481224035_4c81xi_640.jpg",
+    "visualizacoes": 21
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 55,
+   "roteiro": {
+    "tags": [
+     "inflação inercial",
+     "indexação de preços",
+     "custo de vida",
+     "cotação dólar",
+     "repasses de custos",
+     "poder de mercado"
+    ],
+    "fecho": {
+     "fala": "Conhecer esses mecanismos ajuda a identificar onde surgem as pressões e a ajustar seu planejamento financeiro diante de custos elevados.",
+     "tela": "Entenda e planeje seu orçamento"
+    },
+    "gancho": {
+     "fala": "A inflação inercial mantém os preços altos porque contratos, aluguéis e tarifas se ajustam automaticamente, criando uma memória que dificulta a queda do custo de vida.",
+     "tela": "Inflação inercial: o que esconde?"
+    },
+    "pontos": [
+     {
+      "fala": "A rede de indexação liga contratos passados a índices oficiais, fazendo com que aumentos de custos sejam repassados ao longo de toda a cadeia produtiva, do fornecedor ao consumidor.",
+      "tela": "Contratos e tarifas reajustam automaticamente",
+      "destaque": "Indexação"
+     },
+     {
+      "fala": "Empresas com maior poder de mercado conseguem transferir seus custos operacionais para o preço final mais rapidamente, protegendo suas margens e pressionando o orçamento das famílias.",
+      "tela": "Grandes corporações repassam custos rápido",
+      "destaque": "Poder"
+     },
+     {
+      "fala": "A cotação da PTAX de venda do dólar fechou em R$ 5,6691 em 28 de dezembro de 2026, elevando o preço de insumos importados e alimentando a inflação na produção nacional.",
+      "tela": "Cotação do dólar pressiona custos internos",
+      "destaque": "Dólar"
+     }
+    ],
+    "descricao": "A inflação inercial no Brasil persiste por contratos e tarifas que se ajustam automaticamente. Empresas com maior poder repassam custos mais rápido ao consumidor. A cotação do dólar em R$ 5,6691 pressiona insumos importados. Entenda o mecanismo e ajuste seu planejamento financeiro.",
+    "titulo_youtube": "Inflação inercial no Brasil: como a indexação e o dólar elevam os preços"
+   }
+  },
+  {
+   "dia": "2027-01-01",
+   "tema": "ia",
+   "artigo": {
+    "id": "4706ad5e-95ce-4e2f-9955-089f383a90dd",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/comportamento-divida-cognitiva-ia-20260818-cog",
+    "slug": "comportamento-divida-cognitiva-ia-20260818-cog",
+    "tags": [
+     "comportamento"
+    ],
+    "resumo": "Estudos do MIT e da Microsoft revelam um custo silencioso do uso automático da IA: menos atividade cerebral e menos pensamento crítico. Entenda o mecanismo - e como se proteger.",
+    "titulo": "Dívida cognitiva: o que seu cérebro perde ao terceirizar o pensar à IA",
+    "categoria": "comportamento",
+    "subtitulo": "Dois estudos de 2025 mostram queda nas conexões cerebrais e no pensamento crítico de quem usa IA no piloto automático - e o que fazer para não cair nessa conta.",
+    "capa_credito": null,
+    "publicado_em": "2026-08-18T21:30:00.432551+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1787157751339_ykcj21.jpeg",
+    "visualizacoes": 22
+   },
+   "config": {
+    "cor": "#8B5CF6",
+    "voz": "pt-BR-Chirp3-HD-Aoede",
+    "nome": "IA, Tecnologia e Educação",
+    "tema": "ia",
+    "ativo": true,
+    "ordem": 5,
+    "pausado": false,
+    "categorias": [
+     "inteligencia-artificial",
+     "educacao",
+     "educacao-em-casa",
+     "tecnologia",
+     "robotica",
+     "ia-quantica",
+     "inovacao",
+     "big-techs",
+     "gadgets-dispositivos"
+    ],
+    "canal_handle": "@escolaredeglobalai",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-22T00:48:39.627254+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 56,
+   "roteiro": {
+    "tags": [
+     "inteligência artificial",
+     "cérebro",
+     "pensamento crítico",
+     "MIT",
+     "Microsoft",
+     "dívida cognitiva",
+     "estudo"
+    ],
+    "fecho": {
+     "fala": "Quem decide pagar essa fatura é você. O que está por trás do seu cérebro hoje? Leia a matéria completa no jornal.",
+     "tela": "Leia a matéria completa no jornal"
+    },
+    "gancho": {
+     "fala": "Quem usa inteligência artificial no piloto automático pode estar acumulando uma dívida cognitiva invisível.",
+     "tela": "O custo oculto da inteligência artificial"
+    },
+    "pontos": [
+     {
+      "fala": "O que te contaram é que usar ferramentas de inteligência artificial apenas acelera o seu trabalho diário.",
+      "tela": "O que te contaram sobre o uso da inteligência artificial",
+      "destaque": "MIT"
+     },
+     {
+      "fala": "O que está por trás é quem ganha tempo mas perde a prática diária que forma o julgamento crítico necessário.",
+      "tela": "O que está por trás da confiança excessiva",
+      "destaque": "Paradoxo"
+     },
+     {
+      "fala": "A prova está em estudo do MIT com 54 participantes, onde quem dependia do ChatGPT mostrava a conexão neural mais fraca.",
+      "tela": "A prova apresentada em estudo recente",
+      "destaque": "54"
+     },
+     {
+      "fala": "O que ainda não se sabe é como a autonomia humana vai resistir ao longo dos meses de uso automático.",
+      "tela": "O que ainda não se sabe sobre o futuro",
+      "destaque": "Fatura"
+     }
+    ],
+    "descricao": "Estudos do MIT e da Microsoft revelam um custo silencioso do uso automático da inteligência artificial. Entenda como o cérebro perde atividade e pensamento crítico ao terceirizar tarefas. Conheça as evidências científicas de pesquisas recentes sobre o tema. Leia a matéria completa no jornal da Rede Global de Comunicação Conhecimento é Poder.",
+    "titulo_youtube": "Dívida cognitiva: o que o cérebro perde ao terceirizar o pensar à IA"
+   }
+  },
+  {
+   "dia": "2027-01-01",
+   "tema": "saude",
+   "artigo": {
+    "id": "6913d168-f303-403b-a738-0e070ffd8202",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/blue-monday-dia-mais-triste-marketing-20270101-smnt",
+    "slug": "blue-monday-dia-mais-triste-marketing-20270101-smnt",
+    "tags": [],
+    "resumo": "A fama da terceira segunda de janeiro como \"o dia mais triste do ano\" nasceu de campanha de agência de viagens, não de um estudo. Mostramos o mecanismo e o que a ciência diz sobre o abatimento real.",
+    "titulo": "A tristeza que virou calendário: quem lucra vendendo o \"dia mais triste do ano\"",
+    "categoria": "saude-mental",
+    "subtitulo": "O tal \"Blue Monday\" nasceu num release de publicidade, não num laboratório. Separamos o que é marketing do que a ciência realmente mostra sobre o desânimo de janeiro - e o que ajuda de verdade.",
+    "capa_credito": "Pixabay / lukasbieri",
+    "publicado_em": "2027-01-01T10:00:01.068681+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798780024509_d4xphm_640.jpg",
+    "visualizacoes": 1
+   },
+   "config": {
+    "cor": "#16B39A",
+    "voz": "pt-BR-Chirp3-HD-Kore",
+    "nome": "Saúde",
+    "tema": "saude",
+    "ativo": true,
+    "ordem": 2,
+    "pausado": false,
+    "categorias": [
+     "nutricao",
+     "fitoterapia",
+     "saude-mental",
+     "fitness",
+     "suplementos",
+     "doencas",
+     "saude",
+     "perigos-alimentares",
+     "biohacking-performance",
+     "epidemias",
+     "surtos",
+     "medicina-natural"
+    ],
+    "canal_handle": "@sauderedeglobal",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 57,
+   "roteiro": {
+    "tags": [
+     "Blue Monday",
+     "tristeza",
+     "janeiro",
+     "psicologia",
+     "marketing",
+     "saude mental"
+    ],
+    "fecho": {
+     "fala": "Vai cair em marketing ou procurar ajuda? Leia a matéria no jornal.",
+     "tela": "Leia a matéria no portal da rede"
+    },
+    "gancho": {
+     "fala": "A ideia do dia mais triste do ano nasceu para vender viagens e não da ciência.",
+     "tela": "Quem ganha com a tristeza?"
+    },
+    "pontos": [
+     {
+      "fala": "A mídia repete que a terceira segunda-feira de janeiro é o dia mais depressivo, mas a data foi lançada em 2005 por um release.",
+      "tela": "A data foi criada por uma empresa",
+      "destaque": "2005"
+     },
+     {
+      "fala": "Quem lucra são empresas que querem transformar seu abatimento em gatilho de compra para férias.",
+      "tela": "Empresa de viagens encomendou a fórmula",
+      "destaque": "Sky Travel"
+     },
+     {
+      "fala": "A Associação Americana de Psiquiatria indica que o transtorno atinge 5% da população e exige tratamento.",
+      "tela": "Ciência aponta transtorno real e sério",
+      "destaque": "5 por cento"
+     },
+     {
+      "fala": "A imprensa continua divulgando uma fórmula falsa que servia para vender viagens.",
+      "tela": "Qual era a verdadeira tarefa original?",
+      "destaque": "Férias"
+     }
+    ],
+    "descricao": "O mito do dia mais triste do ano foi criado por uma empresa de viagens em 2005. O vídeo mostra o que está por trás do marketing e o que a ciência diz sobre o desânimo. Transtorno Afetivo Sazonal atinge por volta de 5% da população. Leia a matéria completa no portal da rede.",
+    "titulo_youtube": "Quem lucra vendendo o dia mais triste do ano?"
+   }
+  },
+  {
+   "dia": "2027-01-01",
+   "tema": "economia",
+   "artigo": {
+    "id": "78ca56c8-f202-4d92-b36a-fd2063ada809",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/como-proteger-seu-dinheiro-da-alta-de-precos-sem-cair-em-armadilhas",
+    "slug": "como-proteger-seu-dinheiro-da-alta-de-precos-sem-cair-em-armadilhas",
+    "tags": [
+     "tema-extra",
+     "tema-economia",
+     "aprovado-edson"
+    ],
+    "resumo": "Selic em 13,75% e dólar a R$ 5,6768: por que a inflação do seu carrinho é maior que a média oficial, quem paga a conta e três passos para se proteger.",
+    "titulo": "Como proteger seu dinheiro da alta de preços sem cair em armadilhas",
+    "categoria": "economia",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / Alexas_Fotos",
+    "publicado_em": "2027-01-01T12:00:02.09009+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798780026499_i36eik_640.jpg",
+    "visualizacoes": 6
+   },
+   "config": {
+    "cor": "#E2B04A",
+    "voz": "pt-BR-Chirp3-HD-Charon",
+    "nome": "Economia",
+    "tema": "economia",
+    "ativo": true,
+    "ordem": 3,
+    "pausado": false,
+    "categorias": [
+     "economia",
+     "economia-domestica",
+     "inflacao-juros",
+     "dolar-cambio",
+     "commodities",
+     "bancos-centrais",
+     "comercio-internacional",
+     "agronegocio"
+    ],
+    "canal_handle": "@redeglobaleconomia",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T10:50:00.405486+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 58,
+   "roteiro": {
+    "tags": [
+     "inflação",
+     "juros",
+     "Selic",
+     "dólar",
+     "supermercado",
+     "economia",
+     "dinheiro"
+    ],
+    "fecho": {
+     "fala": "Leia a matéria completa no jornal para entender como proteger seu dinheiro.",
+     "tela": "Quanto você paga de juro hoje? Leia"
+    },
+    "gancho": {
+     "fala": "O que não te contaram: um índice médio esconde a cesta de quem ganha menos. Quando comida, transporte e aluguel sobem acima da média, a família que gasta quase toda a renda nesses itens sente uma inflação maior do que a do número oficial.",
+     "tela": "um índice médio esconde a cesta"
+    },
+    "pontos": [
+     {
+      "fala": "O IBGE mediu o IPCA acumulado em 12 meses em 4,82% até novembro de 2026.",
+      "tela": "O que te contaram sobre a inflação",
+      "destaque": "IPCA 4,82%"
+     },
+     {
+      "fala": "A taxa Selic está em 13,75% ao ano, e o dólar PTAX fechou 2026 em R$ 5,6768.",
+      "tela": "A prova dos juros e do dólar",
+      "destaque": "Selic 13,75%"
+     },
+     {
+      "fala": "Quem paga é quem vive de salário e usa crédito para fechar o mês.",
+      "tela": "Quem paga a conta da inflação",
+      "destaque": "quem paga"
+     },
+     {
+      "fala": "Fica a dúvida sobre quanto da alta é custo ou margem na cadeia.",
+      "tela": "O que ainda não se sabe nos preços",
+      "destaque": "margem"
+     }
+    ],
+    "descricao": "O índice oficial esconde a inflação real que aperta o seu carrinho no supermercado. Com juros altos e dólar caro, saiba quem paga a conta e como proteger sua renda em 2026. Leia a matéria completa no jornal para ver todos os detalhes.",
+    "titulo_youtube": "Como proteger seu dinheiro da alta de preços sem cair em armadilhas",
+    "gancho_da_materia": {
+     "lg": "pt",
+     "total": 3,
+     "frases": 2,
+     "rotulo": "O que não te contaram",
+     "cortado": true,
+     "artigo_id": "78ca56c8-f202-4d92-b36a-fd2063ada809"
+    }
+   }
+  },
+  {
+   "dia": "2027-01-01",
+   "tema": "trabalho",
+   "artigo": {
+    "id": "ce4c3c7b-d618-413b-968f-e2b2cae6b255",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/vaga-de-ia-2027-mercado-quer-que-voce-use-nao-programe-20261231-mtrb",
+    "slug": "vaga-de-ia-2027-mercado-quer-que-voce-use-nao-programe-20261231-mtrb",
+    "tags": [
+     "aprovado-edson"
+    ],
+    "resumo": "Dados da PwC mostram que a quase totalidade das vagas de IA no Brasil é para usuários, não desenvolvedores. Entenda o que isso muda para a sua carreira e como se posicionar sem virar programador.",
+    "titulo": "Vaga de IA em 2027: o mercado não quer que você programe - quer que você use",
+    "categoria": "mercado-de-trabalho",
+    "subtitulo": "A estatística que desmonta o medo vendido na virada do ano: a maioria esmagadora das vagas de IA no Brasil é para quem aplica a ferramenta, não para quem a constrói.",
+    "capa_credito": "Pixabay / TayebMEZAHDIA",
+    "publicado_em": "2027-01-01T14:00:01.691006+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798751224140_9ufl54_640.jpg",
+    "visualizacoes": 14
+   },
+   "config": {
+    "cor": "#3B82F6",
+    "voz": "pt-BR-Chirp3-HD-Puck",
+    "nome": "Investimentos e Trabalho",
+    "tema": "trabalho",
+    "ativo": true,
+    "ordem": 4,
+    "pausado": false,
+    "categorias": [
+     "mercado-de-trabalho",
+     "empreendedorismo",
+     "financas-pessoais",
+     "criptomoedas",
+     "trabalho"
+    ],
+    "canal_handle": "@redeglobaltrabalho",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-25T20:41:58.82193+00:00",
+    "tag_obrigatoria": null
+   },
+   "log_id": 59,
+   "roteiro": {
+    "tags": [
+     "vagas de IA 2027",
+     "PwC",
+     "mercado de trabalho",
+     "inteligência artificial",
+     "empregos Brasil",
+     "Barômetro de Empregos"
+    ],
+    "fecho": {
+     "fala": "Quem ganha quando você paga por cursos caros que o mercado não está pedindo? Leia a matéria completa no jornal.",
+     "tela": "Leia a matéria completa no jornal"
+    },
+    "gancho": {
+     "fala": "O que não te contaram: a maioria dessas vagas não procura quem desenvolve a tecnologia. Procura quem a usa.",
+     "tela": "A maioria usa a tecnologia"
+    },
+    "pontos": [
+     {
+      "fala": "O que te contaram é que a inteligência artificial vai exigir que todo mundo vire programador e que quem não souber construir a tecnologia ficará para trás.",
+      "tela": "O que te contaram sobre inteligência artificial",
+      "destaque": "O mito"
+     },
+     {
+      "fala": "Quem ganha com o pânico é um mercado inteiro de cursos, bootcamps e certificações que lucra com a sensação de urgência cobrando caro por soluções.",
+      "tela": "Quem ganha com o pânico do mercado",
+      "destaque": "O lucro"
+     },
+     {
+      "fala": "A prova é o Barômetro de Empregos de Inteligência Artificial de 2026, da PwC, que mostrou que a fatia de vagas no Brasil saltou para 3,6% do mercado.",
+      "tela": "O Barômetro de Empregos da PwC mostra",
+      "destaque": "Os dados"
+     },
+     {
+      "fala": "O que ainda não se sabe é se a queda geral de vagas é efeito da tecnologia ou do ciclo econômico, e quanto dessas vagas virou contratação.",
+      "tela": "O que ainda não se sabe sobre vagas",
+      "destaque": "A dúvida"
+     }
+    ],
+    "descricao": "Dados da PwC mostram que a maioria das vagas de inteligência artificial no Brasil é para usuários, não desenvolvedores. Entenda o que está por trás do mercado de cursos e descubra os dados do Barômetro de Empregos de 2026. Leia a matéria completa no jornal.",
+    "titulo_youtube": "Vaga de IA em 2027: o mercado quer que você use",
+    "gancho_da_materia": {
+     "lg": "pt",
+     "total": 4,
+     "frases": 2,
+     "rotulo": "O que não te contaram",
+     "cortado": true,
+     "artigo_id": "ce4c3c7b-d618-413b-968f-e2b2cae6b255"
+    }
+   }
+  },
+  {
+   "dia": "2027-01-01",
+   "tema": "plantaoum",
+   "artigo": {
+    "id": "70452cca-8b45-45fa-ba72-71cf941d5a5e",
+    "link": "https://www.redeglobaldecomunicacao.com.br/jornal/por-que-o-bombardeio-na-colombia-virou-manchete-de-vitoria-e-nao-de-duvida",
+    "slug": "por-que-o-bombardeio-na-colombia-virou-manchete-de-vitoria-e-nao-de-duvida",
+    "tags": [
+     "plantao",
+     "geo",
+     "mundo-conflito",
+     "tom-investigativo",
+     "tema-colombia"
+    ],
+    "resumo": "Enquanto a mídia destaca o número de mortos, a Rede Global revela quem autorizou, quem executou e quem pode arcar com as consequências desse ataque militar.",
+    "titulo": "Por que o bombardeio na Colômbia virou manchete de vitória e não de dúvida?",
+    "categoria": "geopolitica",
+    "subtitulo": "",
+    "capa_credito": "Pixabay / Janson_G",
+    "publicado_em": "2027-01-01T21:12:05.771+00:00",
+    "thumbnail_url": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/jornal/capas/1798837927523_plp8th_640.jpg",
+    "visualizacoes": 14
+   },
+   "config": {
+    "cor": "#E3202B",
+    "voz": "pt-BR-Chirp3-HD-Fenrir",
+    "nome": "Plantão Geopolítico",
+    "tema": "plantaoum",
+    "ativo": true,
+    "ordem": 0,
+    "pausado": false,
+    "categorias": [
+     "geopolitica"
+    ],
+    "canal_handle": "@jornalredeglobaldecomunicacao",
+    "motivo_pausa": null,
+    "atualizado_em": "2026-12-28T17:13:26.903783+00:00",
+    "tag_obrigatoria": "plantao"
+   },
+   "log_id": 61,
+   "roteiro": {
+    "tags": [
+     "Colômbia",
+     "bombardeio",
+     "presidente",
+     "autorização",
+     "29 mortos",
+     "Força Aérea",
+     "custos",
+     "media tradicional",
+     "rede social X"
+    ],
+    "fecho": {
+     "fala": "Quem realmente se beneficia dessa estratégia? Leia a matéria completa no jornal.",
+     "tela": "Quem realmente se beneficia?"
+    },
+    "gancho": {
+     "fala": "O que não te contaram: O presidente Abelardo de La Espriella foi quem autorizou a ação, conforme divulgado em sua rede social X, e a Força Aérea da Colômbia executou o bombardeio, segundo O POVO e Jornal Opção.",
+     "tela": "Abelardo de La Espriella autorizou ação"
+    },
+    "pontos": [
+     {
+      "fala": "A mídia repetiu que o bombardeio matou 29 pessoas, citando vários veículos.",
+      "tela": "A imprensa disse 29 mortos",
+      "destaque": "29 mortos"
+     },
+     {
+      "fala": "O que não te contaram: o presidente Abelardo de La Espriella ordenou o bombardeio, conforme sua rede social X.",
+      "tela": "O presidente autorizou o ataque",
+      "destaque": "autorização"
+     },
+     {
+      "fala": "O que não te contaram: o presidente divulgou o balanço preliminar de 29 baixas nas redes, confirmado por O POVO e Jornal Opção.",
+      "tela": "Balanço preliminar divulgado",
+      "destaque": "balanço"
+     },
+     {
+      "fala": "O que ainda não se sabe: quem pagará os custos logísticos e de reconstrução das áreas atingidas, e qual será o impacto na população civil.",
+      "tela": "Quem arcará com custos?",
+      "destaque": "custos"
+     }
+    ],
+    "descricao": "Em 2027, a operação militar na Colômbia matou 29 pessoas. O presidente Abelardo de La Espriella autorizou o ataque durante a madrugada de Ano Novo. A Força Aérea executou o bombardeio, mas ninguém explica quem arcará com os custos. Descubra quem realmente decide e quem paga neste vídeo.",
+    "titulo_youtube": "Bombardeio na Colômbia: quem realmente decide?",
+    "gancho_da_materia": {
+     "lg": "pt",
+     "total": 1,
+     "frases": 1,
+     "rotulo": "O que não te contaram",
+     "cortado": false,
+     "artigo_id": "70452cca-8b45-45fa-ba72-71cf941d5a5e"
+    }
+   }
+  }
+ ]
+}
