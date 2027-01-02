@@ -35,6 +35,7 @@ SITE = "redeglobaldecomunicacao.com.br"
 EDGE_I18N = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion-i18n"
 # 02/01/2027 (Edson: "inclua @redeglobaldecomunicacao na programacao diaria"): a pausa de 21/12 acabou. O principal recebe
 # todo motion do dia (16:9 + Short), alem do canal do tema. Religar a pausa sem codigo: variavel PRINCIPAL_PAUSADO=sim.
+PRINCIPAL_SHORT = (os.environ.get("PRINCIPAL_SHORT") or "nao").strip().lower() in ("sim", "true", "1")
 PRINCIPAL_PAUSADO = (os.environ.get("PRINCIPAL_PAUSADO") or "nao").strip().lower() in ("sim", "true", "1")
 # Fecho de todo motion (pedido do Edson 21/12): assinatura. Moedas em ASSINATURA_MOEDAS (padrao "reais";
 # "reais ou dólar" so depois de confirmar o PayPal). A URL vai escrita por extenso para a voz ler certo.
@@ -567,8 +568,10 @@ def publicar(item, saidas, dados, pasta):
             log(tema, handle, "sem token deste canal em YT_TOKENS: sem YouTube, segue nas outras redes")
             continue
         yt = youtube(handle)
-        if handle == PRINCIPAL and ja_no_principal(yt, titulo):  # 02/01/2027: o mesmo video nunca sai duas vezes no principal
-            log(tema, handle, "ja esta no principal (mesmo titulo nos ultimos envios): pulado")
+        # 02/01/2027 (Edson: "postou duas vezes o mesmo video... nao pode fazer isto"): em TODO canal, nao so no principal.
+        # A peca ja tem livro no banco (robo_motion_log: materia publicada nao volta); esta e a 2a trava, no proprio canal.
+        if ja_no_principal(yt, titulo):
+            log(tema, handle, "ja esta neste canal (mesmo titulo nos ultimos envios): pulado")
             continue
         longo = longo_da_semana(yt)  # mudanca 1: o motion aponta para o video longo da semana do mesmo canal
         principal = handle == PRINCIPAL
@@ -587,6 +590,9 @@ def publicar(item, saidas, dados, pasta):
         l1 = bool(srt) and leg in ("16x9", "todos", "sim") and legenda(yt, v1, srt)
         feitos.append({"canal": handle, "formato": "16x9", "video_id": v1, "publica_em": iso(t16),
                        **({"idiomas": sorted(i16), "legenda_en": l1} if i16 else {})})
+        if principal and not PRINCIPAL_SHORT:  # 02/01/2027: no principal, cada peca uma vez so, em 16:9 (PRINCIPAL_SHORT=sim volta o Short)
+            log(tema, handle, "enviado", v1, "(sem Short no principal)")
+            continue
         v2 = subir(yt, saidas["9x16"], (tit[:88] + " #shorts"), podcast_yt.linha_short("pt", pod) + abre + ver + base(handle, "short") + " #shorts", tags, iso(t9), None, i9)
         l2 = bool(srt) and leg == "todos" and legenda(yt, v2, srt)
         feitos.append({"canal": handle, "formato": "9x16", "video_id": v2, "publica_em": iso(t9),
