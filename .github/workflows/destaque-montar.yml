@@ -1,0 +1,37 @@
+# Monta os destaques de 2 a 3 min de uma live (destaque.py montar), 02/01/2027. Roda so a mao (Run workflow).
+# Entrada: caminho do arquivo em recortes/destaques/<prefixo>.json (trechos escolhidos pela conversa da edicao).
+# Corta da gravacao, poe titulo e tela final (assinatura + app), sobe ao bucket e grava o manifesto recortes/<prefixo>.json.
+# Nao publica nada: quem publica, um por dia, e o destaque-diario (12h de Brasilia).
+name: destaque-montar
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "recortes/destaques/<prefixo>.json"
+        required: true
+concurrency:
+  group: destaque-montar
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Montar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+        run: python destaque.py montar "${{ inputs.config }}"
+      - name: Gravar manifesto
+        run: |
+          git config user.name "robo-motion-rg"
+          git config user.email "robo-motion-rg@users.noreply.github.com"
+          git add recortes/*.json
+          git diff --cached --quiet || (git commit -m "Destaques montados: ${{ inputs.config }}" && git push)

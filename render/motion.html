@@ -115,7 +115,7 @@ const PART = Array.from({length: 70}, () => ({x:R0(), y:R0(), z:.3+R0()*.7, r:1+
 // ---------- capítulos ----------
 const cenas = D.cenas;
 const chap = $('#chap');
-const capCenas = cenas.filter(c => c.tipo !== 'cta' && c.tipo !== 'estreia');
+const capCenas = cenas.filter(c => c.tipo !== 'cta' && c.tipo !== 'estreia' && c.tipo !== 'app');
 chap.innerHTML = capCenas.map(() => '<div class="c"><div class="bar"><div class="fill"></div></div></div>').join('');
 if (V) Object.assign(chap.style, {left:'70px', right:'70px', top:'150px'});
 else Object.assign(chap.style, {left:'120px', right:'120px', top:'54px'});
@@ -311,6 +311,15 @@ cenas.forEach((c, i) => {
       <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?940:490}px;font-size:${V?32:30}px;color:#fff;letter-spacing:.14em">${esc(e.grade)}</div>
       <div class="L cta-url" style="left:${X}px;right:${X}px;text-align:center;top:${V?1060:580}px;font-size:${V?44:60}px">${words(e.url_tela,'w')}</div>
       <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?1170:700}px;font-size:${V?28:26}px">${T('PERGUNTE E A REDE GLOBAL RESPONDE')}</div>`;
+  } else if (c.tipo === 'app') { // 02/01/2027: convite para seguir pelo app (regra 26: Google Play + site), 3 a 5 s
+    const X = V ? 70 : 120, url = (D.app && D.app.url) || 'redeglobaldecomunicacao.com.br/app';
+    el.innerHTML = `
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?520:190}px;font-size:${V?32:28}px;color:var(--acc)">${T('SIGA PELO APP')}</div>
+      <div class="L titulo" style="left:${X}px;right:${X}px;text-align:center;top:${V?590:250}px;font-size:${V?92:104}px">${words(T('Rede Global no seu celular'),'w')}</div>
+      <div class="L" style="left:${X}px;right:${X}px;text-align:center;top:${V?930:470}px;font-size:${V?48:50}px"><span class="assine btn"><span class="play"></span>${T('Baixe no Google Play')}</span></div>
+      <svg class="L cursor" viewBox="0 0 24 24" style="left:${V?700:1180}px;top:${V?1000:540}px;font-size:${V?80:72}px"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#05070c" stroke-width="1.5"/></svg>
+      <div class="L cta-url" style="left:${X}px;right:${X}px;text-align:center;top:${V?1120:650}px;font-size:${V?44:52}px">${words(T('ou acesse ') + url,'w')}</div>
+      <div class="L meta" style="left:${X}px;right:${X}px;text-align:center;top:${V?1310:760}px;font-size:${V?28:26}px">${esc(D.handle)}</div>`;
   } else { // cta antigo (reserva)
     el.innerHTML = `
       <div class="L meta" style="left:${V?70:120}px;right:${V?70:120}px;text-align:center;top:${V?640:250}px;font-size:${V?30:26}px">${T('MATÉRIA COMPLETA NO SITE')}</div>
@@ -343,7 +352,7 @@ cenas.forEach(c => {
 let ultimoGrupo = null;
 function legenda(t){
   const c = cenas.find(c => t >= c.ini && t < c.ini + c.dur);
-  if (D.sem_legenda || !c || c.tipo === 'cta' || c.tipo === 'estreia' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
+  if (D.sem_legenda || !c || c.tipo === 'cta' || c.tipo === 'estreia' || c.tipo === 'app' || !c.grupos.length || t < c.vini || t > c.vini + c.vdur + .3) { cap.innerHTML = ''; ultimoGrupo = null; return; }
   const gp = c.grupos.find(gp => t <= gp[gp.length-1].e + .05) || c.grupos[c.grupos.length-1];
   if (gp !== ultimoGrupo) { cap.innerHTML = gp.map(p => `<span>${esc(p.w)}</span>`).join(''); ultimoGrupo = gp; }
   const sp = cap.children;

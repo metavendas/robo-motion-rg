@@ -1,0 +1,56 @@
+# Destaque diario das lives (2 a 3 min, so 16:9), 02/01/2027. Ideia do Apolo (Ao Vivo) aprovada pelo Edson para as lives novas.
+# Todo dia 12h de Brasilia (15h UTC, antes da live das 13h): acha em recortes/*.json o item "tipo": "destaque" do dia e
+# publica so no app e no canal principal (16:9), depois de conferir a pagina do programa completo (regra 28).
+# Os destaques nascem com destaque.py (montar). Dia sem destaque = sai sem fazer nada. O recorte curto segue no recorte-diario.
+name: destaque-diario
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "AAAA-MM-DD (vazio = hoje em Brasilia)"
+        required: false
+      so:
+        description: "pt_app e/ou pt_principal (vazio = os dois). Nunca repetir o que ja saiu."
+        required: false
+concurrency:
+  group: destaque-diario
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth pillow numpy
+      - name: Publicar
+        env:
+          ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_EXPIRA: ${{ secrets.LINKEDIN_EXPIRA }}
+          CANAL_EN: ${{ vars.CANAL_EN }}
+          CANAL_ES: ${{ vars.CANAL_ES }}
+          FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
+          FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
+          ESTREIA_DESLIGADA: "sim"
+        run: python recorte_diario.py --tipo destaque --dia "${{ inputs.dia }}" --so "${{ inputs.so }}"
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: destaque-diario-${{ github.run_id }}
+          path: destaque-diario*.json
+          retention-days: 30

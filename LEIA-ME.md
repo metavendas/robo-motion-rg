@@ -90,3 +90,8 @@ Todo motion termina, depois da oferta de assinatura, com a cena "AO VIVO · Rede
 de segunda a sexta, às 13h · redeglobaldecomunicacao.com.br/lives". A mesma linha (com UTM) entra nas descrições das redes e na
 compilação de domingo. Some SOZINHO a partir de 01/01/2027 13h (Brasília); em 31/12 diz "amanhã" e em 01/01 "hoje".
 Desligar antes: `gh variable set ESTREIA_DESLIGADA --body sim`. Para outro programa: trocar ESTREIA em redes.py.
+
+## Convite do app e destaques das lives (02/01/2027)
+Aprovados pelo Edson para os vídeos NOVOS (os que já existem não são refeitos).
+- **Convite do app no fim de todo motion** (`robo.py` + `render/motion.html`, cena `app`, ~5 s, depois do fecho de assinatura): "Siga a Rede Global pelo app: no Google Play ou no site", botão Google Play e `redeglobaldecomunicacao.com.br/app`. EN e ES com a fala no idioma. A descrição do YouTube (PT, localizações EN/ES, canais EN/ES) e a do pódcast (`podcast_yt.py`) ganham as linhas do app com rastreio (Google Play com `referrer` UTM; site com `c=`). Desligar sem código: variável `APP_CONVITE=nao`.
+- **Destaques de 2 a 3 min das lives** (ideia do Apolo, Ao Vivo): a conversa de cada edição escolhe 1 a 3 trechos de 110 a 190 s e grava `recortes/destaques/<prefixo>.json` (modelo em `recortes/destaques/MODELO.json`); o workflow **destaque-montar** (Run workflow) corta, põe título e a tela final com assinatura e app, sobe ao bucket e grava no manifesto `recortes/<prefixo>.json` com `"tipo": "destaque"`. O workflow **destaque-diario** (12h de Brasília, antes da live das 13h) publica o do dia só no app e no canal principal (16:9), depois de conferir a página do programa completo (regra 28). Um por dia. O recorte curto continua no recorte-diario das 17h.

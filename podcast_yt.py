@@ -158,11 +158,25 @@ def publicar_episodio(lg, mp4, thumb, titulo, descricao, tags, log=print, so_pri
     return out
 
 
+def _app(h, lg):
+    """02/01/2027 (Edson aprovou o convite do app nos videos novos; regra 26): linhas do app com rastreio no episodio.
+    APP_CONVITE=nao desliga, como no robo.py."""
+    if (os.environ.get("APP_CONVITE") or "sim").strip().lower() in ("nao", "não", "false", "0"):
+        return ""
+    from urllib.parse import quote
+    c = f"youtube-podcast-{h.lstrip('@')}-{lg}".lower()
+    ref = quote(f"utm_source=youtube&utm_medium=video&utm_campaign=podcast&utm_content={h.lstrip('@')}_{lg}", safe="")
+    rot = {"pt": ("📲 Siga a Rede Global pelo app:", "Pelo site:"), "en": ("📲 Follow Rede Global on our app:", "On our website:"),
+           "es": ("📲 Sigue a Rede Global en nuestra app:", "En el sitio:")}.get(lg, ("📲 Siga a Rede Global pelo app:", "Pelo site:"))
+    return (f"{rot[0]}\nGoogle Play: https://play.google.com/store/apps/details?id=br.com.redeglobal.app&referrer={ref}\n"
+            f"{rot[1]} https://www.redeglobaldecomunicacao.com.br/app/?instalar=1&c={c}\n\n")
+
+
 def _enviar(h, lg, mp4, thumb, titulo, descricao, tags, log=print):
     try:
         from googleapiclient.http import MediaFileUpload
         yt = _cliente(h)
-        desc = f"{descricao.strip()}\n\n{SINTETICA[lg]}\n\n#RedeGlobal {MARCA}"
+        desc = f"{descricao.strip()}\n\n{_app(h, lg)}{SINTETICA[lg]}\n\n#RedeGlobal {MARCA}"
         corpo = {"snippet": {"title": titulo_yt(lg, titulo), "description": desc[:4900], "tags": (tags or [])[:15],
                              "categoryId": CATEGORIA_YT, "defaultLanguage": LINGUA[lg], "defaultAudioLanguage": LINGUA[lg]},
                  "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}

@@ -37,13 +37,14 @@ def hoje_brt():
     return datetime.now(BRT).date()
 
 
-def achar(dia, manifesto=None):
+def achar(dia, manifesto=None, tipo="recorte"):
+    """tipo (02/01/2027): "recorte" (curto, 9:16 + 16:9, 17h) ou "destaque" (2 a 3 min, so 16:9, app + principal, 12h; destaque.py)."""
     pasta = Path(__file__).resolve().parent / "recortes"
     arqs = [pasta / f"{manifesto}.json"] if manifesto else sorted(pasta.glob("*.json"))
     for a in arqs:
         m = json.loads(a.read_text(encoding="utf-8"))
         for r in m["recortes"]:
-            if r["dia"] == dia:
+            if r["dia"] == dia and r.get("tipo", "recorte") == tipo:
                 return m, r
     return None, None
 
@@ -65,9 +66,10 @@ def urls_de(m, r, lg, loc, pasta):
     pre = f"{m['prefixo']}_{r['id']}_{lg}"
     u = {"9x16": PUB + f"{m['bucket']}/{pre}_9x16_leve.mp4", "16x9": PUB + f"{m['bucket']}/{pre}_16x9_leve.mp4",
          "capa_9x16": PUB + f"{m['bucket']}/capa_{pre}_9x16.jpg", "capa_16x9": PUB + f"{m['bucket']}/capa_{pre}_16x9.jpg"}
-    # versao 720p para Telegram e app (o bot nao aceita video grande por link)
-    leve = pasta / f"{pre}_9x16_tg_leve.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(loc["9x16"]), "-vf", "scale=720:1280", "-c:v", "libx264",
+    # versao 720p para Telegram e app (o bot nao aceita video grande por link); destaque (so 16:9) sai em 1280x720
+    v = "9x16" if "9x16" in loc else "16x9"
+    leve = pasta / f"{pre}_{v}_tg_leve.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(loc[v]), "-vf", "scale=720:1280" if v == "9x16" else "scale=1280:720", "-c:v", "libx264",
                     "-preset", "medium", "-crf", "27", "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(leve)], check=True)
     x = robo.edge("upload_url", caminho=f"{m['bucket']}/{leve.name}")
     req = urllib.request.Request(x["upload"], data=leve.read_bytes(), method="PUT", headers={"Content-Type": "video/mp4", "x-upsert": "true"})
@@ -172,18 +174,22 @@ def main():
     ap.add_argument("--so", default="", help="pt_app,pt_youtube,pt_principal,pt_tiktok,pt_instagram,pt_facebook,pt_threads,pt_linkedin,pt_telegram,"
                                              "en_youtube,en_facebook,es_youtube,es_facebook")
     ap.add_argument("--ignorar-rodizio", action="store_true", help="so para refazer um passo a mao")
+    ap.add_argument("--tipo", default="recorte", choices=["recorte", "destaque"])
     a = ap.parse_args()
     dia = a.dia or hoje_brt().isoformat()
-    m, r = achar(dia, a.manifesto or None)
+    m, r = achar(dia, a.manifesto or None, a.tipo)
     if not r:
-        log("nenhum recorte para", dia)
+        log("nenhum", a.tipo, "para", dia)
         return
+    destaque = a.tipo == "destaque"
+    if destaque:  # 02/01/2027 (ideia do Apolo aprovada): destaque de 2 a 3 min vai so ao app e ao principal, em PT
+        a.so = ",".join(x for x in (a.so or "pt_app,pt_principal").split(",") if x.strip() in ("pt_app", "pt_principal")) or "nenhum"
     so = {x.strip() for x in a.so.split(",") if x.strip()}
     quer = lambda n: not so or n in so
     livre = lambda lg, canal: a.ignorar_rodizio or rodizio.pode(lg, canal)
     idiomas = [x for x in (a.idiomas.split(",") if a.idiomas else r["idiomas"].keys()) if x in r["idiomas"]]
     pasta = Path("saida"); pasta.mkdir(exist_ok=True)
-    res = {"recorte": f"{m['prefixo']}_{r['id']}", "dia": dia}
+    res = {"recorte": f"{m['prefixo']}_{r['id']}", "tipo": a.tipo, "dia": dia}
 
     def passo(nome, fn):
         if not quer(nome):
@@ -200,6 +206,8 @@ def main():
             res[nome] = {"ok": True, "pulado": motivo}
             log(nome, "pulado:", motivo)
 
+    if destaque:
+        idiomas = [x for x in idiomas if x == "pt"]
     for lg in idiomas:
         if not pagina_no_ar(m["pagina"][lg]):
             res[f"{lg}_bloqueado"] = {"ok": False, "erro": "programa completo fora do ar (regra 28)"}
@@ -211,8 +219,10 @@ def main():
             dest = {x["destino"]: x for x in robo.edge("destinos", dia=dia)["destinos"]}
             cfg = lambda n: (dest.get(n) or {}).get("config") or {}
             passo("pt_app", lambda: redes.app(cfg("app"), urls, tx, False))
-            hs = yt_pt(m)
-            if hs:
+            hs = [] if destaque else yt_pt(m)
+            if destaque:
+                pass
+            elif hs:
                 passo("pt_youtube", lambda: {"canal": hs[0], "short": "https://youtube.com/shorts/" + robo.subir(
                     robo.youtube(hs[0]), loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](hs[0]), tx["tags"], None, None, None, "pt-BR")})
             else:
@@ -257,7 +267,7 @@ def main():
             else:
                 pula(f"{lg}_facebook", "sem dia no rodizio em 7 dias")
 
-    Path("recorte-diario.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    Path("destaque-diario.json" if destaque else "recorte-diario.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     linhas = [f"{k}: " + ("ok " if v.get("ok") else "FALHOU ") + json.dumps({kk: vv for kk, vv in v.items() if kk != "ok"}, ensure_ascii=False)[:220]
               for k, v in res.items() if isinstance(v, dict)]
     try:

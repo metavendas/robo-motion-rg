@@ -1,0 +1,15 @@
+{
+ "_leia": "Modelo de destaques de uma live (destaque.py). Copie para recortes/destaques/<prefixo>.json. 1 destaque por dia, 110 a 190 s de conteudo, no nosso tom. Legenda: primeira linha = gancho; manter as linhas do completo (so assinantes), do app e da live.",
+ "programa": "Rede Global Responde",
+ "edicao": 2,
+ "prefixo": "ed2",
+ "bucket": "2027-01-04/responde",
+ "fonte": "https://<video da gravacao completa: Bunny ou arquivo local>",
+ "pagina": {"pt": "https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-2"},
+ "destaques": [
+  {"id": "d1", "dia": "2027-01-05", "tema": "geopolitica", "cortes": [[600.0, 745.5]],
+   "titulo": "Titulo factual no tom: o que esta por tras",
+   "selo": "REDE GLOBAL RESPONDE · DESTAQUE",
+   "legenda": "Gancho em uma frase.\n\nNo Rede Global Responde, Edson explica o que esta por tras.\n\n▶ Programa completo, para assinantes: https://www.redeglobaldecomunicacao.com.br/video/rede-global-responde-edicao-2\n📲 Siga pelo app Rede Global: https://play.google.com/store/apps/details?id=br.com.redeglobal.app\n🔴 Ao vivo de segunda a sexta, às 13h (horário de Brasília), 30 minutos.\n\n#RedeGlobal #RedeGlobalResponde"}
+ ]
+}

@@ -15,7 +15,7 @@ Uso:
 Segredos (variaveis de ambiente): ROBO_MOTION_KEY, e para publicar YT_CLIENT_SECRET e YT_TOKENS.
 Outras redes (redes.py): META_TOKEN, THREADS_TOKEN, LINKEDIN_TOKEN, LINKEDIN_EXPIRA. Conferir sem publicar: --checar-redes
 """
-import argparse, base64, json, os, re, shutil, subprocess, sys, time, urllib.request
+import argparse, base64, json, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -41,6 +41,26 @@ PRINCIPAL_PAUSADO = (os.environ.get("PRINCIPAL_PAUSADO") or "nao").strip().lower
 def fala_cta():
     # 21/12/2026 (Edson aprovou): o fecho leva a oferta com o preco (ASSINATURA_PRECO_FALA); o site segue escrito por extenso
     return f"Assine nosso conteúdo por {redes.preco_fala()}: acesse rede global de comunicação ponto com ponto bê erre e clique em Assine Já."
+# 02/01/2027 (Edson aprovou "convite para seguir pelo app no fim de cada video do canal principal", so videos novos;
+# regra 26 do projeto: site + Google Play). Cena curta "app" depois do fecho (3 a 5 s) + linhas do app na descricao.
+# Desligar sem codigo: variavel APP_CONVITE=nao no GitHub (os videos voltam a terminar no fecho de assinatura).
+APP_CONVITE = (os.environ.get("APP_CONVITE") or "sim").strip().lower() not in ("nao", "não", "false", "0")
+APP_GP = "https://play.google.com/store/apps/details?id=br.com.redeglobal.app"
+APP_FALA = "Siga a Rede Global pelo app: no Google Play ou no site."  # ~4,2 s no Chirp 3 HD (medido 02/01)
+def app_links(rede, tema, dia, extra):
+    """Links do app com rastreio: pagina /app do site (c = origem, como no N10) e Google Play com referrer UTM."""
+    c = re.sub(r"[^a-z0-9_-]+", "-", f"{rede}-{tema}-{extra}".lower())[:80]
+    site = f"https://www.{SITE}/app/?instalar=1&c={c}"
+    ref = urllib.parse.quote(f"utm_source={rede}&utm_medium=video&utm_campaign={tema}&utm_content={dia}_{extra}", safe="")
+    return site, f"{APP_GP}&referrer={ref}"
+APP_TXT = {"pt": "📲 Siga a Rede Global pelo app:", "en": "📲 Follow Rede Global on our app:", "es": "📲 Sigue a Rede Global en nuestra app:"}
+APP_GP_TXT = {"pt": "Google Play:", "en": "Google Play:", "es": "Google Play:"}
+APP_SITE_TXT = {"pt": "Pelo site:", "en": "On our website:", "es": "En el sitio:"}
+def app_txt(rede, tema, dia, extra, lg="pt"):
+    if not APP_CONVITE:
+        return ""
+    s, g = app_links(rede, tema, dia, extra)
+    return f"{APP_TXT[lg]}\n{APP_GP_TXT[lg]} {g}\n{APP_SITE_TXT[lg]} {s}\n\n"
 AVISOS = {
     "saude": "Conteúdo informativo. Não substitui a orientação de um médico ou nutricionista.",
     "economia": "Conteúdo informativo. Não é recomendação de investimento.",
@@ -196,6 +216,8 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
     est = None if vt else redes.estreia()  # 21/12/2026 (Edson): anuncio da estreia do Rede Global Responde no fim; some sozinho apos 01/01 13h
     if est:
         falas.append({"id": "estreia", "tipo": "estreia", "fala": est["fala"], "tela": ""})
+    if APP_CONVITE:  # 02/01/2027: convite do app fecha o video (3 a 5 s)
+        falas.append({"id": "app", "tipo": "app", "fala": vt["app_fala"] if vt else APP_FALA, "tela": ""})
 
     log(tema, "voz", cfg["voz"])
     vz = edge("voz", voz=cfg["voz"], itens=[{"id": f["id"], "texto": f["fala"]} for f in falas])
@@ -210,7 +232,7 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
     t, cenas = 0.0, []
     for f in falas:
         vd = dur_audio(pasta / "voz" / f"{f['id']}.mp3")
-        alvo = vd + 0.3 + (MOLDE_FOLGA[molde] if f["tipo"] not in ("cta", "estreia") else 1.1)
+        alvo = vd + 0.3 + (0.4 if f["tipo"] == "app" else MOLDE_FOLGA[molde] if f["tipo"] not in ("cta", "estreia") else 1.1)
         d = max(2, round(alvo / beat + 0.49)) * beat
         cenas.append({**f, "ini": round(t, 3), "dur": round(d, 3), "vini": round(t + 0.3, 3), "vdur": round(vd, 3)})
         t += d
@@ -220,7 +242,7 @@ def montar(item, dia, pasta: Path, nw=3, lg="pt", formatos=("16x9", "9x16")):
              "semente": int(dia.replace("-", "")) + cfg["ordem"], "molde": molde, "molde_nome": MOLDE_NOME[molde],
              "assinar": ({"moedas": "", "preco": "", "acervo": vt["acervo"], "url": SITE} if vt else
                          {"moedas": redes.moedas(), "preco": redes.preco(), "acervo": redes.acervo(), "url": SITE}),
-             "estreia": est, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
+             "estreia": est, "app": {"url": SITE + "/app"}, "link": art["link"], "titulo": limpa(rot["titulo_youtube"])}
     if vt:
         dados.update(trad=vt["trad"], data_tela=vt["data"](dia))
     (pasta / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -511,6 +533,7 @@ def publicar(item, saidas, dados, pasta):
         est = redes.estreia_txt('youtube', tema, dados['dia'], ex)
         return (f"⭐ {redes.assinar_txt('youtube', tema, dados['dia'], ex)}\n" + (f"{est}\n" if est else "") + "\n"
                 f"{limpa(rot['descricao'])}\n\nMatéria completa no jornal Rede Global:\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
+                f"{app_txt('youtube', tema, dados['dia'], ex)}"
                 f"{AVISOS.get(tema, '')}\n{credito}\nNarração com voz sintética. Roteiro conferido com a matéria publicada.\n\n"
                 f"{ASSINATURA_RG}\n\n"
                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg['nome'])}")
@@ -530,7 +553,8 @@ def publicar(item, saidas, dados, pasta):
             tit = v["titulo"] if fmt == "video" else (v["titulo"][:88] + " #shorts")
             com_cc = bool(srt) and (fmt == "video" and leg in ("16x9", "todos", "sim") or leg == "todos")
             desc = (f"{v['descricao']}\n\n{f['audio'] if com_cc else f['audio_sem_cc']}\n\n{(f['semana'] + ' ' + ver_longo) if ver_longo else ''}{f['materia']}\n{redes.utm(art['link'], 'youtube', tema, dados['dia'], ex)}\n\n"
-                    f"{f['assine']} {redes.utm('https://www.' + SITE + '/', 'youtube', tema, dados['dia'], ex + '_assine')}\n\n{f['aviso'].get(tema, '')}\n{cred_lg(f)}\n#RedeGlobal")
+                    f"{f['assine']} {redes.utm('https://www.' + SITE + '/', 'youtube', tema, dados['dia'], ex + '_assine')}\n\n"
+                    f"{app_txt('youtube', tema, dados['dia'], ex, lg)}{f['aviso'].get(tema, '')}\n{cred_lg(f)}\n#RedeGlobal")
             out[IDIOMA_YT[lg]] = {"title": tit, "description": desc + (" #shorts" if fmt == "short" else "")}
         return out
     agora = datetime.now(timezone.utc)
@@ -644,22 +668,28 @@ VERSAO_TXT = {
            "nome": {"saude": "Health", "economia": "Economy", "trabalho": "Work & Investing", "geopolitica": "Geopolitics",
                     "ia": "AI, Tech & Education", "especialistas": "Experts: Science & Tech"},
            "cta_fala": "For the full story, visit the Rede Global website. The link is in the description. And subscribe for daily news from Brazil.",
+           "app_fala": "Follow Rede Global on our app: Google Play or our website.",
            "sintetica": "Narrated with a synthetic voice. Script checked against the published article.",
            "trad": {"NOTÍCIAS": "NEWS", "EM RESUMO": "THE BOTTOM LINE", "HOJE EM": "TODAY IN", "PONTOS": "POINTS", "DE": "OF",
                     "GOSTOU? APOIE O JORNALISMO": "ENJOYED IT? SUPPORT INDEPENDENT NEWS", "Assine nosso conteúdo": "Get the full story",
                     "EM": "", "POR": "", "acesse ": "visit ", "clique em Assine Já": "Link in the description", "INSCREVA-SE": "SUBSCRIBE",
                     "Inscreva-se": "Subscribe", "MATÉRIA COMPLETA NO SITE": "FULL STORY ON OUR WEBSITE", "A SEGUIR": "UP NEXT",
-                    "A SEMANA EM": "THE WEEK IN"}},
+                    "A SEMANA EM": "THE WEEK IN", "SIGA PELO APP": "FOLLOW US ON THE APP",
+                    "Rede Global no seu celular": "Rede Global on your phone", "Baixe no Google Play": "Get it on Google Play",
+                    "ou acesse ": "or visit "}},
     "es": {"locale": "es-US", "lingua": "es-419", "data": _data_es, "acervo": "Noticias de Brasil todos los días",
            "nome": {"saude": "Salud", "economia": "Economía", "trabalho": "Trabajo e Inversiones", "geopolitica": "Geopolítica",
                     "ia": "IA, Tecnología y Educación", "especialistas": "Expertos: Ciencia y Tecnología"},
            "cta_fala": "Para leer la nota completa, visita el sitio de Rede Global. El enlace está en la descripción. Y suscríbete para recibir las noticias de Brasil todos los días.",
+           "app_fala": "Sigue a Rede Global en nuestra app: en Google Play o en el sitio web.",
            "sintetica": "Narrado con voz sintética. Guion verificado con la nota publicada.",
            "trad": {"NOTÍCIAS": "NOTICIAS", "EM RESUMO": "EN RESUMEN", "HOJE EM": "HOY EN", "PONTOS": "PUNTOS", "DE": "DE",
                     "GOSTOU? APOIE O JORNALISMO": "¿TE GUSTÓ? APOYA EL PERIODISMO", "Assine nosso conteúdo": "Lee la nota completa",
                     "EM": "", "POR": "", "acesse ": "visita ", "clique em Assine Já": "Enlace en la descripción", "INSCREVA-SE": "SUSCRÍBETE",
                     "Inscreva-se": "Suscríbete", "MATÉRIA COMPLETA NO SITE": "NOTA COMPLETA EN EL SITIO", "A SEGUIR": "A CONTINUACIÓN",
-                    "A SEMANA EM": "LA SEMANA EN"}},
+                    "A SEMANA EM": "LA SEMANA EN", "SIGA PELO APP": "SÍGUENOS EN LA APP",
+                    "Rede Global no seu celular": "Rede Global en tu celular", "Baixe no Google Play": "Disponible en Google Play",
+                    "ou acesse ": "o visita "}},
 }
 
 
@@ -942,7 +972,7 @@ def versoes(it, dia, pasta: Path, nw, publicar_agora, pt_videos=None):
             # sem convite de assinatura paga fora do Brasil ate o teste do PayPal em US$ (agenda, passo 8)
             # 24/12/2026 (plano YouTube, acao 1): o link da casa EN/ES tambem leva UTM, para contar as visitas vindas dos canais do idioma
             linha_mais = f"{f['mais']} {redes.utm(home, 'youtube', tema, dia, ex + '_home')}" if home else ""
-            desc = lambda fmt: (f"{rot['descricao']}\n\n{linha_mat(fmt)}\n\n{linha_mais}\n\n{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
+            desc = lambda fmt: (f"{rot['descricao']}\n\n{linha_mat(fmt)}\n\n{linha_mais}\n\n{app_txt('youtube', tema, dia, ex + '_' + fmt, lg)}{f['aviso'].get(tema, '')}\n{credito}\n{vt['sintetica']}\n\n"
                                 f"#RedeGlobal #{re.sub(r'[^A-Za-zÀ-ú]', '', cfg2['nome'])} #Brazil")
             tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg2["nome"], "Brazil" if lg == "en" else "Brasil"]
             yt = youtube(handle)
