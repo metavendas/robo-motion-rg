@@ -1,0 +1,316 @@
+{
+ "responde_ed1_r1": {
+  "status": "ok",
+  "video": "2DrfdLhuIUw",
+  "publica": "2027-01-02T01:28:57.000Z"
+ },
+ "pod_20261225_1": {
+  "status": "ok",
+  "video": "Dode4CRiL7Q",
+  "publica": "2027-01-02T02:50:00.000Z",
+  "playlist": "falhou: <HttpError 409 when requesting https://youtube.googleapis.com/youtube/v3/playlistItems?part=snippet&alt=json returned \"Requested entity already exists\". Details: \"[{'message': 'Requested entity alread"
+ },
+ "pod_20261225_2": {
+  "status": "ok",
+  "video": "2x-o7AwryNE",
+  "publica": "2027-01-02T03:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261225_3": {
+  "status": "ok",
+  "video": "gIvOcvAf6Ng",
+  "publica": "2027-01-02T03:50:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261227_la1": {
+  "status": "ok",
+  "video": "4TE_CRBis3I",
+  "publica": "2027-01-02T04:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261229_1": {
+  "status": "ok",
+  "video": "gDNFRWi3me4",
+  "publica": "2027-01-02T04:50:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261231_m": {
+  "status": "ok",
+  "video": "Ploj5dkUm5o",
+  "publica": "2027-01-02T05:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "m9": {
+  "v16": "5EriLRAOOSA",
+  "publica_16": "2027-01-02T02:30:00.000Z",
+  "status": "ok",
+  "v9": "9vqPz1K-tN4",
+  "publica_9": "2027-01-02T02:45:00.000Z",
+  "titulo": "Salário mínimo 2027: R$1.743 e jornada de 42h"
+ },
+ "m12": {
+  "v16": "PNaAGc2xF9o",
+  "publica_16": "2027-01-02T03:00:00.000Z",
+  "status": "ok",
+  "v9": "tn5jdn1ubIk",
+  "publica_9": "2027-01-02T03:15:00.000Z",
+  "titulo": "Afeganistão ataca alvo paquistanês no Baluchistão; Islamabad nega baixas"
+ },
+ "m13": {
+  "v16": "4ZB2kyzKUA8",
+  "publica_16": "2027-01-02T03:30:00.000Z",
+  "status": "ok",
+  "v9": "35URvMOVZJ8",
+  "publica_9": "2027-01-02T03:45:00.000Z",
+  "titulo": "Prometeram o ano do robô humanoide e venderam 7 mil unidades"
+ },
+ "i_lancamento": {
+  "v0": "QbEYEQpxRSQ",
+  "publica0": "2027-01-02T01:48:48.000Z",
+  "v1": "MzC9KLSqlYk",
+  "publica1": "2027-01-02T01:58:48.000Z",
+  "status": "ok"
+ },
+ "i_assinar": {
+  "v0": "fZcaMW5_0RU",
+  "publica0": "2027-01-02T02:08:46.000Z",
+  "v1": "uZLWElh1yyo",
+  "publica1": "2027-01-02T02:18:46.000Z",
+  "status": "ok"
+ },
+ "i_cadernos": {
+  "v0": "cfMbNqtCAhQ",
+  "publica0": "2027-01-02T02:28:46.000Z",
+  "v1": "hLB0i4YFW0Y",
+  "publica1": "2027-01-02T02:38:46.000Z",
+  "status": "ok"
+ },
+ "i_idiomas": {
+  "v0": "ab3v6yVtuHU",
+  "publica0": "2027-01-02T02:48:46.000Z",
+  "v1": "aRKPlrVSHn8",
+  "publica1": "2027-01-02T02:58:46.000Z",
+  "status": "ok"
+ },
+ "i_comunicado": {
+  "status": "ok",
+  "obs": "ja estava no canal"
+ },
+ "i_recrutamento": {
+  "v0": "44GOtLqW3uk",
+  "publica0": "2027-01-02T03:28:46.000Z",
+  "v1": "LpGJ7LMcHNY",
+  "publica1": "2027-01-02T03:38:46.000Z",
+  "status": "ok"
+ },
+ "m14": {
+  "status": "ok",
+  "obs": "ja estava no canal"
+ },
+ "m15": {
+  "v0": "PfheI-EdcNs",
+  "publica0": "2027-01-02T05:08:46.000Z",
+  "v1": "5Govfff3xaM",
+  "publica1": "2027-01-02T05:18:46.000Z",
+  "status": "ok"
+ },
+ "m16": {
+  "v0": "-2dZ1f3Ham4",
+  "publica0": "2027-01-02T05:28:46.000Z",
+  "v1": "8U4Z46g_1n0",
+  "publica1": "2027-01-02T05:38:46.000Z",
+  "status": "ok"
+ },
+ "m19": {
+  "v0": "nmLWk1YqotE",
+  "publica0": "2027-01-02T05:48:46.000Z",
+  "v1": "uCW3rt3VbqY",
+  "publica1": "2027-01-02T05:58:46.000Z",
+  "status": "ok"
+ },
+ "m20": {
+  "v0": "jP32aOa86rs",
+  "publica0": "2027-01-02T06:08:46.000Z",
+  "v1": "sQ3GQVcu3D0",
+  "publica1": "2027-01-02T06:18:46.000Z",
+  "status": "ok"
+ },
+ "m21": {
+  "v0": "TeesgB78d8s",
+  "publica0": "2027-01-02T06:28:46.000Z",
+  "v1": "W_SdumMrhRE",
+  "publica1": "2027-01-02T06:38:46.000Z",
+  "status": "ok"
+ },
+ "m25": {
+  "v0": "3q1UrkakXOk",
+  "publica0": "2027-01-02T06:48:46.000Z",
+  "v1": "aPWaZ9avhYo",
+  "publica1": "2027-01-02T06:58:46.000Z",
+  "status": "ok"
+ },
+ "s_ep01": {
+  "v0": "z8Y5aDTfW8A",
+  "publica0": "2027-01-02T07:08:46.000Z",
+  "v1": "fVZ5F1-MSH0",
+  "publica1": "2027-01-02T07:18:46.000Z",
+  "status": "ok"
+ },
+ "s_ep02": {
+  "v0": "3cSAEvSi8wA",
+  "publica0": "2027-01-02T07:28:46.000Z",
+  "v1": "yKuq9UGesrE",
+  "publica1": "2027-01-02T07:38:46.000Z",
+  "status": "ok"
+ },
+ "s_ep03": {
+  "v0": "CjYeG6QErTk",
+  "publica0": "2027-01-02T07:48:46.000Z",
+  "v1": "q2aj7Yjq7v4",
+  "publica1": "2027-01-02T07:58:46.000Z",
+  "status": "ok"
+ },
+ "s_ep07": {
+  "v0": "OopNhB-6jik",
+  "publica0": "2027-01-02T08:08:46.000Z",
+  "v1": "ey0nmF6qNQ8",
+  "publica1": "2027-01-02T08:18:46.000Z",
+  "status": "ok"
+ },
+ "s_ep09": {
+  "v0": "1MhJnUfEb9g",
+  "publica0": "2027-01-02T08:28:46.000Z",
+  "v1": "fLYSExjpZa0",
+  "publica1": "2027-01-02T08:38:46.000Z",
+  "status": "ok"
+ },
+ "s_ep10": {
+  "v0": "gfFvm_RrRWo",
+  "publica0": "2027-01-02T08:48:46.000Z",
+  "v1": "PYthFn108SM",
+  "publica1": "2027-01-02T08:58:46.000Z",
+  "status": "ok"
+ },
+ "m31": {
+  "v0": "OS4BBKoKUW0",
+  "publica0": "2027-01-02T17:06:17.000Z",
+  "status": "ok"
+ },
+ "m32": {
+  "v0": "2iaUKnz2phk",
+  "publica0": "2027-01-02T17:26:17.000Z",
+  "status": "ok"
+ },
+ "s_epmundo": {
+  "v0": "OjOMMDWt8M4",
+  "publica0": "2027-01-02T17:46:17.000Z",
+  "status": "ok"
+ },
+ "m35": {
+  "v0": "eYh5JCifXxk",
+  "publica0": "2027-01-02T18:06:17.000Z",
+  "status": "ok"
+ },
+ "m37": {
+  "v0": "k3mYNRMh9rc",
+  "publica0": "2027-01-02T18:26:17.000Z",
+  "status": "ok"
+ },
+ "la_c1": {
+  "status": "ok"
+ },
+ "la_c2": {
+  "status": "ok"
+ },
+ "la_c3": {
+  "status": "ok"
+ },
+ "la_c4": {
+  "status": "ok"
+ },
+ "m41": {
+  "v0": "tfZ2YnkmcEU",
+  "publica0": "2027-01-02T20:06:17.000Z",
+  "status": "ok"
+ },
+ "m42": {
+  "v0": "ngCD2OaY95k",
+  "publica0": "2027-01-02T20:26:17.000Z",
+  "status": "ok"
+ },
+ "m44": {
+  "v0": "nMcj0Q1WCa8",
+  "publica0": "2027-01-02T20:46:17.000Z",
+  "status": "ok"
+ },
+ "m45": {
+  "v0": "F_0dREg8d6I",
+  "publica0": "2027-01-02T21:06:17.000Z",
+  "status": "ok"
+ },
+ "m47": {
+  "v0": "3nR4-1Njysc",
+  "publica0": "2027-01-02T21:26:17.000Z",
+  "status": "ok"
+ },
+ "m48": {
+  "v0": "YVCZAo4Xdqs",
+  "publica0": "2027-01-02T21:46:17.000Z",
+  "status": "ok"
+ },
+ "m50": {
+  "v0": "KD1JM6WTzR0",
+  "publica0": "2027-01-02T22:06:17.000Z",
+  "status": "ok"
+ },
+ "m51": {
+  "v0": "qiw86vpeLSc",
+  "publica0": "2027-01-02T22:26:17.000Z",
+  "status": "ok"
+ },
+ "m52": {
+  "v0": "3BK30rw7J4I",
+  "publica0": "2027-01-02T22:46:17.000Z",
+  "status": "ok"
+ },
+ "m53": {
+  "v0": "D6O-i_Z42QY",
+  "publica0": "2027-01-02T23:06:17.000Z",
+  "status": "ok"
+ },
+ "m54": {
+  "v0": "kJeKgFrlgU0",
+  "publica0": "2027-01-02T23:26:17.000Z",
+  "status": "ok"
+ },
+ "m55": {
+  "v0": "mUWJ5r0gf1M",
+  "publica0": "2027-01-02T23:46:17.000Z",
+  "status": "ok"
+ },
+ "m56": {
+  "v0": "D9OfY4Ps2oo",
+  "publica0": "2027-01-03T00:06:17.000Z",
+  "status": "ok"
+ },
+ "m57": {
+  "v0": "FaCTIfTdUug",
+  "publica0": "2027-01-03T00:26:17.000Z",
+  "status": "ok"
+ },
+ "m58": {
+  "v0": "ZwqZOr-g7-Y",
+  "publica0": "2027-01-03T00:46:17.000Z",
+  "status": "ok"
+ },
+ "m59": {
+  "v0": "GnWNGBGqPSc",
+  "publica0": "2027-01-03T01:06:17.000Z",
+  "status": "ok"
+ },
+ "m61": {
+  "v0": "4I4nAAIibTo",
+  "publica0": "2027-01-03T01:26:17.000Z",
+  "status": "ok"
+ }
+}
