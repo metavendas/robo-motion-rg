@@ -1,0 +1,2009 @@
+{
+ "versoes": {
+  "40_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Finland detects Russian aircraft; U.S. battleship positioned near Cuba",
+   "duracao": 54.706,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1211940648012769",
+      "publica_em": "2026-12-27T13:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "5a651e57-e031-4715-93dd-d2385d99bce9",
+    "9x16": "36b49e02-ddf6-432c-85fe-a115d44eb558"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "MdkhFZy5fyY",
+     "publica_em": "2026-12-27T13:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "VhjZg7G950k",
+     "publica_em": "2026-12-27T13:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "geopolitica",
+   "vaga": "2026-12-27T13:00:00.000Z",
+   "em": "2026-12-27T02:38:03.000Z"
+  },
+  "40_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Finlandia detecta avión ruso y EE. UU. posiciona acorazado cerca de Cuba",
+   "duracao": 70.0,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "30157564650547623",
+      "publica_em": "2026-12-27T14:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "37643ef2-3d7d-4081-8639-c257bb149620",
+    "9x16": "c3cc2209-6214-42ae-8dda-fafe489b12ad"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "bx38yZ0G3gI",
+     "publica_em": "2026-12-27T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "2O3ip1qzQrg",
+     "publica_em": "2026-12-27T14:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "geopolitica",
+   "vaga": "2026-12-27T14:00:00.000Z",
+   "em": "2026-12-27T02:58:36.000Z"
+  },
+  "38_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "MEI Revenue Cap 2027: What Applies Today and What Is Still Proposed",
+   "duracao": 76.731,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1856175632316956",
+      "publica_em": "2026-12-27T15:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "30fd495e-0e0d-45ca-b599-db7c3d08deca",
+    "9x16": "d891ca55-3128-4393-886b-a7b3667cafc4"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "BFqhJc1YUMk",
+     "publica_em": "2026-12-27T15:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "D3HjcrA45pA",
+     "publica_em": "2026-12-27T16:10:00.000Z"
+    }
+   ],
+   "tentativas": 2,
+   "dia_original": "2026-12-26",
+   "tema": "trabalho",
+   "vaga": "2026-12-27T15:30:00.000Z",
+   "em": "2026-12-27T09:47:54.000Z"
+  },
+  "38_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Techo del MEI 2027: lo que vale hoy y lo que sigue en propuesta",
+   "duracao": 88.846,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/trabalho/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1627914209019905",
+      "publica_em": "2026-12-27T16:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "c0098b6a-14b4-448f-ba00-2f2d274158dd",
+    "9x16": "724a1ba6-e5f6-4f0a-a24d-2a819cad50b0"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Z5wqUFNQe5E",
+     "publica_em": "2026-12-27T16:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "_kkeRkbUIEY",
+     "publica_em": "2026-12-27T17:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "trabalho",
+   "vaga": "2026-12-27T16:30:00.000Z",
+   "em": "2026-12-27T03:23:55.000Z"
+  },
+  "37_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "How the Current Exchange Rate Affects Your International Transfers in Brazil",
+   "duracao": 57.67,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1167120306171211",
+      "publica_em": "2026-12-27T18:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "53b794fe-66f8-4d8c-98fc-61a1d48f6d9d",
+    "9x16": "1882a4e3-f356-4b91-a096-f8331f09d3f7"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Aq5496HuLNk",
+     "publica_em": "2026-12-27T18:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "L8CgwbhVRPg",
+     "publica_em": "2026-12-27T18:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "economia",
+   "vaga": "2026-12-27T18:00:00.000Z",
+   "em": "2026-12-27T03:40:25.000Z"
+  },
+  "37_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Como afecta el cambio actual sus remesas al exterior y 3 consejos para ahorrar en Brasil",
+   "duracao": 69.903,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/economia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "2357672405009084",
+      "publica_em": "2026-12-27T19:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "187f352a-9091-4ba2-9cdb-7bad01610908",
+    "9x16": "c72ce502-c6a2-4953-b8be-ef0a4ebb4f10"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "QDe13NfO0_o",
+     "publica_em": "2026-12-27T19:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "UVNewS6h3qM",
+     "publica_em": "2026-12-27T19:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "economia",
+   "vaga": "2026-12-27T19:00:00.000Z",
+   "em": "2026-12-27T03:59:51.000Z"
+  },
+  "36_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "How to recover deep sleep with simple relaxation routines",
+   "duracao": 49.535,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1036035095667983",
+      "publica_em": "2026-12-27T20:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "6d1f5815-d0b7-4dad-8d51-1699665acf21",
+    "9x16": "76ef78c8-4acb-4799-a9be-9ef518dc7c0c"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "RIfsmWW2-To",
+     "publica_em": "2026-12-27T20:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "aq_XzTMDYZk",
+     "publica_em": "2026-12-27T20:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "saude",
+   "vaga": "2026-12-27T20:00:00.000Z",
+   "em": "2026-12-27T04:13:14.000Z"
+  },
+  "36_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Cómo rescatar el sueño profundo con rutinas simples de relajación",
+   "duracao": 61.395,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-26/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1077779495353582",
+      "publica_em": "2026-12-27T21:15:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "9075be86-f0d6-437b-b33a-921b9f0ecba4",
+    "9x16": "9a276ea7-1d70-4adb-9435-db66d18aeced"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "45GrfIokCYI",
+     "publica_em": "2026-12-27T21:15:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "mHB7nB3ZuqI",
+     "publica_em": "2026-12-27T21:55:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-26",
+   "tema": "saude",
+   "vaga": "2026-12-27T21:15:00.000Z",
+   "em": "2026-12-27T04:29:29.000Z"
+  },
+  "34_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "US Weighs Military Action Against Cuba; Brazil Repudiates Statements",
+   "duracao": 51.875,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "2172962896657007",
+      "publica_em": "2026-12-28T13:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "ae760f9f-25c3-49bd-b9bb-2b4dd6744a3d",
+    "9x16": "c03d98e8-9282-4930-aec5-bae82dce5183"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Wv7hRfJ--hE",
+     "publica_em": "2026-12-28T13:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "l_vqL1div6E",
+     "publica_em": "2026-12-28T13:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-25",
+   "tema": "geopolitica",
+   "vaga": "2026-12-28T13:00:00.000Z",
+   "em": "2026-12-28T09:36:54.000Z"
+  },
+  "34_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "EEUU evalúan acción militar contra Cuba y Brasil repudia declaraciones",
+   "duracao": 65.625,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "2955788054792484",
+      "publica_em": "2026-12-28T14:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "aa7bc2ca-6bd5-4707-b436-e99ce0d5d86c",
+    "9x16": "c7f629e1-29bc-4995-b979-426fd176642d"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "JMZde1_2bNA",
+     "publica_em": "2026-12-28T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "qmJZTNgBkUM",
+     "publica_em": "2026-12-28T14:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-25",
+   "tema": "geopolitica",
+   "vaga": "2026-12-28T14:00:00.000Z",
+   "em": "2026-12-28T09:49:50.000Z"
+  },
+  "33_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "How the International Coffee Price Affects Your Wallet",
+   "duracao": 58.085,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1613947817433454",
+      "publica_em": "2026-12-28T15:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "090b1384-2ba0-4856-a28a-49b21f65ca06",
+    "9x16": "637a1c63-e494-4bfe-a14b-086e7d95f2ff"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "cKmvq13jlaw",
+     "publica_em": "2026-12-28T15:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "VzfII3ZC2Kw",
+     "publica_em": "2026-12-28T16:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-25",
+   "tema": "economia",
+   "vaga": "2026-12-28T15:30:00.000Z",
+   "em": "2026-12-28T10:01:24.000Z"
+  },
+  "33_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Cómo el precio del café en el mercado internacional afecta su bolsillo",
+   "duracao": 71.489,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/economia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1819378862455599",
+      "publica_em": "2026-12-28T16:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "a8228acd-735e-4ffd-85c2-8ec6ba11f11d",
+    "9x16": "c23852fd-3b2a-4148-8bb7-1fd38d7d013a"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "1hq3tcu_CUU",
+     "publica_em": "2026-12-28T16:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "9triq4rLWaQ",
+     "publica_em": "2026-12-28T17:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-25",
+   "tema": "economia",
+   "vaga": "2026-12-28T16:30:00.000Z",
+   "em": "2026-12-28T10:15:20.000Z"
+  },
+  "32_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "How to recover energy and focus in the afternoons of 2026",
+   "duracao": 55.714,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "2322747335339532",
+      "publica_em": "2026-12-28T18:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "4b23a242-88f9-4165-b6b3-f7311cdf05fc",
+    "9x16": "49f754ae-b341-43f6-accd-99f9c6ea7efd"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "_brvkxz048c",
+     "publica_em": "2026-12-28T18:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "yCgPLMX8vJM",
+     "publica_em": "2026-12-28T18:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-25",
+   "tema": "saude",
+   "vaga": "2026-12-28T18:00:00.000Z",
+   "em": "2026-12-28T10:26:24.000Z"
+  },
+  "32_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Cómo recuperar energía y foco en las tardes de 2026",
+   "duracao": 60.0,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-25/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1715274293628760",
+      "publica_em": "2026-12-28T19:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "83ea4a91-e8ff-4596-a545-315c2b2dcc87",
+    "9x16": "86504d4d-fa2c-4a92-ac78-e2172218fa74"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "uAd5uVY-2aw",
+     "publica_em": "2026-12-28T19:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "pVrZ-bFZvW8",
+     "publica_em": "2026-12-28T19:40:00.000Z"
+    }
+   ],
+   "tentativas": 3,
+   "dia_original": "2026-12-25",
+   "tema": "saude",
+   "vaga": "2026-12-28T19:00:00.000Z",
+   "em": "2026-12-28T17:24:02.000Z"
+  },
+  "28_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Oil tankers hit by mines in Strait of Hormuz raise tensions",
+   "duracao": 49.697,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1551289250388580",
+      "publica_em": "2026-12-28T20:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "d51a55bb-8747-4184-9151-5b95b294e0eb",
+    "9x16": "2723a4aa-a6cf-4518-af23-2914f3a0aff1"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "y4ah-rSzYn0",
+     "publica_em": "2026-12-28T20:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "i2KltQtmVyI",
+     "publica_em": "2026-12-28T20:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-24",
+   "tema": "geopolitica",
+   "vaga": "2026-12-28T20:00:00.000Z",
+   "em": "2026-12-28T10:37:06.000Z"
+  },
+  "28_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Petroleros alcanzados por minas en el Estrecho de Ormuz elevan tension en Brasil",
+   "duracao": 67.273,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1379064344267712",
+      "publica_em": "2026-12-28T21:15:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "f5ed9357-e97a-48b8-9f63-3616c2ff5f05",
+    "9x16": "f5e3785b-8839-4946-9c36-15138f20026f"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "-v3l9tln5wM",
+     "publica_em": "2026-12-28T21:15:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "AxFi7bjhjwo",
+     "publica_em": "2026-12-28T21:55:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-24",
+   "tema": "geopolitica",
+   "vaga": "2026-12-28T21:15:00.000Z",
+   "em": "2026-12-28T10:50:04.000Z"
+  },
+  "45_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "La IA pasa a cobrarse por uso: Atlassian, GitHub y el fin del precio fijo",
+   "duracao": 71.881,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-28/ia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-28/ia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-28/ia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-28/ia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "2635141693621116",
+      "publica_em": "2026-12-28T23:20:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "570d7dd5-f761-437f-a9fa-98b8f751acd5",
+    "9x16": "a68dcc6d-6b67-414b-90a8-15ac483ccf06"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "PG41u-3JXKs",
+     "publica_em": "2026-12-28T23:20:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "dILFzIezW4Q",
+     "publica_em": "2026-12-29T00:00:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-28",
+   "tema": "ia",
+   "vaga": "2026-12-28T23:20:00.000Z",
+   "em": "2026-12-28T17:41:13.000Z"
+  },
+  "26_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Ultraprocessed Foods: Industry Power and Health Barriers in Brazil",
+   "duracao": 52.174,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "publicado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1517314200499116",
+      "publica_em": "agora"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "3afb360f-99af-4d14-b0cb-8e82eb17fd31",
+    "9x16": "e7e30024-66af-4a8b-b858-27583bf4ab1f"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "E-J6_o4JFmU",
+     "publica_em": "2026-12-30T17:30:05.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "762W-3ILtbs",
+     "publica_em": "2026-12-30T18:10:05.000Z"
+    }
+   ],
+   "tentativas": 6,
+   "dia_original": "2026-12-24",
+   "tema": "saude",
+   "vaga": "2026-12-30T17:30:05.000Z",
+   "em": "2026-12-30T17:21:38.000Z"
+  },
+  "26_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Ultraprocesados: el poder de la industria y la barrera en su salud en Brasil",
+   "duracao": 61.957,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "2856138711469572",
+      "publica_em": "2026-12-29T14:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "3571683d-66c8-499c-a372-3d88f99efd81",
+    "9x16": "78d55ab7-010f-45fa-aa2b-8357651bcfd5"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "AnWfdTS_WKY",
+     "publica_em": "2026-12-29T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "1oVRuSwkb2g",
+     "publica_em": "2026-12-29T14:40:00.000Z"
+    }
+   ],
+   "tentativas": 2,
+   "dia_original": "2026-12-24",
+   "tema": "saude",
+   "vaga": "2026-12-29T14:00:00.000Z",
+   "em": "2026-12-29T12:42:41.000Z"
+  },
+  "25_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Recycling cooperatives double income with training and direct sales",
+   "duracao": 50.204,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1932186494806326",
+      "publica_em": "2026-12-29T15:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "f2de0d4b-e2c9-4f35-8bca-a63478a6768b",
+    "9x16": "8940f0f0-834f-4de7-8a84-a8795fe15d91"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "O6u8iVpDRXY",
+     "publica_em": "2026-12-29T15:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "InbIq0dOVm4",
+     "publica_em": "2026-12-29T16:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-24",
+   "tema": "trabalho",
+   "vaga": "2026-12-29T15:30:00.000Z",
+   "em": "2026-12-29T09:42:06.000Z"
+  },
+  "25_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Cooperativas de reciclaje duplican ingresos con capacitación y venta directa",
+   "duracao": 66.735,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-24/trabalho/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1733798938320132",
+      "publica_em": "2026-12-29T16:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "b13fe2ae-2b70-43e4-940a-f1db29fbdf5f",
+    "9x16": "d45ccf93-8b78-4079-9ea5-cb2ce4bce648"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "2pbvdLlsyak",
+     "publica_em": "2026-12-29T16:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "eb6qDVfXfh0",
+     "publica_em": "2026-12-29T17:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-24",
+   "tema": "trabalho",
+   "vaga": "2026-12-29T16:30:00.000Z",
+   "em": "2026-12-29T10:00:47.000Z"
+  },
+  "23_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Christmas truce between Russia and Ukraine begins after attacks in Brazil and globally",
+   "duracao": 52.667,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "3017318375315824",
+      "publica_em": "2026-12-29T18:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "b7bfe47e-235d-4943-a198-f2b2813a10a5",
+    "9x16": "74acf304-aaf4-4f3e-8423-f258fbc5c27c"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "VvdmQiPjXcc",
+     "publica_em": "2026-12-29T18:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "hX6ycie58iU",
+     "publica_em": "2026-12-29T18:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "geopolitica",
+   "vaga": "2026-12-29T18:00:00.000Z",
+   "em": "2026-12-29T10:14:48.000Z"
+  },
+  "23_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Tregua de Navidad entre Rusia y Ucrania inicia tras ataques",
+   "duracao": 63.333,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1206501031863385",
+      "publica_em": "2026-12-29T19:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "432d1431-aa3a-4748-8237-6f7c333839fb",
+    "9x16": "06961734-019f-46aa-ae00-04068930bc29"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "1QVuvpyczwY",
+     "publica_em": "2026-12-29T19:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "Gi9Kz3Re9XA",
+     "publica_em": "2026-12-29T19:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "geopolitica",
+   "vaga": "2026-12-29T19:00:00.000Z",
+   "em": "2026-12-29T10:31:22.000Z"
+  },
+  "22_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Exchange rates: who gains and who feels the squeeze with the dollar at 5.66 BRL",
+   "duracao": 58.2,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1837760320780641",
+      "publica_em": "2026-12-29T20:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "43bee538-e430-41be-bddf-bd0bc7b95e5a",
+    "9x16": "134e7ce1-4ee8-458b-92be-f336b8d1e006"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "GN4dxbOAqBs",
+     "publica_em": "2026-12-29T20:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "7DpSL6dty94",
+     "publica_em": "2026-12-29T20:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "economia",
+   "vaga": "2026-12-29T20:00:00.000Z",
+   "em": "2026-12-29T10:47:13.000Z"
+  },
+  "22_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Tipo de cambio al alza: quién gana y quién sufre con el dólar en Brasil",
+   "duracao": 70.8,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/economia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1468673868306518",
+      "publica_em": "2026-12-29T21:15:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "99dbc859-9787-4d1f-98ba-e436065a1e34",
+    "9x16": "a290ce49-a86e-40a5-9d89-a254b8b4ef44"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "5zvpI88n6QA",
+     "publica_em": "2026-12-29T21:15:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "TXsZj36MtDQ",
+     "publica_em": "2026-12-29T21:55:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "economia",
+   "vaga": "2026-12-29T21:15:00.000Z",
+   "em": "2026-12-29T11:06:32.000Z"
+  },
+  "21_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Official label for homemade tea: how to prepare peppermint‑mint, espinheira‑santa and guaco",
+   "duracao": 60.0,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1624002593098671",
+      "publica_em": "2026-12-30T13:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "183708fc-411c-4ac7-8666-6b88992e40cd",
+    "9x16": "c7e0d786-77a8-4ede-b67a-555e78422836"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "-_0jYeM9Dlw",
+     "publica_em": "2026-12-30T13:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "mBjNJDx2NRo",
+     "publica_em": "2026-12-30T13:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "saude",
+   "vaga": "2026-12-30T13:00:00.000Z",
+   "em": "2026-12-30T09:39:43.000Z"
+  },
+  "21_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Té casero tiene guía oficial en Brasil: cómo preparar menta, espinheira santa y guaco",
+   "duracao": 73.895,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-23/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1928282211856443",
+      "publica_em": "2026-12-30T14:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "5928e26d-1438-4d9a-95dd-cc061c0e497a",
+    "9x16": "20106a3e-92bd-4197-81d3-683d6bcd3c57"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "192nG6zAYGs",
+     "publica_em": "2026-12-30T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "BV1t5IYJEBI",
+     "publica_em": "2026-12-30T14:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-23",
+   "tema": "saude",
+   "vaga": "2026-12-30T14:00:00.000Z",
+   "em": "2026-12-30T09:55:49.000Z"
+  },
+  "19_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Hunger Thermometer: Prices Fall, Record Stocks, Hunger Hotspots Rise",
+   "duracao": 68.738,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1236117972429140",
+      "publica_em": "2026-12-30T15:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "e379eb13-4866-4757-8841-bcc0b68a94e3",
+    "9x16": "9ec94217-37e5-48ba-9c8d-4c8761e2150d"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "y_yPXMopGiA",
+     "publica_em": "2026-12-30T15:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "_e4tCqF1z04",
+     "publica_em": "2026-12-30T16:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "economia",
+   "vaga": "2026-12-30T15:30:00.000Z",
+   "em": "2026-12-30T10:11:17.000Z"
+  },
+  "19_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Termómetro del Hambre: precios caen, existencias récord, focos de hambre suben",
+   "duracao": 83.883,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/economia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1186564637258874",
+      "publica_em": "2026-12-30T16:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "7551dba5-c067-4c97-a1a7-e35885a6be75",
+    "9x16": "60aa1158-d9c7-4128-9767-58d0378f105a"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "vWD0cWt13Y0",
+     "publica_em": "2026-12-30T16:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "cJ8hsAX7Ffs",
+     "publica_em": "2026-12-30T17:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "economia",
+   "vaga": "2026-12-30T16:30:00.000Z",
+   "em": "2026-12-30T10:29:48.000Z"
+  },
+  "18_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Israel intensifies Gaza bombings, France proposes Lebanon mission",
+   "duracao": 64.118,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1189996507335466",
+      "publica_em": "2026-12-30T18:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "d0a04812-0c8d-4acd-944e-a35fd13a069b",
+    "9x16": "35ff288c-b384-4570-b713-e1a1b0fa9587"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "pONFiKOscqQ",
+     "publica_em": "2026-12-30T18:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "Ou53ARgqwH0",
+     "publica_em": "2026-12-30T18:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "geopolitica",
+   "vaga": "2026-12-30T18:00:00.000Z",
+   "em": "2026-12-30T10:44:35.000Z"
+  },
+  "18_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Israel intensifica bombardeos en Gaza y Francia propone misión en el Líbano",
+   "duracao": 76.471,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1717858383201285",
+      "publica_em": "2026-12-30T19:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "ad0af068-d179-4aed-800b-597e0f9f0fee",
+    "9x16": "55c195f5-6882-4359-a0c7-7c64366fcffd"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Mfs9lSj-iQ8",
+     "publica_em": "2026-12-30T19:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "y3vg1cKlLjo",
+     "publica_em": "2026-12-30T19:40:00.000Z"
+    }
+   ],
+   "tentativas": 3,
+   "dia_original": "2026-12-22",
+   "tema": "geopolitica",
+   "vaga": "2026-12-30T19:00:00.000Z",
+   "em": "2026-12-30T17:38:42.000Z"
+  },
+  "16_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "How to Switch to a Cheaper Loan Using Open Finance",
+   "duracao": 51.346,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1711364893971372",
+      "publica_em": "2026-12-30T20:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "9f3fb701-cc41-4034-8cf6-ba3e47e40225",
+    "9x16": "ddc4ab70-8543-40b3-985e-52fcf3991b85"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "HWihr1kWwm4",
+     "publica_em": "2026-12-30T20:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "lfLD38O4p08",
+     "publica_em": "2026-12-30T20:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "trabalho",
+   "vaga": "2026-12-30T20:00:00.000Z",
+   "em": "2026-12-30T10:56:54.000Z"
+  },
+  "16_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Como cambiar de prestamo mas barato por el Open Finance en Brasil",
+   "duracao": 69.231,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/trabalho/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1183221104432177",
+      "publica_em": "2026-12-30T21:15:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "6f605151-be9c-4292-9c77-90622e779cd8",
+    "9x16": "12ab5bae-b357-49be-8f8f-d9b727ecec11"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "sJcPPmIftTI",
+     "publica_em": "2026-12-30T21:15:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "f6176uTHX2I",
+     "publica_em": "2026-12-30T21:55:00.000Z"
+    }
+   ],
+   "tentativas": 3,
+   "dia_original": "2026-12-22",
+   "tema": "trabalho",
+   "vaga": "2026-12-30T21:15:00.000Z",
+   "em": "2026-12-30T17:52:51.000Z"
+  },
+  "15_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Extreme heat danger: what to do before thirst becomes a risk",
+   "duracao": 53.721,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "2766127603808078",
+      "publica_em": "2026-12-31T13:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "ec9b9d19-0374-4529-8b64-34d9ad73f6ea",
+    "9x16": "dd6a141c-7099-45b0-b623-bd5e24642600"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "GyhCeswhwQ4",
+     "publica_em": "2026-12-31T13:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "MxxcpFDE7gc",
+     "publica_em": "2026-12-31T13:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "saude",
+   "vaga": "2026-12-31T13:00:00.000Z",
+   "em": "2026-12-31T09:41:44.000Z"
+  },
+  "15_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Calor de gran peligro: qué hacer antes de que la sed sea riesgo en Brasil",
+   "duracao": 64.186,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-22/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1164017823127073",
+      "publica_em": "2026-12-31T14:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "68cd36e2-d4a2-40a1-8eb5-921570376b50",
+    "9x16": "356a7b73-b176-46ac-932f-ecf28477bf81"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Hylh9hzGh-8",
+     "publica_em": "2026-12-31T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "4Dt9-rbKhTU",
+     "publica_em": "2026-12-31T14:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-22",
+   "tema": "saude",
+   "vaga": "2026-12-31T14:00:00.000Z",
+   "em": "2026-12-31T09:58:26.000Z"
+  },
+  "13_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "They promised the year of the humanoid robot and sold 7 mil units",
+   "duracao": 60.0,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1229494856074602",
+      "publica_em": "2026-12-31T15:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "00339aa6-d6a1-41f0-abf7-5cb44346754b",
+    "9x16": "2ce694ab-8439-4b04-9969-a92e40279fbe"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Syb-cIFZjRo",
+     "publica_em": "2026-12-31T15:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "giV-J_r20mY",
+     "publica_em": "2026-12-31T16:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "ia",
+   "vaga": "2026-12-31T15:30:00.000Z",
+   "em": "2026-12-31T10:12:54.000Z"
+  },
+  "13_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Prometieron el año del robot humanoide y vendieron 7 mil unidades",
+   "duracao": 71.633,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/ia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "2366107994231415",
+      "publica_em": "2026-12-31T16:30:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "d079c626-08ed-49cc-9a5f-edde12638acb",
+    "9x16": "b26b855f-fef1-4c8f-bf3e-e5737870607d"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "IcVCHXlo6p8",
+     "publica_em": "2026-12-31T16:30:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "vrppWv78hkQ",
+     "publica_em": "2026-12-31T17:10:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "ia",
+   "vaga": "2026-12-31T16:30:00.000Z",
+   "em": "2026-12-31T10:29:52.000Z"
+  },
+  "12_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Afghanistan attacks Pakistani target in Balochistan; Islamabad denies casualties",
+   "duracao": 66.25,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1190708910554387",
+      "publica_em": "2026-12-31T18:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "329386ed-3090-461d-b048-21088a622fda",
+    "9x16": "8e3b977a-ffb1-484e-aa1b-8c7012b4f7f7"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "wO1y0BSTXzg",
+     "publica_em": "2026-12-31T18:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "StzElzDGFk0",
+     "publica_em": "2026-12-31T18:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "geopolitica",
+   "vaga": "2026-12-31T18:00:00.000Z",
+   "em": "2026-12-31T10:46:35.000Z"
+  },
+  "12_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Afganistán ataca objetivo pakistaní en Baluchistán; Islamabad niega bajas",
+   "duracao": 77.5,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/geopolitica/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1172739605748400",
+      "publica_em": "2026-12-31T19:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "9915daae-fb46-4b95-9f7d-cf63c3f98fdd",
+    "9x16": "fa53ef6b-2c2b-48a4-9d56-7c0684460250"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "Bd497dyxgm4",
+     "publica_em": "2026-12-31T19:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "ZKl55fucpNQ",
+     "publica_em": "2026-12-31T19:40:00.000Z"
+    }
+   ],
+   "tentativas": 2,
+   "dia_original": "2026-12-21",
+   "tema": "geopolitica",
+   "vaga": "2026-12-31T19:00:00.000Z",
+   "em": "2026-12-31T12:48:55.000Z"
+  },
+  "6_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "End-of-year syndrome in Brazil: why December weighs and how to cope",
+   "duracao": 60.612,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global News Brazil",
+      "pagina_id": "1513578418507426",
+      "video_id": "1700000348529645",
+      "publica_em": "2026-12-31T20:00:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "e8224105-807f-4858-a8bf-7a75cb344e50",
+    "9x16": "ca2d5906-7d92-4661-8646-383c5363d655"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "E1_W5Fs3HYk",
+     "publica_em": "2026-12-31T20:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "jMtpsdp5cvg",
+     "publica_em": "2026-12-31T20:40:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "saude",
+   "vaga": "2026-12-31T20:00:00.000Z",
+   "em": "2026-12-31T11:02:11.000Z"
+  },
+  "6_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Síndrome de fin de año: por qué diciembre pesa y cómo enfrentar",
+   "duracao": 70.408,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/saude/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "agendado",
+    "paginas": [
+     {
+      "pagina": "Rede Global Noticias Brasil",
+      "pagina_id": "1577682492085232",
+      "video_id": "1629837215856017",
+      "publica_em": "2026-12-31T21:15:00Z"
+     }
+    ],
+    "falhas": []
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "cc2928a7-ad84-418e-ad9c-3ccf58b6dcf8",
+    "9x16": "42249932-104f-4e01-9b3a-6f78a12d69e4"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "iQo6Thrabow",
+     "publica_em": "2026-12-31T21:15:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "0jZxNXSfpJg",
+     "publica_em": "2026-12-31T21:55:00.000Z"
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "saude",
+   "vaga": "2026-12-31T21:15:00.000Z",
+   "em": "2026-12-31T11:19:27.000Z"
+  },
+  "5_en": {
+   "idioma": "en",
+   "canal": "@redeglobalnewsbrazil",
+   "titulo": "Brazil Copom Keeps Selic Rate at 13.75% As Economy Slows and Inflation Rises",
+   "duracao": 64.468,
+   "arquivos": {
+    "en_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/en_9x16.mp4",
+    "en_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/en_16x9.mp4",
+    "en_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/en_16x9_leve.mp4",
+    "en_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/en_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "pulado",
+    "motivo": "fora do dia no rodizio"
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "ac9e948e-2355-4232-9611-74087e1318fc",
+    "9x16": "c9eeca5f-05cc-4c2f-a603-46588d3b5ed6"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "iAakuS1MCGQ",
+     "publica_em": "2027-01-02T09:45:40.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "kNnRKgFAEEE",
+     "publica_em": "2027-01-02T10:25:40.000Z"
+    }
+   ],
+   "tentativas": 4,
+   "dia_original": "2026-12-21",
+   "tema": "economia",
+   "vaga": "2027-01-02T09:45:40.000Z",
+   "em": "2027-01-02T09:40:29.000Z"
+  },
+  "5_es": {
+   "idioma": "es",
+   "canal": "@redeglobalnoticiasbrasil",
+   "titulo": "Banco Central de Brasil mantiene tasa Selic en 13,75%: economía y precios",
+   "duracao": 74.681,
+   "arquivos": {
+    "es_9x16.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/es_9x16.mp4",
+    "es_16x9.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/es_16x9.mp4",
+    "es_16x9_leve.mp4": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/es_16x9_leve.mp4",
+    "es_capa_16x9.jpg": "https://nojwziftqhlwewzaoieh.supabase.co/storage/v1/object/public/robo-motion/2026-12-21/economia/es_capa_16x9.jpg"
+   },
+   "facebook": {
+    "status": "pulado",
+    "motivo": "fora do dia no rodizio"
+   },
+   "status": "publicado",
+   "site": {
+    "16x9": "a1be6e4f-5bc2-47d9-ad43-704208d6ef31",
+    "9x16": "7721b13d-2081-4edc-a412-1f9143bdc339"
+   },
+   "youtube": [
+    {
+     "formato": "16x9",
+     "video_id": "vguKLPQMf8w",
+     "publica_em": "2027-01-01T14:00:00.000Z"
+    },
+    {
+     "formato": "9x16",
+     "video_id": "ISWpIjv0Ti0",
+     "publica_em": "2027-01-01T14:40:00.000Z",
+     "podcast": {
+      "id": "tfUNqMBkujY",
+      "titulo": "Saeb 2025: alfabetización sube al 66% y matemáticas de la educación… | Podcast Rede Global",
+      "canal": "@redeglobalnoticiasbrasil"
+     }
+    }
+   ],
+   "tentativas": 1,
+   "dia_original": "2026-12-21",
+   "tema": "economia",
+   "vaga": "2027-01-01T14:00:00.000Z",
+   "em": "2027-01-01T09:46:49.000Z"
+  }
+ },
+ "escola": {
+  "13": {
+   "status": "falhou",
+   "erro": "traducao reprovada: en: numero 7,000 nao esta no video; en: numero 7,000 nao esta no video; en: numero 90,000 nao esta no video; es: numero 7,000 nao esta no video; es: numero 7,000 nao esta no video; es: numero 90,000 nao esta no video",
+   "em": "2026-12-27T12:26:06.000Z",
+   "tentativas": 2
+  },
+  "14": {
+   "status": "ok",
+   "videos": [
+    "qQpmzZNYTZ4",
+    "HyJbSUSXovI"
+   ],
+   "en": "Hidden Threat of Cheap TV Boxes and IoT Devices to Your Home Network",
+   "es": "Peligro oculto de las TV boxes y dispositivos baratos en tu red",
+   "em": "2026-12-27T02:20:59.000Z"
+  },
+  "31": {
+   "status": "ok",
+   "videos": [
+    "3pOo4fNRprg",
+    "9ETZOADX_Bo"
+   ],
+   "en": "Brazil Private Schools Plan 2027 Tuition Hikes Above Inflation",
+   "es": "Colegios Privados en Brasil Anuncian Aumentos para 2027",
+   "em": "2026-12-27T12:26:09.000Z"
+  },
+  "35": {
+   "status": "ok",
+   "videos": [
+    "fVR8Tl0_mtY",
+    "IZeMpWXCeVw"
+   ],
+   "en": "Open-Weight AI Models: China Leads, US Lacks Clear Rules",
+   "es": "Modelos de IA de peso abierto: China lidera, EE. UU. sin normas claras",
+   "em": "2026-12-27T02:21:34.000Z"
+  }
+ }
+}
