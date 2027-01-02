@@ -21,7 +21,7 @@ concurrency:
   group: recorte-diario
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   publicar:
     runs-on: ubuntu-latest
@@ -35,6 +35,11 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q google-api-python-client google-auth pillow numpy
+      - name: Livro do que ja saiu (branch recorte-estado)
+        run: |
+          if git fetch -q origin recorte-estado 2>/dev/null; then git show FETCH_HEAD:recorte-estado.json > recorte-estado.json; else echo '{}' > recorte-estado.json; fi
+          if git ls-remote --exit-code --heads origin recorte-estado >/dev/null && [ "$(wc -c < recorte-estado.json)" -lt 5 ]; then echo 'livro sumiu: parando para nao repetir'; exit 1; fi
+          python -c "import json;print(len(json.load(open('recorte-estado.json'))),'envios ja registrados')"
       - name: Publicar
         env:
           ROBO_MOTION_KEY: ${{ secrets.ROBO_MOTION_KEY }}
@@ -49,7 +54,18 @@ jobs:
           FB_PAGINA_EN: ${{ vars.FB_PAGINA_EN }}
           FB_PAGINA_ES: ${{ vars.FB_PAGINA_ES }}
           ESTREIA_DESLIGADA: "sim"
-        run: python recorte_diario.py --dia "${{ inputs.dia }}" --idiomas "${{ inputs.idiomas }}" --so "${{ inputs.so }}"
+        run: python recorte_diario.py --dia "${{ inputs.dia }}" --idiomas "${{ inputs.idiomas }}" --so "${{ inputs.so }}" --estado recorte-estado.json
+      - name: Guardar o livro
+        if: always()
+        run: |
+          [ -s recorte-estado.json ] || exit 0
+          cp recorte-estado.json /tmp/re.json
+          git config user.name "robo-motion"; git config user.email "robo-motion@users.noreply.github.com"
+          if git fetch -q origin recorte-estado 2>/dev/null; then git checkout -q -B recorte-estado FETCH_HEAD; else git checkout -q --orphan recorte-estado; git rm -rqf . ; fi
+          cp /tmp/re.json recorte-estado.json
+          git add recorte-estado.json
+          git diff --cached --quiet || git commit -qm "livro do recorte $(date -u +%FT%TZ)"
+          git push -q origin recorte-estado
       - name: Guardar resultado
         if: always()
         uses: actions/upload-artifact@v4

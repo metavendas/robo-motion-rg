@@ -111,7 +111,10 @@ def pecas(yt, lista, fila, est, gravar, a, ja, t0):
         if e.get("status") == "ok" or int(e.get("tentativas") or 0) >= 2:
             continue
         itens = p["itens"]
-        falta = [k for k in range(len(itens)) if not e.get(f"v{k}")]
+        # 02/01/2027 (Edson: "postou duas vezes o mesmo video... nao pode fazer isto"; pediu o lote "sempre em video 16:9"):
+        # o Short da mesma peca so sobe com --shorts. Sem ele, cada peca entra uma vez so, em 16:9.
+        vale = [k for k in range(len(itens)) if a.shorts or itens[k].get("tipo") != "short"]
+        falta = [k for k in vale if not e.get(f"v{k}")]
         if enviados + len(falta) > a.max:
             log("limite da rodada; o resto sai na proxima")
             break
@@ -144,7 +147,7 @@ def pecas(yt, lista, fila, est, gravar, a, ja, t0):
                 est[chave] = e
                 gravar()
                 log(chave, it["tipo"], "enviado", vid, iso(t), it["titulo"][:60])
-            if all(e.get(f"v{k}") for k in range(len(itens))):
+            if all(e.get(f"v{k}") for k in vale):
                 e["status"] = "ok"
         except Parar:
             raise
@@ -219,6 +222,7 @@ def main():
     ap.add_argument("--estado", default="estado.json")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--extras", action="store_true", help="recorte da live e podcasts (so no shard 0)")
+    ap.add_argument("--shorts", action="store_true", help="tambem o Short 9:16 da mesma peca (so com OK do Edson; padrao: so 16:9)")
     a = ap.parse_args()
     try:
         est = json.loads(Path(a.estado).read_text(encoding="utf-8"))

@@ -1,0 +1,30 @@
+# Segura videos do YouTube que ainda nao ficaram publicos (privado, sem agendamento). Nunca mexe em publico, nunca apaga.
+name: segurar
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "@handle do canal"
+        required: true
+      ids:
+        description: "ids separados por virgula"
+        required: true
+      soltar:
+        description: "publishAt ISO para reagendar (vazio = segurar)"
+        required: false
+permissions:
+  contents: read
+jobs:
+  segurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth pillow numpy
+      - env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKENS: ${{ secrets.YT_TOKENS }}
+        run: python segurar.py --canal "${{ inputs.canal }}" --ids "${{ inputs.ids }}" --soltar "${{ inputs.soltar }}"

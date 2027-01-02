@@ -151,6 +151,17 @@ def yt_pt(m):
     return [h for h in pref if h in hoje][:1]
 
 
+def short_sem_repetir(canal, mp4, titulo, desc, tags, quando, lingua):
+    """2a trava (02/01/2027): alem do livro, confere os ultimos 50 envios do proprio canal (inclui agendados e privados)."""
+    yt = robo.youtube(canal)
+    if robo.ja_no_principal(yt, titulo):
+        return {"canal": canal, "pulado": "ja estava no canal (mesmo titulo)"}
+    out = {"canal": canal, "short": "https://youtube.com/shorts/" + robo.subir(yt, mp4, titulo, desc, tags, quando, None, None, lingua)}
+    if quando:
+        out["publica_em"] = quando
+    return out
+
+
 def agenda(lg, canal):
     """1o dia (a partir de hoje) em que o canal do idioma publica no rodizio, no horario fixo do idioma."""
     agora = datetime.now(timezone.utc)
@@ -175,6 +186,8 @@ def main():
                                              "en_youtube,en_facebook,es_youtube,es_facebook")
     ap.add_argument("--ignorar-rodizio", action="store_true", help="so para refazer um passo a mao")
     ap.add_argument("--tipo", default="recorte", choices=["recorte", "destaque"])
+    ap.add_argument("--estado", default="recorte-estado.json",
+                    help="livro do que ja saiu (peca|tipo|destino); o workflow guarda no branch recorte-estado")
     a = ap.parse_args()
     dia = a.dia or hoje_brt().isoformat()
     m, r = achar(dia, a.manifesto or None, a.tipo)
@@ -191,12 +204,33 @@ def main():
     pasta = Path("saida"); pasta.mkdir(exist_ok=True)
     res = {"recorte": f"{m['prefixo']}_{r['id']}", "tipo": a.tipo, "dia": dia}
 
+    # 02/01/2027 (Edson: "postou duas vezes o mesmo video... nao pode fazer isto"): o recorte de Cuba saiu 2x porque a
+    # rodada agendada das 17h atrasou (rodou 21h59 BRT, ainda 01/01) e repetiu o que os disparos manuais ja tinham feito.
+    # Agora cada peca tem um livro por destino: o que ja saiu NUNCA sai de novo, venha do agendamento ou de disparo manual.
+    est_p = Path(a.estado)
+    try:
+        est = json.loads(est_p.read_text(encoding="utf-8"))
+    except Exception:
+        est = {}
+    peca = f"{m['prefixo']}_{r['id']}"
+
+    def chave(nome):
+        return f"{peca}|{a.tipo}|{nome}"
+
     def passo(nome, fn):
         if not quer(nome):
+            return
+        if chave(nome) in est:
+            res[nome] = {"ok": True, "pulado": "ja saiu antes (" + str(est[chave(nome)].get("em", "")) + ")"}
+            log(nome, "pulado: ja saiu antes, nao repete", est[chave(nome)])
             return
         try:
             res[nome] = {"ok": True, **(fn() or {})}
             log(nome, "ok", json.dumps(res[nome], ensure_ascii=False)[:300])
+            if not res[nome].get("pulado"):
+                est[chave(nome)] = {"em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                    "res": json.dumps(res[nome], ensure_ascii=False)[:300]}
+                est_p.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as e:
             res[nome] = {"ok": False, "erro": redes._sem_token(str(e))[:400]}
             log(nome, "FALHOU", res[nome]["erro"])
@@ -223,8 +257,8 @@ def main():
             if destaque:
                 pass
             elif hs:
-                passo("pt_youtube", lambda: {"canal": hs[0], "short": "https://youtube.com/shorts/" + robo.subir(
-                    robo.youtube(hs[0]), loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](hs[0]), tx["tags"], None, None, None, "pt-BR")})
+                passo("pt_youtube", lambda: short_sem_repetir(hs[0], loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](hs[0]),
+                                                             tx["tags"], None, "pt-BR"))
             else:
                 pula("pt_youtube", "nenhum canal PT da lista no rodizio de hoje")
             # 02/01/2027 (Edson: recorte de live no principal "sempre em video 16:9"): todo dia, fora do rodizio
@@ -257,8 +291,8 @@ def main():
             canal = (os.environ.get("CANAL_EN" if lg == "en" else "CANAL_ES") or "").strip()
             q = agenda(lg, "youtube")
             if q and canal:
-                passo(f"{lg}_youtube", lambda: {"canal": canal, "publica_em": iso(q), "short": "https://youtube.com/shorts/" + robo.subir(
-                    robo.youtube(canal), loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](canal), tx["tags"], iso(q), None, None, LINGUA[lg])})
+                passo(f"{lg}_youtube", lambda: short_sem_repetir(canal, loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](canal),
+                                                                 tx["tags"], iso(q), LINGUA[lg]))
             else:
                 pula(f"{lg}_youtube", "sem canal ou sem dia no rodizio em 7 dias")
             qf = agenda(lg, "facebook")
