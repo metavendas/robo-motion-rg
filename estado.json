@@ -1,0 +1,51 @@
+{
+ "responde_ed1_r1": {
+  "status": "ok",
+  "video": "2DrfdLhuIUw",
+  "publica": "2027-01-02T01:28:57.000Z"
+ },
+ "pod_20261225_1": {
+  "status": "ok",
+  "video": "Dode4CRiL7Q",
+  "publica": "2027-01-02T02:50:00.000Z",
+  "playlist": "falhou: <HttpError 409 when requesting https://youtube.googleapis.com/youtube/v3/playlistItems?part=snippet&alt=json returned \"Requested entity already exists\". Details: \"[{'message': 'Requested entity alread"
+ },
+ "pod_20261225_2": {
+  "status": "ok",
+  "video": "2x-o7AwryNE",
+  "publica": "2027-01-02T03:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261225_3": {
+  "status": "ok",
+  "video": "gIvOcvAf6Ng",
+  "publica": "2027-01-02T03:50:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261227_la1": {
+  "status": "ok",
+  "video": "4TE_CRBis3I",
+  "publica": "2027-01-02T04:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261229_1": {
+  "status": "ok",
+  "video": "gDNFRWi3me4",
+  "publica": "2027-01-02T04:50:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "pod_20261231_m": {
+  "status": "ok",
+  "video": "Ploj5dkUm5o",
+  "publica": "2027-01-02T05:20:00.000Z",
+  "playlist": "PLFRDX4c0mDUY"
+ },
+ "m9": {
+  "v16": "5EriLRAOOSA",
+  "publica_16": "2027-01-02T02:30:00.000Z",
+  "status": "ok",
+  "v9": "9vqPz1K-tN4",
+  "publica_9": "2027-01-02T02:45:00.000Z",
+  "titulo": "Salário mínimo 2027: R$1.743 e jornada de 42h"
+ }
+}
