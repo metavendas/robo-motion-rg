@@ -20,7 +20,8 @@ import json, os
 from datetime import datetime, timedelta, timezone
 
 PRINCIPAL = "@redeglobaldecomunicacao"
-PRINCIPAL_PAUSADO = True  # mesma trava do robo.py (21/12/2026); False so quando o YouTube aprovar a monetizacao
+# 02/01/2027: pausa encerrada (Edson pediu o principal na programacao diaria, com podcasts). Mesma variavel do robo.py.
+PRINCIPAL_PAUSADO = (os.environ.get("PRINCIPAL_PAUSADO") or "nao").strip().lower() in ("sim", "true", "1")
 CANAL_VAR = {"pt": "PODCAST_CANAL_PT", "en": "CANAL_EN", "es": "CANAL_ES"}
 CANAL_PADRAO = {"pt": "@jornalredeglobaldecomunicacao"}
 LINGUA = {"pt": "pt-BR", "en": "en", "es": "es-419"}
@@ -118,13 +119,46 @@ def _playlist(yt, log):
     return novo["id"]
 
 
-def publicar_episodio(lg, mp4, thumb, titulo, descricao, tags, log=print):
-    """Sobe o episodio PUBLICO agora (vem antes do Short do motion) e poe na playlist. Devolve o resultado para o relatorio."""
-    motivo = motivo_para_nao_publicar(lg)
-    if motivo:
-        log("youtube: episodio nao enviado:", motivo)
-        return {"status": "pulado", "motivo": motivo}
+def principal_pode(lg, h_idioma=None):
+    """02/01/2027: o episodio PT tambem vai ao principal (alem do canal do idioma), todo dia. None = pode."""
+    if lg != "pt":
+        return "principal so recebe o podcast PT"
+    if PRINCIPAL_PAUSADO:
+        return "principal pausado (variavel PRINCIPAL_PAUSADO)"
+    if h_idioma == PRINCIPAL:
+        return "o canal do idioma ja e o principal"
+    if PRINCIPAL not in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}:
+        return f"{PRINCIPAL} nao esta em YT_TOKENS"
+    return None
+
+
+def publicar_episodio(lg, mp4, thumb, titulo, descricao, tags, log=print, so_principal=False):
+    """Sobe o episodio PUBLICO agora (vem antes do Short do motion) e poe na playlist. Devolve o resultado para o relatorio.
+    PT: depois do canal do idioma, sobe tambem no principal (chave "principal" do resultado). so_principal=True = o canal
+    do idioma esta fora do dia no rodizio, entao so o principal recebe."""
     h = canal(lg)
+    if so_principal:
+        out = {"status": "pulado", "motivo": "canal do idioma fora do dia no rodizio"}
+    else:
+        motivo = motivo_para_nao_publicar(lg)
+        if motivo:
+            log("youtube: episodio nao enviado:", motivo)
+            out = {"status": "pulado", "motivo": motivo}
+        else:
+            out = _enviar(h, lg, mp4, thumb, titulo, descricao, tags, log)
+    mp = principal_pode(lg, h)
+    if mp:
+        out["principal"] = {"status": "pulado", "motivo": mp}
+    else:
+        out["principal"] = _enviar(PRINCIPAL, lg, mp4, thumb, titulo, descricao, tags, log)
+        if so_principal:
+            out["status"] = out["principal"].get("status", "falhou")
+            if out["status"] == "falhou":
+                out["erro"] = out["principal"].get("erro", "")
+    return out
+
+
+def _enviar(h, lg, mp4, thumb, titulo, descricao, tags, log=print):
     try:
         from googleapiclient.http import MediaFileUpload
         yt = _cliente(h)

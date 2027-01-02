@@ -289,6 +289,8 @@ def um_idioma(lg, dia, a, saida):
             if rel["youtube"].get("status") == "falhou":
                 P.avisar(f"Podcast dos motions {lg.upper()}: YouTube nao recebeu",
                          f"O episodio ja esta no site e nos feeds. YouTube falhou: {rel['youtube'].get('erro', '')[:400]}")
+        elif lg == "pt":  # 02/01/2027: o principal recebe o podcast todo dia, mesmo com o canal do idioma de folga
+            rel["youtube"] = P.youtube_episodio(lg, mp4, quadro, {"titulo": titulo}, desc, {"categoria": T["tag"]}, pasta, so_principal=True)
         else:
             rel["youtube"] = {"status": "pulado", "motivo": "fora do dia do YouTube no rodizio"}
         log(lg, "youtube:", rel["youtube"])

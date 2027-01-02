@@ -330,7 +330,7 @@ def avisar(titulo, texto):
         log("aviso falhou:", e)
 
 
-def youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta):
+def youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta, so_principal=False):
     """Episodio no canal RG do idioma + playlist Podcast (podcast_yt.py). Nunca levanta erro."""
     try:
         import podcast_yt
@@ -338,7 +338,7 @@ def youtube_episodio(lg, mp4, quadro, rot, desc, art, pasta):
         from PIL import Image
         Image.open(quadro).convert("RGB").resize((1280, 720), Image.LANCZOS).save(thumb, quality=88)
         tags = ["Rede Global", "podcast", "Brazil" if lg == "en" else "Brasil", art.get("categoria") or "notícias"]
-        return podcast_yt.publicar_episodio(lg, mp4, thumb, rot["titulo"], desc, tags, log)
+        return podcast_yt.publicar_episodio(lg, mp4, thumb, rot["titulo"], desc, tags, log, so_principal)
     except Exception as e:
         log("youtube: FALHOU antes do envio:", e)
         return {"status": "falhou", "erro": str(e)[:400]}

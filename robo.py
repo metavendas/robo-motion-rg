@@ -33,7 +33,9 @@ PRINCIPAL = "@redeglobaldecomunicacao"
 SITE = "redeglobaldecomunicacao.com.br"
 # 22/12/2026: ponte com o Jornal e os Videos internacionais (/en e /es). Escreve so em videos_i18n.
 EDGE_I18N = "https://nojwziftqhlwewzaoieh.supabase.co/functions/v1/robo-motion-i18n"
-PRINCIPAL_PAUSADO = True  # 21/12/2026: principal fora do robo ate a monetizacao voltar (False religa)
+# 02/01/2027 (Edson: "inclua @redeglobaldecomunicacao na programacao diaria"): a pausa de 21/12 acabou. O principal recebe
+# todo motion do dia (16:9 + Short), alem do canal do tema. Religar a pausa sem codigo: variavel PRINCIPAL_PAUSADO=sim.
+PRINCIPAL_PAUSADO = (os.environ.get("PRINCIPAL_PAUSADO") or "nao").strip().lower() in ("sim", "true", "1")
 # Fecho de todo motion (pedido do Edson 21/12): assinatura. Moedas em ASSINATURA_MOEDAS (padrao "reais";
 # "reais ou dólar" so depois de confirmar o PayPal). A URL vai escrita por extenso para a voz ler certo.
 def fala_cta():
@@ -482,6 +484,24 @@ ASSINATURA_RG = ("Rede Global de Comunicação Conhecimento é Poder\n"
                  "Apoio: Rede Global Consultoria e Assessoria em Inteligência Artificial, Marketing e Planejamento Estratégico")
 
 
+def _norm(s):
+    return re.sub(r"[^a-z0-9à-ú]+", " ", (s or "").lower()).strip()
+
+
+def ja_no_principal(yt, titulo, n=50):
+    """True se um dos ultimos n envios do principal ja tem este titulo (o lote do acervo e o robo diario dividem o canal).
+    Custo: 2 unidades da cota geral. Falha aberta (erro = publica)."""
+    try:
+        c = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+        up = c["contentDetails"]["relatedPlaylists"]["uploads"]
+        alvo = _norm(titulo)[:60]
+        r = yt.playlistItems().list(part="snippet", playlistId=up, maxResults=n).execute()
+        return bool(alvo) and any(alvo in _norm(i["snippet"].get("title")) for i in r.get("items", []))
+    except Exception as e:
+        log("principal: conferencia de repeticao falhou (segue):", str(e)[:150])
+        return False
+
+
 def publicar(item, saidas, dados, pasta):
     tema, cfg, art, rot = item["tema"], item["config"], item["artigo"], item["roteiro"]
     tags = [limpa(x) for x in rot.get("tags", [])][:12] + ["Rede Global", cfg["nome"]]
@@ -523,6 +543,9 @@ def publicar(item, saidas, dados, pasta):
             log(tema, handle, "sem token deste canal em YT_TOKENS: sem YouTube, segue nas outras redes")
             continue
         yt = youtube(handle)
+        if handle == PRINCIPAL and ja_no_principal(yt, titulo):  # 02/01/2027: o mesmo video nunca sai duas vezes no principal
+            log(tema, handle, "ja esta no principal (mesmo titulo nos ultimos envios): pulado")
+            continue
         longo = longo_da_semana(yt)  # mudanca 1: o motion aponta para o video longo da semana do mesmo canal
         principal = handle == PRINCIPAL
         t16 = agora + timedelta(minutes=(12 if principal else 2))

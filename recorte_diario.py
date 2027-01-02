@@ -169,7 +169,7 @@ def main():
     ap.add_argument("--dia", default="", help="AAAA-MM-DD (padrao: hoje em Brasilia)")
     ap.add_argument("--manifesto", default="")
     ap.add_argument("--idiomas", default="", help="vazio = todos os do recorte")
-    ap.add_argument("--so", default="", help="pt_app,pt_youtube,pt_tiktok,pt_instagram,pt_facebook,pt_threads,pt_linkedin,pt_telegram,"
+    ap.add_argument("--so", default="", help="pt_app,pt_youtube,pt_principal,pt_tiktok,pt_instagram,pt_facebook,pt_threads,pt_linkedin,pt_telegram,"
                                              "en_youtube,en_facebook,es_youtube,es_facebook")
     ap.add_argument("--ignorar-rodizio", action="store_true", help="so para refazer um passo a mao")
     a = ap.parse_args()
@@ -217,6 +217,21 @@ def main():
                     robo.youtube(hs[0]), loc["9x16"], tx["titulo"][:88] + " #shorts", tx["yt_desc"](hs[0]), tx["tags"], None, None, None, "pt-BR")})
             else:
                 pula("pt_youtube", "nenhum canal PT da lista no rodizio de hoje")
+            # 02/01/2027 (Edson: recorte de live no principal "sempre em video 16:9"): todo dia, fora do rodizio
+            yp = robo.PRINCIPAL
+            if robo.PRINCIPAL_PAUSADO:
+                pula("pt_principal", "principal pausado (variavel PRINCIPAL_PAUSADO)")
+            elif yp not in {k.lower() for k in json.loads(os.environ.get("YT_TOKENS") or "{}")}:
+                pula("pt_principal", f"{yp} nao esta em YT_TOKENS")
+            else:
+                def _principal():
+                    yt = robo.youtube(yp)
+                    if robo.ja_no_principal(yt, tx["titulo"]):
+                        return {"canal": yp, "pulado": "ja estava no principal"}
+                    return {"canal": yp, "video": "https://youtu.be/" + robo.subir(
+                        yt, loc["16x9"], tx["titulo"][:100], tx["yt_desc"](yp).replace("\n\n#shorts", ""), tx["tags"],
+                        None, loc.get("capa_16x9"), None, "pt-BR")}
+                passo("pt_principal", _principal)
             passo("pt_tiktok", lambda: tiktok_fila(m, r, urls, tx))
             for rede, fn in (("instagram", lambda: redes.instagram(cfg("instagram"), urls, tx)),
                              ("facebook", lambda: redes.facebook(cfg("facebook"), urls, tx)),
