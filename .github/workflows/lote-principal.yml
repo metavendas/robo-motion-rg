@@ -4,8 +4,6 @@
 # logo depois de a cota zerar) ate acabar; item pronto nunca repete.
 name: lote-principal
 on:
-  schedule:
-    - cron: "10 8 * * *"
   workflow_dispatch:
     inputs:
       max:
