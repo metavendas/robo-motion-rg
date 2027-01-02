@@ -1,0 +1,46 @@
+{
+ "ed1_r1|recorte|pt_app": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "app 01/01 19h04"
+ },
+ "ed1_r1|recorte|pt_youtube": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "@escolaredeglobalai APgNH_QEw1k + cgZi9E7VnHs (repetido)"
+ },
+ "ed1_r1|recorte|pt_tiktok": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "fila 930011"
+ },
+ "ed1_r1|recorte|pt_instagram": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "DhqhKFniBL5 + DhrJkJWpCB8 (repetido)"
+ },
+ "ed1_r1|recorte|pt_facebook": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "2 paginas, 2x"
+ },
+ "ed1_r1|recorte|pt_linkedin": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "2x"
+ },
+ "ed1_r1|recorte|en_youtube": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "NHjHCAxVajI (sXukc4XYO3k repetido, segurado)"
+ },
+ "ed1_r1|recorte|en_facebook": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "1838509594624263 + 1371031668487291"
+ },
+ "ed1_r1|recorte|es_youtube": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "AXSfWaXHWTA (hcuEtZni2cc repetido, segurado)"
+ },
+ "ed1_r1|recorte|es_facebook": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "1192004033410628 + 1709394400631714"
+ },
+ "ed1_r1|recorte|pt_principal": {
+  "em": "2027-01-02T04:00:00Z",
+  "res": "2DrfdLhuIUw (lote)"
+ }
+}
